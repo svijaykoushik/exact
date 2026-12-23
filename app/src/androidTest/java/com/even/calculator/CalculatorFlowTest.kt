@@ -1,0 +1,301 @@
+package com.even.calculator
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertContentDescriptionContains
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.even.calculator.calccore.session.CalculatorSession
+import com.even.calculator.calccore.session.SessionMode
+import com.even.calculator.shell.CalculatorScreen
+import com.even.calculator.shell.CalculatorViewModel
+import com.even.calculator.shell.ModeStore
+import com.even.designsystem.theme.EvenTheme
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class CalculatorFlowTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun key(name: String) = rule.onNodeWithTag("key-$name")
+    private fun tap(vararg names: String) = names.forEach { key(it).performClick() }
+    private fun display() = rule.onNodeWithTag("display")
+
+    private fun resetToStandard() {
+        rule.onNodeWithTag("mode-standard").performClick()
+        tap("Clear")
+        rule.onNodeWithTag("mc").performClick()
+    }
+
+    @Test fun twoPlusThreeIsFive() {
+        resetToStandard()
+        tap("Two", "Add", "Three", "Equals")
+        display().assertContentDescriptionContains("Display is 5", substring = true)
+    }
+
+    @Test fun pendingOperatorIsSelected() {
+        resetToStandard()
+        tap("Two", "Add")
+        rule.onNodeWithTag("key-Add").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
+        rule.onNodeWithTag("key-Subtract").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, false))
+    }
+
+    @Test fun memoryStoreAndList() {
+        resetToStandard()
+        tap("Five")
+        rule.onNodeWithTag("ms").performClick()
+        tap("Clear")
+        rule.onNodeWithTag("memory-list").performClick()
+        rule.onNodeWithTag("memory-item-0").assertIsDisplayed()
+    }
+
+    @Test fun historyListAndSelect() {
+        resetToStandard()
+        tap("Two", "Add", "Three", "Equals", "Nine")
+        rule.onNodeWithTag("history-button").performClick()
+        rule.onNodeWithTag("history-item-0").performClick()
+        display().assertContentDescriptionContains("Display is 5", substring = true)
+    }
+
+    // where the menu opens (under its button, at the right) is checked on the device screenshot: the bounds of a popup
+    // are relative to the popup window, so they cannot be compared with the button's here
+    @Test fun overflowMenuOpensLicenses() {
+        resetToStandard()
+        rule.onNodeWithTag("overflow").performClick()
+        rule.onNodeWithText("Open-source licenses").performClick()
+        rule.onNodeWithText("derived from Microsoft Calculator", substring = true).assertExists()
+        rule.onNodeWithText("Back").performClick()
+    }
+
+    @Test fun historyItemCanBeDeleted() {
+        resetToStandard()
+        tap("Two", "Add", "Three", "Equals")
+        rule.onNodeWithTag("history-button").performClick()
+        rule.onNodeWithTag("history-item-0").assertExists()
+        rule.onNodeWithContentDescription("Delete history item").performClick()
+        rule.onNodeWithTag("history-item-0").assertDoesNotExist()
+    }
+
+    private fun setClipboard(text: String) {
+        rule.runOnUiThread {
+            val cm = rule.activity.getSystemService(android.content.ClipboardManager::class.java)
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("test", text))
+        }
+    }
+
+    @Test fun pasteOfANumberExpressionIsAccepted() {
+        resetToStandard()
+        setClipboard("12+3")
+        display().performTouchInput { longClick() }
+        rule.onNodeWithText("Paste").performClick()
+        rule.waitUntil(3000) {
+            rule.onAllNodesWithTag("display").fetchSemanticsNodes().firstOrNull()
+                ?.config?.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains("Display is 3") } == true
+        }
+    }
+
+    @Test fun pasteOfTextIsRejectedWithAMessage() {
+        resetToStandard()
+        setClipboard("abc")
+        display().performTouchInput { longClick() }
+        rule.onNodeWithText("Paste").performClick()
+        rule.waitUntil(3000) { rule.onAllNodesWithText("Invalid input", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        // the display shows the error as upstream does, and the snackbar says so too
+        display().assertContentDescriptionContains("Invalid input", substring = true)
+        tap("Clear")
+    }
+
+    private fun selectedGroup(i: Int) = rule.onNodeWithTag("group-$i").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
+
+    @Test fun touchingATabSlidesItsGroupIn() {
+        rule.onNodeWithTag("mode-scientific").performClick()
+        selectedGroup(0)
+        rule.onNodeWithTag("group-1").performClick()
+        selectedGroup(1)
+        rule.onNodeWithTag("key-Sin").assertIsDisplayed()
+        tap("Nine", "Zero", "Sin")
+        display().assertContentDescriptionContains("Display is 1", substring = true)
+        tap("Clear")
+        rule.onNodeWithTag("group-0").performClick()
+        selectedGroup(0)
+        resetToStandard()
+    }
+
+    @Test fun swipingMovesBetweenGroupsAndStopsAtTheLast() {
+        rule.onNodeWithTag("mode-scientific").performClick()
+        rule.onNodeWithTag("group-0").performClick()
+        selectedGroup(0)
+        rule.onNodeWithTag("group-pager").performTouchInput { swipeLeft() }
+        rule.waitForIdle()
+        selectedGroup(1)
+        rule.onNodeWithTag("group-pager").performTouchInput { swipeLeft() }
+        rule.waitForIdle()
+        selectedGroup(2)
+        // a further swipe stretches the last group and stays on it
+        rule.onNodeWithTag("group-pager").performTouchInput { swipeLeft() }
+        rule.waitForIdle()
+        selectedGroup(2)
+        rule.onNodeWithTag("group-pager").performTouchInput { swipeRight() }
+        rule.waitForIdle()
+        selectedGroup(1)
+        resetToStandard()
+    }
+
+    @Test fun modeSwitchShowsScientificKeys() {
+        resetToStandard()
+        rule.onNodeWithTag("key-Percent").assertExists()
+        rule.onNodeWithTag("mode-scientific").performClick()
+        rule.onNodeWithTag("toggle-second").assertIsDisplayed()
+        rule.onNodeWithTag("key-Percent").assertDoesNotExist()
+        resetToStandard()
+    }
+
+    @Test fun calculationSurvivesRecreate() {
+        resetToStandard()
+        tap("One", "Two", "Add", "Three")
+        rule.activityRule.scenario.recreate()
+        display().assertContentDescriptionContains("Display is 3", substring = true)
+        display().assertContentDescriptionContains("12 +", substring = true)
+    }
+
+    private fun assertAllKeysAreUsable() {
+        val keys = SemanticsMatcher("test tag starts with key-") { it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("key-") == true }
+        val nodes = rule.onAllNodes(keys).fetchSemanticsNodes()
+        assertTrue("no keys found", nodes.isNotEmpty())
+        for (i in nodes.indices) {
+            val node = rule.onAllNodes(keys)[i]
+            node.assertWidthIsAtLeast(48.dp)
+            node.assertHeightIsAtLeast(48.dp)
+            node.assert(SemanticsMatcher("has a description") { !it.config.getOrNull(SemanticsProperties.ContentDescription).isNullOrEmpty() })
+        }
+    }
+
+    @Test fun standardKeysAreAtLeast48dpAndDescribed() {
+        resetToStandard()
+        assertAllKeysAreUsable()
+    }
+
+    @Test fun scientificKeysAreAtLeast48dpAndDescribed() {
+        rule.onNodeWithTag("mode-scientific").performClick()
+        assertAllKeysAreUsable()
+        resetToStandard()
+    }
+}
+
+/** The screen in a window of a given size, with no activity: checks the narrow and the wide layouts. */
+@RunWith(AndroidJUnit4::class)
+class CalculatorLayoutTest {
+    @get:Rule val rule = createComposeRule()
+
+    private class MemoryStore : ModeStore {
+        var mode = SessionMode.Standard
+        override fun load() = mode
+        override fun save(mode: SessionMode) { this.mode = mode }
+    }
+
+    private fun show(width: Int, height: Int, mode: SessionMode = SessionMode.Standard) {
+        val vm = CalculatorViewModel(CalculatorSession(mode = mode), MemoryStore())
+        rule.setContent { EvenTheme { Box(Modifier.requiredSize(width.dp, height.dp)) { CalculatorScreen(vm, onOpenLicenses = {}) } } }
+    }
+
+    @Test fun narrowWindowHasAHistoryButtonAndNoDockedPanel() {
+        show(360, 760)
+        rule.onNodeWithTag("history-button").assertExists()
+        rule.onNodeWithTag("tab-history").assertDoesNotExist()
+    }
+
+    @Test fun wideWindowDocksThePanels() {
+        show(840, 480)
+        rule.onNodeWithTag("history-button").assertDoesNotExist()
+        rule.onNodeWithTag("tab-history").assertExists()
+        rule.onNodeWithTag("history-panel").assertExists()
+    }
+
+    @Test fun wideScientificShowsAllFunctionKeysWithoutMore() {
+        show(840, 480, SessionMode.Scientific)
+        rule.onNodeWithTag("key-Sin").assertExists()
+        rule.onNodeWithTag("group-0").assertDoesNotExist()
+    }
+
+    // ---- programmer ----
+
+    @Test fun programmerHasNoHistoryButKeepsMemory() {
+        show(360, 760, SessionMode.Programmer)
+        rule.onNodeWithTag("history-button").assertDoesNotExist()
+        rule.onNodeWithTag("ms").assertExists()
+        rule.onNodeWithTag("memory-list").assertExists()
+    }
+
+    @Test fun programmerWideShowsOnlyMemoryDocked() {
+        show(840, 480, SessionMode.Programmer)
+        rule.onNodeWithTag("tab-history").assertDoesNotExist()
+        rule.onNodeWithTag("tab-memory").assertExists()
+    }
+
+    @Test fun radixSelectionEnablesHexDigitsAndShowsTheValue() {
+        show(360, 760, SessionMode.Programmer)
+        rule.onNodeWithTag("key-HexA").assertIsNotEnabled()
+        rule.onNodeWithTag("key-Two").performScrollTo().performClick()
+        rule.onNodeWithTag("key-Five").performScrollTo().performClick()
+        rule.onNodeWithTag("key-Five").performScrollTo().performClick()
+        rule.onNodeWithTag("radix-hexadecimal").performScrollTo().performClick()
+        rule.onNodeWithTag("radix-hexadecimal").assertIsSelected()
+        rule.onNodeWithTag("key-HexA").assertIsEnabled()
+        rule.onNodeWithTag("display").assertTextContains("FF", substring = true)
+    }
+
+    @Test fun bitToggleChangesTheValue() {
+        show(360, 760, SessionMode.Programmer)
+        rule.onNodeWithTag("bit-0").performScrollTo().performClick()
+        rule.onNodeWithTag("bit-0").assertIsSelected()
+        rule.onNodeWithTag("display").assertTextContains("1", substring = true)
+    }
+
+    @Test fun byteWordShowsEightToggles() {
+        show(360, 760, SessionMode.Programmer)
+        rule.onNodeWithTag("bit-63").assertExists()
+        rule.onNodeWithTag("word-byte").performClick()
+        rule.onNodeWithTag("bit-7").assertExists()
+        rule.onNodeWithTag("bit-8").assertDoesNotExist()
+        rule.onAllNodes(hasTestTagPrefix("bit-")).assertCountEquals(8)
+    }
+
+    @Test fun bitTogglesAnnouncePositionAndValue() {
+        show(360, 760, SessionMode.Programmer)
+        rule.onNodeWithTag("bit-3").assertContentDescriptionContains("Bit 3", substring = true)
+        rule.onNodeWithTag("bit-3").performScrollTo().performClick()
+        rule.onNodeWithTag("bit-3").assertContentDescriptionContains("1", substring = true)
+    }
+
+    private fun hasTestTagPrefix(prefix: String) =
+        SemanticsMatcher("test tag starts with $prefix") { it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith(prefix) == true }
+}

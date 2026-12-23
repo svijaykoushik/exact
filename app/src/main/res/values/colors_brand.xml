@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Brand palette of the launcher icon and the splash screen.
+  Source: the reference image of the Even app icon supplied for this project, sampled as the average of
+  6 x 6 pixel patches (a photograph of a screen, so the values are approximate).
+  The icon and splash use only these three colours (see BrandResourcesTest).
+-->
+<resources>
+    <color name="brand_cream">#E5DECE</color>
+    <color name="brand_terracotta">#BC5E45</color>
+    <color name="brand_dark">#3B3128</color>
+</resources>

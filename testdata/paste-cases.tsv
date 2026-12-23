@@ -1,0 +1,105 @@
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
+# Derived from microsoft/calculator: expectations worked out by hand from src/Calculator.ViewModels/Common/CopyPasteManager.cs by tools/oracle/gen_pastecases.py; not produced by running C#; do not edit.
+# columns: id | mode | group | base | bits | settings | input | expected | rule (TAB-separated; \t \n \\ \r escaped)
+paste-cases/1	Standard	-	Unknown	Unknown	en	1111111111111111	accept	operand length 16 is the limit (StandardScientificOperandLength)
+paste-cases/2	Standard	-	Unknown	Unknown	en	11111111111111111	NoOp	operand length 17 > 16
+paste-cases/3	Standard	-	Unknown	Unknown	en	1.222222222222222	accept	a decimal point does not count: 16 digits
+paste-cases/4	Standard	-	Unknown	Unknown	en	1.2222222222222222	NoOp	17 digits
+paste-cases/5	Standard	-	Unknown	Unknown	en	0.1111111111111111	accept	a leading 0. does not count: 16 digits
+paste-cases/6	Standard	-	Unknown	Unknown	en	0.11111111111111111	NoOp	17 digits after 0.
+paste-cases/7	Standard	-	Unknown	Unknown	en	1e1234	accept	exponent of 4 digits is the limit (MaxExponentLength) and is not counted in the length
+paste-cases/8	Standard	-	Unknown	Unknown	en	1e12345	NoOp	exponent of 5 digits: ExtractOperands returns no operands
+paste-cases/9	Standard	-	Unknown	Unknown	en	1e+1234	accept	a sign after e is a sign, not an operator; 4 exponent digits
+paste-cases/10	Standard	-	Unknown	Unknown	en	1e+12345	NoOp	5 exponent digits
+paste-cases/11	Standard	-	Unknown	Unknown	en	1e	NoOp	the e needs digits after it
+paste-cases/12	Standard	-	Unknown	Unknown	en	e5	NoOp	no mantissa
+paste-cases/13	Standard	-	Unknown	Unknown	en	1+2+3	accept	three operands, each a number
+paste-cases/14	Standard	-	Unknown	Unknown	en	+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	accept	100 operands (the leading + is a sign): at the limit
+paste-cases/15	Standard	-	Unknown	Unknown	en	+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	NoOp	the 101st operand: ExtractOperands clears the list
+paste-cases/16	Standard	-	Unknown	Unknown	en	2*3/4	accept	* and / split operands
+paste-cases/17	Standard	-	Unknown	Unknown	en	1+	NoOp	the empty operand after + matches no standard pattern
+paste-cases/18	Standard	-	Unknown	Unknown	en	5%	NoOp	% is not in the standard character set: skipped, operand '5%' fails the pattern
+paste-cases/19	Standard	-	Unknown	Unknown	en	  12  	accept	spaces are removed first
+paste-cases/20	Standard	-	Unknown	Unknown	en	.5	accept	signed decimal float allows .5
+paste-cases/21	Standard	-	Unknown	Unknown	en	5.	accept	and 5.
+paste-cases/22	Standard	-	Unknown	Unknown	en	.	NoOp	needs a digit
+paste-cases/23	Standard	-	Unknown	Unknown	en	-	NoOp	needs a digit
+paste-cases/24	Standard	-	Unknown	Unknown	en	--5	NoOp	second sign is skipped as a sign too: operand '--5' fails the pattern
+paste-cases/25	Standard	-	Unknown	Unknown	en	1e5	accept	exponent notation
+paste-cases/26	Standard	-	Unknown	Unknown	en	5=	accept	one trailing = is dropped
+paste-cases/27	Standard	-	Unknown	Unknown	en	=	NoOp	empty after dropping the =
+paste-cases/28	Standard	-	Unknown	Unknown	en	1 234	accept	U+00A0 is in the unwanted set and is removed
+paste-cases/29	Standard	-	Unknown	Unknown	en	1 234	NoOp	U+2009 is not removed and not allowed inside a number
+paste-cases/30	Standard	-	Unknown	Unknown	en	$5	accept	currency symbol removed; the original text is returned
+paste-cases/31	Standard	-	Unknown	Unknown	en	1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               	accept	512 characters is the limit
+paste-cases/32	Standard	-	Unknown	Unknown	en	1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                	NoOp	513 characters
+paste-cases/33	Scientific	-	Unknown	Unknown	en	11111111111111111111111111111111	accept	operand length 32 is the limit
+paste-cases/34	Scientific	-	Unknown	Unknown	en	111111111111111111111111111111111	NoOp	33
+paste-cases/35	Scientific	-	Unknown	Unknown	en	((1))	accept	parentheses before and after
+paste-cases/36	Scientific	-	Unknown	Unknown	en	(1	accept	no balance check
+paste-cases/37	Scientific	-	Unknown	Unknown	en	)1	NoOp	a ) cannot start an operand
+paste-cases/38	Scientific	-	Unknown	Unknown	en	2^3	accept	^ splits operands
+paste-cases/39	Scientific	-	Unknown	Unknown	en	2^	accept	an empty operand matches the sign-only alternative
+paste-cases/40	Scientific	-	Unknown	Unknown	en	sin(2)	NoOp	letters other than e are skipped; 's','i','n' remain in the operand and fail
+paste-cases/41	Scientific	-	Unknown	Unknown	en	1e+5+2	accept	sign after e then an operator
+paste-cases/42	Scientific	-	Unknown	Unknown	en	(+-)	NoOp	no digit at all
+paste-cases/43	Scientific	-	Unknown	Unknown	en	-(-(5))	accept	signed parentheses
+paste-cases/44	None	Converter	Unknown	Unknown	en	12.5	accept	decimal number
+paste-cases/45	None	Converter	Unknown	Unknown	en	-5	accept	signed
+paste-cases/46	None	Converter	Unknown	Unknown	en	1+2	NoOp	the whole text is one operand and is not a number
+paste-cases/47	None	Converter	Unknown	Unknown	en	11111111111111111	NoOp	converter operand length limit 16
+paste-cases/48	None	Converter	Unknown	Unknown	en	1.5e3	NoOp	converter patterns have no exponent
+paste-cases/49	Programmer	-	Hex	Byte	en	FF	accept	2 digits, value 255 = max
+paste-cases/50	Programmer	-	Hex	Byte	en	100	NoOp	3 digits > 2
+paste-cases/51	Programmer	-	Hex	Byte	en	0xFF	accept	0x prefix is not counted
+paste-cases/52	Programmer	-	Hex	Byte	en	FFh	accept	h suffix is not counted
+paste-cases/53	Programmer	-	Hex	Byte	en	ffH	accept	suffix and digits are case-insensitive
+paste-cases/54	Programmer	-	Hex	Byte	en	FFu	accept	u suffix
+paste-cases/55	Programmer	-	Hex	Byte	en	G	NoOp	not a hex digit
+paste-cases/56	Programmer	-	Hex	Byte	en	0x	NoOp	prefix without digits
+paste-cases/57	Programmer	-	Hex	Byte	en	1_F	accept	_ between digit groups; value 31
+paste-cases/58	Programmer	-	Hex	Byte	en	_1	NoOp	separator must be between digits
+paste-cases/59	Programmer	-	Hex	Word	en	FFFF	accept	4 digits
+paste-cases/60	Programmer	-	Hex	Word	en	10000	NoOp	5 digits
+paste-cases/61	Programmer	-	Hex	QWord	en	FFFFFFFFFFFFFFFF	accept	16 digits
+paste-cases/62	Programmer	-	Hex	QWord	en	1FFFFFFFFFFFFFFFF	NoOp	17 digits
+paste-cases/63	Programmer	-	Hex	QWord	en	0x0FFFFFFFFFFFFFFFF	NoOp	the length 17 after removing the 0x prefix is checked before the value
+paste-cases/64	Programmer	-	Dec	Byte	en	127	accept	max 127
+paste-cases/65	Programmer	-	Dec	Byte	en	128	NoOp	128 > 127 and not negative
+paste-cases/66	Programmer	-	Dec	Byte	en	-128	accept	the magnitude of the most negative value is allowed
+paste-cases/67	Programmer	-	Dec	Byte	en	-129	NoOp	129 - 1 != 127
+paste-cases/68	Programmer	-	Dec	Byte	en	0n127	accept	0n prefix
+paste-cases/69	Programmer	-	Dec	Byte	en	+127	accept	plus sign
+paste-cases/70	Programmer	-	Dec	Byte	en	+128	NoOp	128 > 127
+paste-cases/71	Programmer	-	Dec	Byte	en	-128+1	accept	two operands
+paste-cases/72	Programmer	-	Dec	Byte	en	127+128	NoOp	second operand too large
+paste-cases/73	Programmer	-	Dec	Word	en	32767	accept	max
+paste-cases/74	Programmer	-	Dec	Word	en	32768	NoOp	above
+paste-cases/75	Programmer	-	Dec	Word	en	-32768	accept	most negative
+paste-cases/76	Programmer	-	Dec	DWord	en	2147483647	accept	max
+paste-cases/77	Programmer	-	Dec	DWord	en	2147483648	NoOp	above
+paste-cases/78	Programmer	-	Dec	DWord	en	-2147483648	accept	most negative
+paste-cases/79	Programmer	-	Dec	QWord	en	18446744073709551615	NoOp	20 digits > 19
+paste-cases/80	Programmer	-	Dec	QWord	en	-9223372036854775808	accept	most negative
+paste-cases/81	Programmer	-	Dec	QWord	en	-9223372036854775809	NoOp	one below
+paste-cases/82	Programmer	-	Dec	Byte	en	１２	NoOp	full-width digits match \d (Unicode) but are not digits for TryOperandToULL
+paste-cases/83	Programmer	-	Oct	Byte	en	377	accept	max
+paste-cases/84	Programmer	-	Oct	Byte	en	400	NoOp	256 > 255
+paste-cases/85	Programmer	-	Oct	Byte	en	0o377	accept	0o prefix not counted
+paste-cases/86	Programmer	-	Oct	Byte	en	0t377	accept	0t prefix
+paste-cases/87	Programmer	-	Oct	Byte	en	378	NoOp	8 is not an octal digit
+paste-cases/88	Programmer	-	Oct	Byte	en	0377	NoOp	a leading 0 is not a prefix: 4 digits > 3
+paste-cases/89	Programmer	-	Bin	Byte	en	11111111	accept	8 digits
+paste-cases/90	Programmer	-	Bin	Byte	en	100000000	NoOp	9 digits
+paste-cases/91	Programmer	-	Bin	Byte	en	0b11111111	accept	0b prefix
+paste-cases/92	Programmer	-	Bin	Byte	en	11111111b	accept	b suffix
+paste-cases/93	Programmer	-	Bin	Byte	en	1111 1111	accept	the space is removed first
+paste-cases/94	Programmer	-	Bin	Byte	en	2	NoOp	not a binary digit
+paste-cases/95	Standard	-	Unknown	Unknown	de	1.234,5	accept	decimal ',' becomes '.', then every '.' (the group separator) is removed: 12345
+paste-cases/96	Standard	-	Unknown	Unknown	de	1,5	accept	becomes 1.5, the group point is removed: 15
+paste-cases/97	Standard	-	Unknown	Unknown	de	12345678901234,567	NoOp	17 digits remain after the removals
+paste-cases/98	Standard	-	Unknown	Unknown	ar	١٢٣	accept	Arabic-Indic digits become 123
+paste-cases/99	Standard	-	Unknown	Unknown	ar	١٫٥	accept	becomes 1.5
+paste-cases/100	Standard	-	Unknown	Unknown	en	١٢	NoOp	with en-US settings the digits are not converted and fail [0-9]
+paste-cases/101	Programmer	-	Hex	Byte	ar	١F	accept	becomes 1F

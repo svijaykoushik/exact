@@ -1,0 +1,860 @@
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
+# Derived from microsoft/calculator: src/Calculator.Tests/CopyPasteManagerTests.cs (the list-driven tests); extracted by tools/oracle/extract_paste.py; do not edit.
+# The expected value is what the C# test asserts; no C# was run. Carriage returns are written as U+000D by the escape \r.
+# columns: id | mode | group | base | bits | input | expected (TAB-separated; \t \n \\ \r escaped)
+paste/ValidateStandardPasteExpressionTest/Standard/1	Standard	-	Unknown	Unknown	123	accept
+paste/ValidateStandardPasteExpressionTest/Standard/2	Standard	-	Unknown	Unknown	+123	accept
+paste/ValidateStandardPasteExpressionTest/Standard/3	Standard	-	Unknown	Unknown	-133	accept
+paste/ValidateStandardPasteExpressionTest/Standard/4	Standard	-	Unknown	Unknown	12345.	accept
+paste/ValidateStandardPasteExpressionTest/Standard/5	Standard	-	Unknown	Unknown	+12.34	accept
+paste/ValidateStandardPasteExpressionTest/Standard/6	Standard	-	Unknown	Unknown	12.345	accept
+paste/ValidateStandardPasteExpressionTest/Standard/7	Standard	-	Unknown	Unknown	012.034	accept
+paste/ValidateStandardPasteExpressionTest/Standard/8	Standard	-	Unknown	Unknown	-23.032	accept
+paste/ValidateStandardPasteExpressionTest/Standard/9	Standard	-	Unknown	Unknown	-.123	accept
+paste/ValidateStandardPasteExpressionTest/Standard/10	Standard	-	Unknown	Unknown	.1234	accept
+paste/ValidateStandardPasteExpressionTest/Standard/11	Standard	-	Unknown	Unknown	012.012	accept
+paste/ValidateStandardPasteExpressionTest/Standard/12	Standard	-	Unknown	Unknown	123+456	accept
+paste/ValidateStandardPasteExpressionTest/Standard/13	Standard	-	Unknown	Unknown	123+-234	accept
+paste/ValidateStandardPasteExpressionTest/Standard/14	Standard	-	Unknown	Unknown	123*-345	accept
+paste/ValidateStandardPasteExpressionTest/Standard/15	Standard	-	Unknown	Unknown	123*4*-3	accept
+paste/ValidateStandardPasteExpressionTest/Standard/16	Standard	-	Unknown	Unknown	123*+4*-3	accept
+paste/ValidateStandardPasteExpressionTest/Standard/17	Standard	-	Unknown	Unknown	1,234	accept
+paste/ValidateStandardPasteExpressionTest/Standard/18	Standard	-	Unknown	Unknown	1 2 3	accept
+paste/ValidateStandardPasteExpressionTest/Standard/19	Standard	-	Unknown	Unknown	\n\r1,234\n	accept
+paste/ValidateStandardPasteExpressionTest/Standard/20	Standard	-	Unknown	Unknown	\n1+2\t\r	accept
+paste/ValidateStandardPasteExpressionTest/Standard/21	Standard	-	Unknown	Unknown	\n 1+\n2 	accept
+paste/ValidateStandardPasteExpressionTest/Standard/22	Standard	-	Unknown	Unknown	1"2	accept
+paste/ValidateStandardPasteExpressionTest/Standard/23	Standard	-	Unknown	Unknown	1234567891234567	accept
+paste/ValidateStandardPasteExpressionTest/Standard/24	Standard	-	Unknown	Unknown	2+2=	accept
+paste/ValidateStandardPasteExpressionTest/Standard/25	Standard	-	Unknown	Unknown	2+2=   	accept
+paste/ValidateStandardPasteExpressionTest/Standard/26	Standard	-	Unknown	Unknown	1.2e23	accept
+paste/ValidateStandardPasteExpressionTest/Standard/27	Standard	-	Unknown	Unknown	12345e-23	accept
+paste/ValidateStandardPasteExpressionTest/Standard/28	Standard	-	Unknown	Unknown	(123)+(456)	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/29	Standard	-	Unknown	Unknown	abcdef	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/30	Standard	-	Unknown	Unknown	xyz	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/31	Standard	-	Unknown	Unknown	ABab	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/32	Standard	-	Unknown	Unknown	e+234	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/33	Standard	-	Unknown	Unknown	12345678912345678	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/34	Standard	-	Unknown	Unknown	SIN(2)	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/35	Standard	-	Unknown	Unknown	2+2==	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/36	Standard	-	Unknown	Unknown	2=+2	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/37	Standard	-	Unknown	Unknown	2%2	NoOp
+paste/ValidateStandardPasteExpressionTest/Standard/38	Standard	-	Unknown	Unknown	10^2	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/1	Scientific	-	Unknown	Unknown	123	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/2	Scientific	-	Unknown	Unknown	+123	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/3	Scientific	-	Unknown	Unknown	-133	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/4	Scientific	-	Unknown	Unknown	123+456	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/5	Scientific	-	Unknown	Unknown	12345e+023	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/6	Scientific	-	Unknown	Unknown	1,234	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/7	Scientific	-	Unknown	Unknown	1.23	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/8	Scientific	-	Unknown	Unknown	-.123	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/9	Scientific	-	Unknown	Unknown	.1234	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/10	Scientific	-	Unknown	Unknown	012.012	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/11	Scientific	-	Unknown	Unknown	123+-234	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/12	Scientific	-	Unknown	Unknown	123*-345	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/13	Scientific	-	Unknown	Unknown	123*4*-3	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/14	Scientific	-	Unknown	Unknown	123*+4*-3	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/15	Scientific	-	Unknown	Unknown	1 2 3	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/16	Scientific	-	Unknown	Unknown	\n\r1,234\n	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/17	Scientific	-	Unknown	Unknown	\n1+2\t\r	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/18	Scientific	-	Unknown	Unknown	\n 1+\n2 	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/19	Scientific	-	Unknown	Unknown	1"2	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/20	Scientific	-	Unknown	Unknown	1.2e+023	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/21	Scientific	-	Unknown	Unknown	12345e-23	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/22	Scientific	-	Unknown	Unknown	(123)+(456)	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/23	Scientific	-	Unknown	Unknown	12345678912345678123456789012345	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/24	Scientific	-	Unknown	Unknown	(123)+(456)=	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/25	Scientific	-	Unknown	Unknown	2+2=   	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/26	Scientific	-	Unknown	Unknown	-(43)	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/27	Scientific	-	Unknown	Unknown	+(41213)	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/28	Scientific	-	Unknown	Unknown	-(432+3232)	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/29	Scientific	-	Unknown	Unknown	-(+(-3213)+(-2312))	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/30	Scientific	-	Unknown	Unknown	-(-(432+3232))	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/31	Scientific	-	Unknown	Unknown	1.2e23	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/32	Scientific	-	Unknown	Unknown	12^2	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/33	Scientific	-	Unknown	Unknown	-12.12^-2	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/34	Scientific	-	Unknown	Unknown	61%99-6.1%99	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/35	Scientific	-	Unknown	Unknown	1.1111111111111111111111111111111e+1142	accept
+paste/ValidateScientificPasteExpressionTest/Scientific/36	Scientific	-	Unknown	Unknown	abcdef	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/37	Scientific	-	Unknown	Unknown	xyz	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/38	Scientific	-	Unknown	Unknown	ABab	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/39	Scientific	-	Unknown	Unknown	e+234	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/40	Scientific	-	Unknown	Unknown	123456789123456781234567890123456	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/41	Scientific	-	Unknown	Unknown	11.1111111111111111111111111111111e+1142	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/42	Scientific	-	Unknown	Unknown	1.1e+10001	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/43	Scientific	-	Unknown	Unknown	0.11111111111111111111111111111111111e+111111SIN(2)	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/44	Scientific	-	Unknown	Unknown	2+2==	NoOp
+paste/ValidateScientificPasteExpressionTest/Scientific/45	Scientific	-	Unknown	Unknown	2=+2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/1	Programmer	-	Dec	QWord	123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/2	Programmer	-	Dec	QWord	+123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/3	Programmer	-	Dec	QWord	-133	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/4	Programmer	-	Dec	QWord	123+456	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/5	Programmer	-	Dec	QWord	1,234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/6	Programmer	-	Dec	QWord	1 2 3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/7	Programmer	-	Dec	QWord	1'2'3'4	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/8	Programmer	-	Dec	QWord	1_2_3_4	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/9	Programmer	-	Dec	QWord	\n\r1,234\n	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/10	Programmer	-	Dec	QWord	\n1+2\t\r	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/11	Programmer	-	Dec	QWord	\n 1+\n2 	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/12	Programmer	-	Dec	QWord	1"2	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/13	Programmer	-	Dec	QWord	(123)+(456)	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/14	Programmer	-	Dec	QWord	123+-234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/15	Programmer	-	Dec	QWord	123*-345	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/16	Programmer	-	Dec	QWord	123*4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/17	Programmer	-	Dec	QWord	123*+4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/18	Programmer	-	Dec	QWord	9223372036854775807	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/19	Programmer	-	Dec	QWord	-9223372036854775808	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/20	Programmer	-	Dec	QWord	0n1234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/21	Programmer	-	Dec	QWord	0N1234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/22	Programmer	-	Dec	QWord	1234u	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/23	Programmer	-	Dec	QWord	1234ul	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/24	Programmer	-	Dec	QWord	1234ULL	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/25	Programmer	-	Dec	QWord	2+2=	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/26	Programmer	-	Dec	QWord	2+2=   	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/27	Programmer	-	Dec	QWord	823%21	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/28	Programmer	-	Dec	QWord	1.23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/29	Programmer	-	Dec	QWord	1''2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/30	Programmer	-	Dec	QWord	'123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/31	Programmer	-	Dec	QWord	123'	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/32	Programmer	-	Dec	QWord	1__2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/33	Programmer	-	Dec	QWord	_123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/34	Programmer	-	Dec	QWord	123_	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/35	Programmer	-	Dec	QWord	1.2e23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/36	Programmer	-	Dec	QWord	1.2e+023	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/37	Programmer	-	Dec	QWord	12345e-23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/38	Programmer	-	Dec	QWord	abcdef	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/39	Programmer	-	Dec	QWord	xyz	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/40	Programmer	-	Dec	QWord	ABab	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/41	Programmer	-	Dec	QWord	e+234	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/42	Programmer	-	Dec	QWord	9223372036854775808	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/43	Programmer	-	Dec	QWord	9223372036854775809	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/44	Programmer	-	Dec	QWord	SIN(2)	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/45	Programmer	-	Dec	QWord	-0n123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/46	Programmer	-	Dec	QWord	0nn1234	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/47	Programmer	-	Dec	QWord	1234uu	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/48	Programmer	-	Dec	QWord	1234ulll	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/49	Programmer	-	Dec	QWord	2+2==	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecQword/50	Programmer	-	Dec	QWord	2=+2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/1	Programmer	-	Dec	DWord	123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/2	Programmer	-	Dec	DWord	+123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/3	Programmer	-	Dec	DWord	-133	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/4	Programmer	-	Dec	DWord	123+456	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/5	Programmer	-	Dec	DWord	1,234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/6	Programmer	-	Dec	DWord	1 2 3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/7	Programmer	-	Dec	DWord	1'2'3'4	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/8	Programmer	-	Dec	DWord	1_2_3_4	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/9	Programmer	-	Dec	DWord	\n\r1,234\n	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/10	Programmer	-	Dec	DWord	\n1+2\t\r	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/11	Programmer	-	Dec	DWord	\n 1+\n2 	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/12	Programmer	-	Dec	DWord	1"2	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/13	Programmer	-	Dec	DWord	(123)+(456)	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/14	Programmer	-	Dec	DWord	123+-234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/15	Programmer	-	Dec	DWord	123*-345	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/16	Programmer	-	Dec	DWord	123*4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/17	Programmer	-	Dec	DWord	123*+4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/18	Programmer	-	Dec	DWord	2147483647	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/19	Programmer	-	Dec	DWord	-2147483647	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/20	Programmer	-	Dec	DWord	0n1234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/21	Programmer	-	Dec	DWord	0N1234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/22	Programmer	-	Dec	DWord	1234u	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/23	Programmer	-	Dec	DWord	1234ul	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/24	Programmer	-	Dec	DWord	1234ULL	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/25	Programmer	-	Dec	DWord	1.23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/26	Programmer	-	Dec	DWord	1''2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/27	Programmer	-	Dec	DWord	'123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/28	Programmer	-	Dec	DWord	123'	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/29	Programmer	-	Dec	DWord	1__2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/30	Programmer	-	Dec	DWord	_123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/31	Programmer	-	Dec	DWord	123_	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/32	Programmer	-	Dec	DWord	1.2e23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/33	Programmer	-	Dec	DWord	1.2e+023	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/34	Programmer	-	Dec	DWord	12345e-23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/35	Programmer	-	Dec	DWord	abcdef	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/36	Programmer	-	Dec	DWord	xyz	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/37	Programmer	-	Dec	DWord	ABab	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/38	Programmer	-	Dec	DWord	e+234	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/39	Programmer	-	Dec	DWord	2147483649	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/40	Programmer	-	Dec	DWord	SIN(2)	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/41	Programmer	-	Dec	DWord	-0n123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/42	Programmer	-	Dec	DWord	0nn1234	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/43	Programmer	-	Dec	DWord	1234uu	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecDword/44	Programmer	-	Dec	DWord	1234ulll	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/1	Programmer	-	Dec	Word	123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/2	Programmer	-	Dec	Word	+123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/3	Programmer	-	Dec	Word	-133	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/4	Programmer	-	Dec	Word	123+456	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/5	Programmer	-	Dec	Word	1,234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/6	Programmer	-	Dec	Word	1 2 3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/7	Programmer	-	Dec	Word	1'2'3'4	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/8	Programmer	-	Dec	Word	1_2_3_4	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/9	Programmer	-	Dec	Word	\n1+2\t\r	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/10	Programmer	-	Dec	Word	1"2	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/11	Programmer	-	Dec	Word	(123)+(456)	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/12	Programmer	-	Dec	Word	123+-234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/13	Programmer	-	Dec	Word	123*-345	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/14	Programmer	-	Dec	Word	123*4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/15	Programmer	-	Dec	Word	123*+4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/16	Programmer	-	Dec	Word	32767	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/17	Programmer	-	Dec	Word	-32767	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/18	Programmer	-	Dec	Word	-32768	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/19	Programmer	-	Dec	Word	0n1234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/20	Programmer	-	Dec	Word	0N1234	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/21	Programmer	-	Dec	Word	1234u	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/22	Programmer	-	Dec	Word	1234ul	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/23	Programmer	-	Dec	Word	1234ULL	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/24	Programmer	-	Dec	Word	1.23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/25	Programmer	-	Dec	Word	1''2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/26	Programmer	-	Dec	Word	'123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/27	Programmer	-	Dec	Word	123'	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/28	Programmer	-	Dec	Word	1__2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/29	Programmer	-	Dec	Word	_123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/30	Programmer	-	Dec	Word	123_	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/31	Programmer	-	Dec	Word	1.2e23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/32	Programmer	-	Dec	Word	1.2e+023	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/33	Programmer	-	Dec	Word	12345e-23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/34	Programmer	-	Dec	Word	abcdef	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/35	Programmer	-	Dec	Word	xyz	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/36	Programmer	-	Dec	Word	ABab	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/37	Programmer	-	Dec	Word	e+234	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/38	Programmer	-	Dec	Word	32769	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/39	Programmer	-	Dec	Word	SIN(2)	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/40	Programmer	-	Dec	Word	-0n123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/41	Programmer	-	Dec	Word	0nn1234	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/42	Programmer	-	Dec	Word	1234uu	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecWord/43	Programmer	-	Dec	Word	1234ulll	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/1	Programmer	-	Dec	Byte	13	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/2	Programmer	-	Dec	Byte	+13	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/3	Programmer	-	Dec	Byte	-13	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/4	Programmer	-	Dec	Byte	13+46	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/5	Programmer	-	Dec	Byte	13+-34	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/6	Programmer	-	Dec	Byte	13*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/7	Programmer	-	Dec	Byte	3*4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/8	Programmer	-	Dec	Byte	3*+4*-3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/9	Programmer	-	Dec	Byte	1,3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/10	Programmer	-	Dec	Byte	1 3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/11	Programmer	-	Dec	Byte	1'2'3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/12	Programmer	-	Dec	Byte	1_2_3	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/13	Programmer	-	Dec	Byte	1"2	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/14	Programmer	-	Dec	Byte	127	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/15	Programmer	-	Dec	Byte	-127	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/16	Programmer	-	Dec	Byte	0n123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/17	Programmer	-	Dec	Byte	0N123	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/18	Programmer	-	Dec	Byte	123u	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/19	Programmer	-	Dec	Byte	123ul	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/20	Programmer	-	Dec	Byte	123ULL	accept
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/21	Programmer	-	Dec	Byte	1.23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/22	Programmer	-	Dec	Byte	1''2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/23	Programmer	-	Dec	Byte	'123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/24	Programmer	-	Dec	Byte	123'	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/25	Programmer	-	Dec	Byte	1__2	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/26	Programmer	-	Dec	Byte	_123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/27	Programmer	-	Dec	Byte	123_	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/28	Programmer	-	Dec	Byte	1.2e23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/29	Programmer	-	Dec	Byte	1.2e+023	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/30	Programmer	-	Dec	Byte	15e-23	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/31	Programmer	-	Dec	Byte	abcdef	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/32	Programmer	-	Dec	Byte	xyz	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/33	Programmer	-	Dec	Byte	ABab	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/34	Programmer	-	Dec	Byte	e+24	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/35	Programmer	-	Dec	Byte	129	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/36	Programmer	-	Dec	Byte	SIN(2)	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/37	Programmer	-	Dec	Byte	-0n123	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/38	Programmer	-	Dec	Byte	0nn1234	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/39	Programmer	-	Dec	Byte	123uu	NoOp
+paste/ValidateProgrammerDecPasteExpressionTest/ProgrammerDecByte/40	Programmer	-	Dec	Byte	123ulll	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/1	Programmer	-	Oct	QWord	123	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/2	Programmer	-	Oct	QWord	123+456	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/3	Programmer	-	Oct	QWord	1,234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/4	Programmer	-	Oct	QWord	1 2 3	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/5	Programmer	-	Oct	QWord	1'2'3'4	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/6	Programmer	-	Oct	QWord	1_2_3_4	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/7	Programmer	-	Oct	QWord	\n\r1,234\n	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/8	Programmer	-	Oct	QWord	\n1+2\t\r	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/9	Programmer	-	Oct	QWord	\n 1+\n2 	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/10	Programmer	-	Oct	QWord	1"2	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/11	Programmer	-	Oct	QWord	(123)+(456)	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/12	Programmer	-	Oct	QWord	0t1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/13	Programmer	-	Oct	QWord	0T1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/14	Programmer	-	Oct	QWord	0o1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/15	Programmer	-	Oct	QWord	0O1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/16	Programmer	-	Oct	QWord	1234u	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/17	Programmer	-	Oct	QWord	1234ul	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/18	Programmer	-	Oct	QWord	1234ULL	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/19	Programmer	-	Oct	QWord	2+2=	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/20	Programmer	-	Oct	QWord	2+2=   	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/21	Programmer	-	Oct	QWord	127%71	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/22	Programmer	-	Oct	QWord	1777777777777777777777	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/23	Programmer	-	Oct	QWord	+123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/24	Programmer	-	Oct	QWord	1.23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/25	Programmer	-	Oct	QWord	1''2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/26	Programmer	-	Oct	QWord	'123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/27	Programmer	-	Oct	QWord	123'	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/28	Programmer	-	Oct	QWord	1__2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/29	Programmer	-	Oct	QWord	_123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/30	Programmer	-	Oct	QWord	123_	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/31	Programmer	-	Oct	QWord	-133	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/32	Programmer	-	Oct	QWord	1.2e23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/33	Programmer	-	Oct	QWord	1.2e+023	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/34	Programmer	-	Oct	QWord	12345e-23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/35	Programmer	-	Oct	QWord	abcdef	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/36	Programmer	-	Oct	QWord	xyz	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/37	Programmer	-	Oct	QWord	ABab	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/38	Programmer	-	Oct	QWord	e+234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/39	Programmer	-	Oct	QWord	12345678901234567890123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/40	Programmer	-	Oct	QWord	2000000000000000000000	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/41	Programmer	-	Oct	QWord	SIN(2)	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/42	Programmer	-	Oct	QWord	123+-234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/43	Programmer	-	Oct	QWord	0ot1234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/44	Programmer	-	Oct	QWord	1234uu	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/45	Programmer	-	Oct	QWord	1234ulll	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/46	Programmer	-	Oct	QWord	2+2==	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/47	Programmer	-	Oct	QWord	2=+2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctQword/48	Programmer	-	Oct	QWord	89%12	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/1	Programmer	-	Oct	DWord	123	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/2	Programmer	-	Oct	DWord	123+456	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/3	Programmer	-	Oct	DWord	1,234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/4	Programmer	-	Oct	DWord	1 2 3	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/5	Programmer	-	Oct	DWord	1'2'3'4	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/6	Programmer	-	Oct	DWord	1_2_3_4	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/7	Programmer	-	Oct	DWord	\n\r1,234\n	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/8	Programmer	-	Oct	DWord	\n1+2\t\r	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/9	Programmer	-	Oct	DWord	\n 1+\n2 	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/10	Programmer	-	Oct	DWord	1"2	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/11	Programmer	-	Oct	DWord	(123)+(456)	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/12	Programmer	-	Oct	DWord	37777777777	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/13	Programmer	-	Oct	DWord	0t1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/14	Programmer	-	Oct	DWord	0T1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/15	Programmer	-	Oct	DWord	0o1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/16	Programmer	-	Oct	DWord	0O1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/17	Programmer	-	Oct	DWord	1234u	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/18	Programmer	-	Oct	DWord	1234ul	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/19	Programmer	-	Oct	DWord	1234ULL	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/20	Programmer	-	Oct	DWord	+123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/21	Programmer	-	Oct	DWord	1.23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/22	Programmer	-	Oct	DWord	1''2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/23	Programmer	-	Oct	DWord	'123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/24	Programmer	-	Oct	DWord	123'	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/25	Programmer	-	Oct	DWord	1__2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/26	Programmer	-	Oct	DWord	_123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/27	Programmer	-	Oct	DWord	123_	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/28	Programmer	-	Oct	DWord	-133	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/29	Programmer	-	Oct	DWord	1.2e23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/30	Programmer	-	Oct	DWord	1.2e+023	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/31	Programmer	-	Oct	DWord	12345e-23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/32	Programmer	-	Oct	DWord	abcdef	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/33	Programmer	-	Oct	DWord	xyz	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/34	Programmer	-	Oct	DWord	ABab	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/35	Programmer	-	Oct	DWord	e+234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/36	Programmer	-	Oct	DWord	377777777771	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/37	Programmer	-	Oct	DWord	40000000000	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/38	Programmer	-	Oct	DWord	SIN(2)	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/39	Programmer	-	Oct	DWord	123+-234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/40	Programmer	-	Oct	DWord	0ot1234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/41	Programmer	-	Oct	DWord	1234uu	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctDword/42	Programmer	-	Oct	DWord	1234ulll	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/1	Programmer	-	Oct	Word	123	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/2	Programmer	-	Oct	Word	123+456	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/3	Programmer	-	Oct	Word	1,234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/4	Programmer	-	Oct	Word	1 2 3	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/5	Programmer	-	Oct	Word	1'2'3'4	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/6	Programmer	-	Oct	Word	1_2_3_4	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/7	Programmer	-	Oct	Word	\n1+2\t\r	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/8	Programmer	-	Oct	Word	1"2	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/9	Programmer	-	Oct	Word	(123)+(456)	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/10	Programmer	-	Oct	Word	177777	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/11	Programmer	-	Oct	Word	0t1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/12	Programmer	-	Oct	Word	0T1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/13	Programmer	-	Oct	Word	0o1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/14	Programmer	-	Oct	Word	0O1234	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/15	Programmer	-	Oct	Word	1234u	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/16	Programmer	-	Oct	Word	1234ul	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/17	Programmer	-	Oct	Word	1234ULL	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/18	Programmer	-	Oct	Word	+123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/19	Programmer	-	Oct	Word	1.23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/20	Programmer	-	Oct	Word	1''2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/21	Programmer	-	Oct	Word	'123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/22	Programmer	-	Oct	Word	123'	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/23	Programmer	-	Oct	Word	1__2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/24	Programmer	-	Oct	Word	_123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/25	Programmer	-	Oct	Word	123_	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/26	Programmer	-	Oct	Word	-133	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/27	Programmer	-	Oct	Word	1.2e23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/28	Programmer	-	Oct	Word	1.2e+023	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/29	Programmer	-	Oct	Word	12345e-23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/30	Programmer	-	Oct	Word	abcdef	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/31	Programmer	-	Oct	Word	xyz	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/32	Programmer	-	Oct	Word	ABab	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/33	Programmer	-	Oct	Word	e+234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/34	Programmer	-	Oct	Word	1777771	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/35	Programmer	-	Oct	Word	200000	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/36	Programmer	-	Oct	Word	SIN(2)	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/37	Programmer	-	Oct	Word	123+-234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/38	Programmer	-	Oct	Word	0ot1234	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/39	Programmer	-	Oct	Word	1234uu	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctWord/40	Programmer	-	Oct	Word	1234ulll	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/1	Programmer	-	Oct	Byte	13	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/2	Programmer	-	Oct	Byte	13+46	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/3	Programmer	-	Oct	Byte	1,3	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/4	Programmer	-	Oct	Byte	1 3	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/5	Programmer	-	Oct	Byte	1'2'3	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/6	Programmer	-	Oct	Byte	1_2_3	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/7	Programmer	-	Oct	Byte	1"2	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/8	Programmer	-	Oct	Byte	377	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/9	Programmer	-	Oct	Byte	0t123	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/10	Programmer	-	Oct	Byte	0T123	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/11	Programmer	-	Oct	Byte	0o123	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/12	Programmer	-	Oct	Byte	0O123	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/13	Programmer	-	Oct	Byte	123u	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/14	Programmer	-	Oct	Byte	123ul	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/15	Programmer	-	Oct	Byte	123ULL	accept
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/16	Programmer	-	Oct	Byte	+123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/17	Programmer	-	Oct	Byte	1.23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/18	Programmer	-	Oct	Byte	1''2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/19	Programmer	-	Oct	Byte	'123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/20	Programmer	-	Oct	Byte	123'	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/21	Programmer	-	Oct	Byte	1__2	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/22	Programmer	-	Oct	Byte	_123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/23	Programmer	-	Oct	Byte	123_	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/24	Programmer	-	Oct	Byte	-13	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/25	Programmer	-	Oct	Byte	1.2e23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/26	Programmer	-	Oct	Byte	1.2e+023	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/27	Programmer	-	Oct	Byte	15e-23	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/28	Programmer	-	Oct	Byte	abcdef	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/29	Programmer	-	Oct	Byte	xyz	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/30	Programmer	-	Oct	Byte	ABab	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/31	Programmer	-	Oct	Byte	e+24	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/32	Programmer	-	Oct	Byte	477	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/33	Programmer	-	Oct	Byte	400	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/34	Programmer	-	Oct	Byte	SIN(2)	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/35	Programmer	-	Oct	Byte	123+-34	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/36	Programmer	-	Oct	Byte	0ot123	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/37	Programmer	-	Oct	Byte	123uu	NoOp
+paste/ValidateProgrammerOctPasteExpressionTest/ProgrammerOctByte/38	Programmer	-	Oct	Byte	123ulll	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/1	Programmer	-	Hex	QWord	123	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/2	Programmer	-	Hex	QWord	123+456	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/3	Programmer	-	Hex	QWord	1,234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/4	Programmer	-	Hex	QWord	1 2 3	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/5	Programmer	-	Hex	QWord	1'2'3'4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/6	Programmer	-	Hex	QWord	1_2_3_4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/7	Programmer	-	Hex	QWord	12345e-23	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/8	Programmer	-	Hex	QWord	\n\r1,234\n	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/9	Programmer	-	Hex	QWord	\n1+2\t\r	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/10	Programmer	-	Hex	QWord	\n1+2\t\r	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/11	Programmer	-	Hex	QWord	\n 1+\n2 	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/12	Programmer	-	Hex	QWord	e+234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/13	Programmer	-	Hex	QWord	1"2	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/14	Programmer	-	Hex	QWord	(123)+(456)	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/15	Programmer	-	Hex	QWord	abcdef	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/16	Programmer	-	Hex	QWord	ABab	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/17	Programmer	-	Hex	QWord	ABCDF21abc41a	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/18	Programmer	-	Hex	QWord	0x1234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/19	Programmer	-	Hex	QWord	0xab12	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/20	Programmer	-	Hex	QWord	0X1234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/21	Programmer	-	Hex	QWord	AB12h	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/22	Programmer	-	Hex	QWord	BC34H	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/23	Programmer	-	Hex	QWord	1234u	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/24	Programmer	-	Hex	QWord	1234ul	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/25	Programmer	-	Hex	QWord	1234ULL	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/26	Programmer	-	Hex	QWord	2+2=	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/27	Programmer	-	Hex	QWord	2+2=   	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/28	Programmer	-	Hex	QWord	A4C3%12	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/29	Programmer	-	Hex	QWord	1233%AB	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/30	Programmer	-	Hex	QWord	FFC1%F2	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/31	Programmer	-	Hex	QWord	+123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/32	Programmer	-	Hex	QWord	1.23	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/33	Programmer	-	Hex	QWord	1''2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/34	Programmer	-	Hex	QWord	'123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/35	Programmer	-	Hex	QWord	123'	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/36	Programmer	-	Hex	QWord	1__2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/37	Programmer	-	Hex	QWord	_123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/38	Programmer	-	Hex	QWord	123_	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/39	Programmer	-	Hex	QWord	-133	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/40	Programmer	-	Hex	QWord	1.2e+023	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/41	Programmer	-	Hex	QWord	1.2e23	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/42	Programmer	-	Hex	QWord	xyz	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/43	Programmer	-	Hex	QWord	ABCDEF21abc41abc7	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/44	Programmer	-	Hex	QWord	SIN(2)	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/45	Programmer	-	Hex	QWord	123+-234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/46	Programmer	-	Hex	QWord	1234x	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/47	Programmer	-	Hex	QWord	A0x1234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/48	Programmer	-	Hex	QWord	0xx1234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/49	Programmer	-	Hex	QWord	1234uu	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/50	Programmer	-	Hex	QWord	1234ulll	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/51	Programmer	-	Hex	QWord	2+2==	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexQword/52	Programmer	-	Hex	QWord	2=+2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/1	Programmer	-	Hex	DWord	123	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/2	Programmer	-	Hex	DWord	123+456	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/3	Programmer	-	Hex	DWord	1,234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/4	Programmer	-	Hex	DWord	1 2 3	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/5	Programmer	-	Hex	DWord	1'2'3'4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/6	Programmer	-	Hex	DWord	1_2_3_4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/7	Programmer	-	Hex	DWord	12345e-23	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/8	Programmer	-	Hex	DWord	\n\r1,234\n	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/9	Programmer	-	Hex	DWord	\n1+2\t\r	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/10	Programmer	-	Hex	DWord	\n 1+\n2 	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/11	Programmer	-	Hex	DWord	e+234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/12	Programmer	-	Hex	DWord	1"2	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/13	Programmer	-	Hex	DWord	(123)+(456)	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/14	Programmer	-	Hex	DWord	abcdef	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/15	Programmer	-	Hex	DWord	ABab	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/16	Programmer	-	Hex	DWord	ABCD123a	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/17	Programmer	-	Hex	DWord	0x1234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/18	Programmer	-	Hex	DWord	0xab12	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/19	Programmer	-	Hex	DWord	0X1234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/20	Programmer	-	Hex	DWord	AB12h	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/21	Programmer	-	Hex	DWord	BC34H	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/22	Programmer	-	Hex	DWord	1234u	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/23	Programmer	-	Hex	DWord	1234ul	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/24	Programmer	-	Hex	DWord	1234ULL	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/25	Programmer	-	Hex	DWord	+123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/26	Programmer	-	Hex	DWord	1.23	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/27	Programmer	-	Hex	DWord	1''2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/28	Programmer	-	Hex	DWord	'123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/29	Programmer	-	Hex	DWord	123'	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/30	Programmer	-	Hex	DWord	1__2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/31	Programmer	-	Hex	DWord	_123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/32	Programmer	-	Hex	DWord	123_	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/33	Programmer	-	Hex	DWord	-133	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/34	Programmer	-	Hex	DWord	1.2e+023	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/35	Programmer	-	Hex	DWord	1.2e23	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/36	Programmer	-	Hex	DWord	xyz	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/37	Programmer	-	Hex	DWord	ABCD123ab	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/38	Programmer	-	Hex	DWord	SIN(2)	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/39	Programmer	-	Hex	DWord	123+-234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/40	Programmer	-	Hex	DWord	1234x	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/41	Programmer	-	Hex	DWord	A0x1234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/42	Programmer	-	Hex	DWord	0xx1234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/43	Programmer	-	Hex	DWord	1234uu	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexDword/44	Programmer	-	Hex	DWord	1234ulll	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/1	Programmer	-	Hex	Word	123	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/2	Programmer	-	Hex	Word	13+456	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/3	Programmer	-	Hex	Word	1,34	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/4	Programmer	-	Hex	Word	12 3	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/5	Programmer	-	Hex	Word	1'2'3'4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/6	Programmer	-	Hex	Word	1_2_3_4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/7	Programmer	-	Hex	Word	15e-23	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/8	Programmer	-	Hex	Word	\r1	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/9	Programmer	-	Hex	Word	\n\r1,4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/10	Programmer	-	Hex	Word	\n1,4\n	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/11	Programmer	-	Hex	Word	\n1+2\t\r	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/12	Programmer	-	Hex	Word	\n 1+\n2 	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/13	Programmer	-	Hex	Word	e+24	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/14	Programmer	-	Hex	Word	1"2	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/15	Programmer	-	Hex	Word	(23)+(4)	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/16	Programmer	-	Hex	Word	aef	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/17	Programmer	-	Hex	Word	ABab	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/18	Programmer	-	Hex	Word	A1a3	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/19	Programmer	-	Hex	Word	FFFF	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/20	Programmer	-	Hex	Word	0x1234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/21	Programmer	-	Hex	Word	0xab12	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/22	Programmer	-	Hex	Word	0X1234	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/23	Programmer	-	Hex	Word	AB12h	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/24	Programmer	-	Hex	Word	BC34H	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/25	Programmer	-	Hex	Word	1234u	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/26	Programmer	-	Hex	Word	1234ul	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/27	Programmer	-	Hex	Word	1234ULL	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/28	Programmer	-	Hex	Word	+123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/29	Programmer	-	Hex	Word	1.23	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/30	Programmer	-	Hex	Word	1''2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/31	Programmer	-	Hex	Word	'123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/32	Programmer	-	Hex	Word	123'	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/33	Programmer	-	Hex	Word	1__2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/34	Programmer	-	Hex	Word	_123	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/35	Programmer	-	Hex	Word	123_	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/36	Programmer	-	Hex	Word	-133	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/37	Programmer	-	Hex	Word	1.2e+023	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/38	Programmer	-	Hex	Word	1.2e23	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/39	Programmer	-	Hex	Word	xyz	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/40	Programmer	-	Hex	Word	A1a3b	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/41	Programmer	-	Hex	Word	SIN(2)	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/42	Programmer	-	Hex	Word	123+-234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/43	Programmer	-	Hex	Word	1234x	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/44	Programmer	-	Hex	Word	A0x1234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/45	Programmer	-	Hex	Word	0xx1234	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/46	Programmer	-	Hex	Word	1234uu	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexWord/47	Programmer	-	Hex	Word	1234ulll	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/1	Programmer	-	Hex	Byte	13	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/2	Programmer	-	Hex	Byte	13+6	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/3	Programmer	-	Hex	Byte	1,4	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/4	Programmer	-	Hex	Byte	2 3	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/5	Programmer	-	Hex	Byte	1'2	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/6	Programmer	-	Hex	Byte	1_2	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/7	Programmer	-	Hex	Byte	5e-3	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/8	Programmer	-	Hex	Byte	\r1	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/9	Programmer	-	Hex	Byte	a	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/10	Programmer	-	Hex	Byte	ab	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/11	Programmer	-	Hex	Byte	A1	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/12	Programmer	-	Hex	Byte	0x12	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/13	Programmer	-	Hex	Byte	0xab	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/14	Programmer	-	Hex	Byte	0X12	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/15	Programmer	-	Hex	Byte	A9h	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/16	Programmer	-	Hex	Byte	B8H	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/17	Programmer	-	Hex	Byte	12u	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/18	Programmer	-	Hex	Byte	12ul	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/19	Programmer	-	Hex	Byte	12ULL	accept
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/20	Programmer	-	Hex	Byte	+3	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/21	Programmer	-	Hex	Byte	1.2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/22	Programmer	-	Hex	Byte	1''2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/23	Programmer	-	Hex	Byte	'12	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/24	Programmer	-	Hex	Byte	12'	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/25	Programmer	-	Hex	Byte	1__2	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/26	Programmer	-	Hex	Byte	_12	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/27	Programmer	-	Hex	Byte	12_	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/28	Programmer	-	Hex	Byte	-3	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/29	Programmer	-	Hex	Byte	1.1e+02	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/30	Programmer	-	Hex	Byte	1.2e3	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/31	Programmer	-	Hex	Byte	xz	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/32	Programmer	-	Hex	Byte	A3a	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/33	Programmer	-	Hex	Byte	SIN(2)	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/34	Programmer	-	Hex	Byte	13+-23	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/35	Programmer	-	Hex	Byte	12x	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/36	Programmer	-	Hex	Byte	A0x1	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/37	Programmer	-	Hex	Byte	0xx12	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/38	Programmer	-	Hex	Byte	12uu	NoOp
+paste/ValidateProgrammerHexPasteExpressionTest/ProgrammerHexByte/39	Programmer	-	Hex	Byte	12ulll	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/1	Programmer	-	Bin	QWord	100	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/2	Programmer	-	Bin	QWord	100+101	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/3	Programmer	-	Bin	QWord	1,001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/4	Programmer	-	Bin	QWord	1 0 1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/5	Programmer	-	Bin	QWord	1'0'0'1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/6	Programmer	-	Bin	QWord	1_0_0_1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/7	Programmer	-	Bin	QWord	\n\r1,010\n	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/8	Programmer	-	Bin	QWord	\n1+11\t\r	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/9	Programmer	-	Bin	QWord	\n 1+\n1 	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/10	Programmer	-	Bin	QWord	1"1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/11	Programmer	-	Bin	QWord	(101)+(10)	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/12	Programmer	-	Bin	QWord	0b1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/13	Programmer	-	Bin	QWord	0B1111	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/14	Programmer	-	Bin	QWord	0y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/15	Programmer	-	Bin	QWord	0Y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/16	Programmer	-	Bin	QWord	1100b	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/17	Programmer	-	Bin	QWord	1101B	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/18	Programmer	-	Bin	QWord	1111u	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/19	Programmer	-	Bin	QWord	1111ul	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/20	Programmer	-	Bin	QWord	1111ULL	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/21	Programmer	-	Bin	QWord	1010101010101010101010101011110110100100101010101001010101001010	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/22	Programmer	-	Bin	QWord	1+10=	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/23	Programmer	-	Bin	QWord	1+10=   	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/24	Programmer	-	Bin	QWord	1001%10	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/25	Programmer	-	Bin	QWord	+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/26	Programmer	-	Bin	QWord	1.01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/27	Programmer	-	Bin	QWord	1''0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/28	Programmer	-	Bin	QWord	'101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/29	Programmer	-	Bin	QWord	101'	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/30	Programmer	-	Bin	QWord	1__0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/31	Programmer	-	Bin	QWord	_101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/32	Programmer	-	Bin	QWord	101_	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/33	Programmer	-	Bin	QWord	-10101001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/34	Programmer	-	Bin	QWord	123	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/35	Programmer	-	Bin	QWord	1.2e23	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/36	Programmer	-	Bin	QWord	1.2e+023	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/37	Programmer	-	Bin	QWord	101010e-1010	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/38	Programmer	-	Bin	QWord	abcdef	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/39	Programmer	-	Bin	QWord	xyz	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/40	Programmer	-	Bin	QWord	ABab	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/41	Programmer	-	Bin	QWord	e+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/42	Programmer	-	Bin	QWord	b1001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/43	Programmer	-	Bin	QWord	10b01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/44	Programmer	-	Bin	QWord	0x10	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/45	Programmer	-	Bin	QWord	1001x	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/46	Programmer	-	Bin	QWord	1001h	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/47	Programmer	-	Bin	QWord	0bb1111	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/48	Programmer	-	Bin	QWord	1111uu	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/49	Programmer	-	Bin	QWord	1111ulll	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/50	Programmer	-	Bin	QWord	10101010101010101010101010111101101001001010101010010101010010100	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/51	Programmer	-	Bin	QWord	SIN(01010)	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/52	Programmer	-	Bin	QWord	10+-10101010101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/53	Programmer	-	Bin	QWord	1+10==	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinQword/54	Programmer	-	Bin	QWord	1=+10	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/1	Programmer	-	Bin	DWord	100	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/2	Programmer	-	Bin	DWord	100+101	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/3	Programmer	-	Bin	DWord	1,001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/4	Programmer	-	Bin	DWord	1 0 1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/5	Programmer	-	Bin	DWord	1'0'0'1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/6	Programmer	-	Bin	DWord	1_0_0_1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/7	Programmer	-	Bin	DWord	\n\r1,010\n	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/8	Programmer	-	Bin	DWord	\n1+11\t\r	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/9	Programmer	-	Bin	DWord	\n 1+\n1 	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/10	Programmer	-	Bin	DWord	1"1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/11	Programmer	-	Bin	DWord	(101)+(10)	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/12	Programmer	-	Bin	DWord	0b1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/13	Programmer	-	Bin	DWord	0B1111	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/14	Programmer	-	Bin	DWord	0y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/15	Programmer	-	Bin	DWord	0Y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/16	Programmer	-	Bin	DWord	1100b	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/17	Programmer	-	Bin	DWord	1101B	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/18	Programmer	-	Bin	DWord	1111u	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/19	Programmer	-	Bin	DWord	1111ul	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/20	Programmer	-	Bin	DWord	1111ULL	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/21	Programmer	-	Bin	DWord	10101001001010101101010111111100	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/22	Programmer	-	Bin	DWord	+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/23	Programmer	-	Bin	DWord	1.01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/24	Programmer	-	Bin	DWord	1''0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/25	Programmer	-	Bin	DWord	'101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/26	Programmer	-	Bin	DWord	101'	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/27	Programmer	-	Bin	DWord	1__0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/28	Programmer	-	Bin	DWord	_101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/29	Programmer	-	Bin	DWord	101_	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/30	Programmer	-	Bin	DWord	-10101001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/31	Programmer	-	Bin	DWord	123	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/32	Programmer	-	Bin	DWord	1.2e23	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/33	Programmer	-	Bin	DWord	1.2e+023	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/34	Programmer	-	Bin	DWord	101010e-1010	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/35	Programmer	-	Bin	DWord	abcdef	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/36	Programmer	-	Bin	DWord	xyz	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/37	Programmer	-	Bin	DWord	ABab	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/38	Programmer	-	Bin	DWord	e+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/39	Programmer	-	Bin	DWord	b1001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/40	Programmer	-	Bin	DWord	10b01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/41	Programmer	-	Bin	DWord	0x10	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/42	Programmer	-	Bin	DWord	1001x	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/43	Programmer	-	Bin	DWord	1001h	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/44	Programmer	-	Bin	DWord	0bb1111	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/45	Programmer	-	Bin	DWord	1111uu	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/46	Programmer	-	Bin	DWord	1111ulll	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/47	Programmer	-	Bin	DWord	101010010010101011010101111111001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/48	Programmer	-	Bin	DWord	SIN(01010)	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinDword/49	Programmer	-	Bin	DWord	10+-10101010101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/1	Programmer	-	Bin	Word	100	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/2	Programmer	-	Bin	Word	100+101	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/3	Programmer	-	Bin	Word	1,001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/4	Programmer	-	Bin	Word	1 0 1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/5	Programmer	-	Bin	Word	1'0'0'1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/6	Programmer	-	Bin	Word	1_0_0_1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/7	Programmer	-	Bin	Word	\n\r1,010\n	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/8	Programmer	-	Bin	Word	\n1+11\t\r	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/9	Programmer	-	Bin	Word	\n 1+\n1 	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/10	Programmer	-	Bin	Word	1"1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/11	Programmer	-	Bin	Word	(101)+(10)	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/12	Programmer	-	Bin	Word	0b1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/13	Programmer	-	Bin	Word	0B1111	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/14	Programmer	-	Bin	Word	0y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/15	Programmer	-	Bin	Word	0Y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/16	Programmer	-	Bin	Word	1100b	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/17	Programmer	-	Bin	Word	1101B	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/18	Programmer	-	Bin	Word	1111u	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/19	Programmer	-	Bin	Word	1111ul	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/20	Programmer	-	Bin	Word	1111ULL	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/21	Programmer	-	Bin	Word	1010101010010010	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/22	Programmer	-	Bin	Word	+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/23	Programmer	-	Bin	Word	1.01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/24	Programmer	-	Bin	Word	1''0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/25	Programmer	-	Bin	Word	'101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/26	Programmer	-	Bin	Word	101'	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/27	Programmer	-	Bin	Word	1__0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/28	Programmer	-	Bin	Word	_101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/29	Programmer	-	Bin	Word	101_	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/30	Programmer	-	Bin	Word	-10101001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/31	Programmer	-	Bin	Word	123	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/32	Programmer	-	Bin	Word	1.2e23	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/33	Programmer	-	Bin	Word	1.2e+023	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/34	Programmer	-	Bin	Word	101010e-1010	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/35	Programmer	-	Bin	Word	abcdef	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/36	Programmer	-	Bin	Word	xyz	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/37	Programmer	-	Bin	Word	ABab	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/38	Programmer	-	Bin	Word	e+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/39	Programmer	-	Bin	Word	b1001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/40	Programmer	-	Bin	Word	10b01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/41	Programmer	-	Bin	Word	0x10	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/42	Programmer	-	Bin	Word	1001x	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/43	Programmer	-	Bin	Word	1001h	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/44	Programmer	-	Bin	Word	0bb1111	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/45	Programmer	-	Bin	Word	1111uu	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/46	Programmer	-	Bin	Word	1111ulll	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/47	Programmer	-	Bin	Word	10101010100100101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/48	Programmer	-	Bin	Word	SIN(01010)	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinWord/49	Programmer	-	Bin	Word	10+-10101010101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/1	Programmer	-	Bin	Byte	100	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/2	Programmer	-	Bin	Byte	100+101	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/3	Programmer	-	Bin	Byte	1,001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/4	Programmer	-	Bin	Byte	1 0 1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/5	Programmer	-	Bin	Byte	1'0'0'1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/6	Programmer	-	Bin	Byte	1_0_0_1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/7	Programmer	-	Bin	Byte	\n\r1,010\n	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/8	Programmer	-	Bin	Byte	\n 1+\n1 	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/9	Programmer	-	Bin	Byte	1"1	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/10	Programmer	-	Bin	Byte	(101)+(10)	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/11	Programmer	-	Bin	Byte	0b1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/12	Programmer	-	Bin	Byte	0B1111	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/13	Programmer	-	Bin	Byte	0y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/14	Programmer	-	Bin	Byte	0Y1001	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/15	Programmer	-	Bin	Byte	1100b	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/16	Programmer	-	Bin	Byte	1101B	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/17	Programmer	-	Bin	Byte	1111u	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/18	Programmer	-	Bin	Byte	1111ul	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/19	Programmer	-	Bin	Byte	1111ULL	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/20	Programmer	-	Bin	Byte	10100010	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/21	Programmer	-	Bin	Byte	11111111	accept
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/22	Programmer	-	Bin	Byte	+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/23	Programmer	-	Bin	Byte	1.01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/24	Programmer	-	Bin	Byte	1''0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/25	Programmer	-	Bin	Byte	'101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/26	Programmer	-	Bin	Byte	101'	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/27	Programmer	-	Bin	Byte	1__0	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/28	Programmer	-	Bin	Byte	_101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/29	Programmer	-	Bin	Byte	101_	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/30	Programmer	-	Bin	Byte	-10101001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/31	Programmer	-	Bin	Byte	123	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/32	Programmer	-	Bin	Byte	1.2e23	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/33	Programmer	-	Bin	Byte	1.2e+023	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/34	Programmer	-	Bin	Byte	101010e-1010	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/35	Programmer	-	Bin	Byte	abcdef	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/36	Programmer	-	Bin	Byte	xyz	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/37	Programmer	-	Bin	Byte	ABab	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/38	Programmer	-	Bin	Byte	e+10101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/39	Programmer	-	Bin	Byte	b1001	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/40	Programmer	-	Bin	Byte	10b01	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/41	Programmer	-	Bin	Byte	0x10	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/42	Programmer	-	Bin	Byte	1001x	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/43	Programmer	-	Bin	Byte	1001h	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/44	Programmer	-	Bin	Byte	0bb1111	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/45	Programmer	-	Bin	Byte	1111uu	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/46	Programmer	-	Bin	Byte	1111ulll	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/47	Programmer	-	Bin	Byte	101000101	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/48	Programmer	-	Bin	Byte	100000000	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/49	Programmer	-	Bin	Byte	SIN(01010)	NoOp
+paste/ValidateProgrammerBinPasteExpressionTest/ProgrammerBinByte/50	Programmer	-	Bin	Byte	10+-1010101	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/1	None	Converter	Unknown	Unknown	123	accept
+paste/ValidateConverterPasteExpressionTest/Converter/2	None	Converter	Unknown	Unknown	+123	accept
+paste/ValidateConverterPasteExpressionTest/Converter/3	None	Converter	Unknown	Unknown	-133	accept
+paste/ValidateConverterPasteExpressionTest/Converter/4	None	Converter	Unknown	Unknown	12345.	accept
+paste/ValidateConverterPasteExpressionTest/Converter/5	None	Converter	Unknown	Unknown	012.012	accept
+paste/ValidateConverterPasteExpressionTest/Converter/6	None	Converter	Unknown	Unknown	1,234	accept
+paste/ValidateConverterPasteExpressionTest/Converter/7	None	Converter	Unknown	Unknown	1 2 3	accept
+paste/ValidateConverterPasteExpressionTest/Converter/8	None	Converter	Unknown	Unknown	\n\r1,234\n	accept
+paste/ValidateConverterPasteExpressionTest/Converter/9	None	Converter	Unknown	Unknown	\n12\t\r	accept
+paste/ValidateConverterPasteExpressionTest/Converter/10	None	Converter	Unknown	Unknown	1"2	accept
+paste/ValidateConverterPasteExpressionTest/Converter/11	None	Converter	Unknown	Unknown	100=	accept
+paste/ValidateConverterPasteExpressionTest/Converter/12	None	Converter	Unknown	Unknown	100=   	accept
+paste/ValidateConverterPasteExpressionTest/Converter/13	None	Converter	Unknown	Unknown	(123)+(456)	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/14	None	Converter	Unknown	Unknown	1.2e23	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/15	None	Converter	Unknown	Unknown	12345e-23	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/16	None	Converter	Unknown	Unknown	\n 1+\n2 	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/17	None	Converter	Unknown	Unknown	123+456	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/18	None	Converter	Unknown	Unknown	abcdef	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/19	None	Converter	Unknown	Unknown	\n 1+\n2 	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/20	None	Converter	Unknown	Unknown	xyz	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/21	None	Converter	Unknown	Unknown	ABab	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/22	None	Converter	Unknown	Unknown	e+234	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/23	None	Converter	Unknown	Unknown	12345678912345678	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/24	None	Converter	Unknown	Unknown	SIN(2)	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/25	None	Converter	Unknown	Unknown	123+-234	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/26	None	Converter	Unknown	Unknown	100==	NoOp
+paste/ValidateConverterPasteExpressionTest/Converter/27	None	Converter	Unknown	Unknown	=100	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/1	Programmer	-	Dec	Byte	0n127	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/2	Programmer	-	Dec	Byte	0n128	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/3	Programmer	-	Dec	Word	0n32767	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/4	Programmer	-	Dec	Word	0n32768	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/5	Programmer	-	Oct	Byte	0o377	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/6	Programmer	-	Oct	Byte	0o400	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/7	Programmer	-	Oct	Word	0t177777	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/8	Programmer	-	Oct	Word	0t200000	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/9	Programmer	-	Bin	Byte	0b11111111	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/10	Programmer	-	Bin	Byte	0b100000000	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/11	Programmer	-	Bin	Word	0y1111111111111111	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/12	Programmer	-	Bin	Word	0y10000000000000000	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/13	Programmer	-	Hex	Byte	0xFF	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/14	Programmer	-	Hex	Byte	0x100	NoOp
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/15	Programmer	-	Hex	Word	0xFFFF	accept
+paste/ProgrammerPrefixedValuesRespectByteAndWordRanges/16	Programmer	-	Hex	Word	0x10000	NoOp

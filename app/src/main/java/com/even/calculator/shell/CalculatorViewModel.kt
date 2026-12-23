@@ -1,0 +1,85 @@
+package com.even.calculator.shell
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import com.even.calculator.calccore.localization.JvmLocaleProvider
+import com.even.calculator.calccore.localization.LocalizationSettings
+import com.even.calculator.calccore.session.CalculatorSession
+import com.even.calculator.calccore.session.CalculatorState
+import com.even.calculator.calccore.session.Key
+import com.even.calculator.calccore.session.Radix
+import com.even.calculator.calccore.session.WordSize
+import com.even.calculator.calccore.session.SessionMode
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import java.util.Locale
+
+/** Remembers the mode last used. */
+internal interface ModeStore {
+    fun load(): SessionMode
+    fun save(mode: SessionMode)
+}
+
+internal class PreferencesModeStore(context: Context) : ModeStore {
+    private val prefs = context.getSharedPreferences("calculator", Context.MODE_PRIVATE)
+    override fun load(): SessionMode = prefs.getString("mode", null)?.let { name -> SessionMode.values().firstOrNull { it.name == name } } ?: SessionMode.Standard
+    override fun save(mode: SessionMode) = prefs.edit().putString("mode", mode.name).apply()
+}
+
+internal enum class UiMessage { PasteRejected }
+
+/**
+ * Holds the calculation across configuration changes. All logic is in [CalculatorSession]; this only turns its states
+ * into a flow and tells the screen the one thing it must say (a rejected paste). Calls are made on the main thread.
+ */
+internal class CalculatorViewModel(private val session: CalculatorSession, private val store: ModeStore, val decimalSeparator: Char = '.') : ViewModel() {
+    private val _state = MutableStateFlow(session.state)
+    val state: StateFlow<CalculatorState> = _state.asStateFlow()
+    private val _messages = MutableSharedFlow<UiMessage>(extraBufferCapacity = 4)
+    val messages: SharedFlow<UiMessage> = _messages.asSharedFlow()
+
+    fun press(key: Key) { _state.value = session.press(key) }
+    fun setMode(mode: SessionMode) { store.save(mode); _state.value = session.setMode(mode) }
+    fun copyValue(): String = session.copyValue()
+    fun paste(text: String) {
+        val result = session.paste(text)
+        _state.value = result.state
+        if (!result.accepted) _messages.tryEmit(UiMessage.PasteRejected)
+    }
+    fun setRadix(radix: Radix) { _state.value = session.setRadix(radix) }
+    fun setWordSize(size: WordSize) { _state.value = session.setWordSize(size) }
+    fun toggleBit(index: Int) { _state.value = session.toggleBit(index) }
+    fun memorize() { _state.value = session.memorize() }
+    fun memoryLoad(i: Int) { _state.value = session.memoryLoad(i) }
+    fun memoryAdd(i: Int) { _state.value = session.memoryAdd(i) }
+    fun memorySubtract(i: Int) { _state.value = session.memorySubtract(i) }
+    fun memoryClear(i: Int) { _state.value = session.memoryClear(i) }
+    fun memoryClearAll() { _state.value = session.memoryClearAll() }
+    fun selectHistory(i: Int) { _state.value = session.selectHistory(i) }
+    fun deleteHistory(i: Int) { _state.value = session.deleteHistory(i) }
+    fun clearHistory() { _state.value = session.clearHistory() }
+
+    class Factory(private val context: Context) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+            val store = PreferencesModeStore(context.applicationContext)
+            val settings = LocalizationSettings(JvmLocaleProvider.localeData(Locale.getDefault()))
+            return CalculatorViewModel(CalculatorSession(settings, store.load()), store, settings.getDecimalSeparator()) as T
+        }
+    }
+}
+
+/** The operator waiting in the expression, from its text (the engine writes `+`, `-`, `×`, `÷` between spaces). */
+internal fun pendingOperator(expressionText: String): Key? = when {
+    expressionText.endsWith(" + ") -> Key.Add
+    expressionText.endsWith(" - ") -> Key.Subtract
+    expressionText.endsWith(" \u00d7 ") -> Key.Multiply
+    expressionText.endsWith(" \u00f7 ") -> Key.Divide
+    else -> null
+}

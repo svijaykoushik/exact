@@ -1,0 +1,2 @@
+# Upstream TestDriver::Test calls not turned into vectors, with the reason. Generated; do not edit.
+upstream-manager/CalculatorManagerTestNestedImplicitMultiplication/6	line 708	cleanup=false: depends on state left by the previous case

@@ -1,0 +1,245 @@
+package com.even.calculator.shell
+
+import android.content.ClipData
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.even.calculator.R
+import com.even.calculator.calccore.session.CalculatorState
+import com.even.calculator.calccore.session.Key
+import com.even.calculator.calccore.session.SessionMode
+import com.even.calculator.design.CalcDimens
+import com.even.calculator.design.CalcDisplay
+import com.even.calculator.design.CalcKey
+import com.even.calculator.design.HistoryPanel
+import com.even.calculator.design.KeyRole
+import com.even.calculator.design.MemoryPanel
+import com.even.calculator.design.ModeSwitcher
+import com.even.calculator.design.info
+import com.even.calculator.programmer.BitPanel
+import com.even.calculator.programmer.ProgrammerKeypad
+import com.even.calculator.programmer.RadixSelector
+import com.even.calculator.programmer.WordSizeSelector
+import com.even.calculator.scientific.ScientificKeypad
+import com.even.calculator.standard.StandardKeypad
+import kotlinx.coroutines.launch
+
+private enum class Panel { None, History, Memory }
+
+/** The calculator: mode switcher, display, memory bar, keypad, and the history and memory panels. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CalculatorScreen(vm: CalculatorViewModel, onOpenLicenses: () -> Unit) {
+    val state by vm.state.collectAsState()
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val clipboard = LocalClipboard.current
+    var panelOrdinal by rememberSaveable { mutableIntStateOf(Panel.None.ordinal) }
+    var overflow by remember { mutableStateOf(false) }
+    val programmer = state.mode == SessionMode.Programmer
+    // the programmer calculator has no history, whatever panel was open in the mode before
+    val panel = Panel.values()[panelOrdinal].let { if (programmer && it == Panel.History) Panel.None else it }
+    val rejected = stringResource(R.string.message_paste_rejected)
+    val copied = stringResource(R.string.message_copied)
+
+    LaunchedEffect(vm) {
+        vm.messages.collect { snackbar.showSnackbar(rejected) }
+    }
+
+    val copy: () -> Unit = {
+        scope.launch {
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("calculator", vm.copyValue())))
+            snackbar.showSnackbar(copied)
+        }
+    }
+    val paste: () -> Unit = {
+        scope.launch {
+            val text = clipboard.getClipEntry()?.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString()
+            if (text != null) vm.paste(text)
+        }
+    }
+
+    BoxWithConstraints(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+        val wide = maxWidth >= CalcDimens.WideWindowDp.dp
+        Row(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.weight(1f).fillMaxSize()) {
+                TopBar(state.mode, vm::setMode, onOpenLicenses = onOpenLicenses, overflow = overflow, setOverflow = { overflow = it })
+                val historyLabel = stringResource(R.string.history)
+                CalcDisplay(
+                    primary = state.primaryText,
+                    expression = state.expressionText,
+                    onCopy = copy,
+                    onPaste = paste,
+                    // the display takes the height the keypad leaves, so the keys sit at the bottom with no gap
+                    // in programmer mode the controls are tall: the display keeps a fixed height and the controls scroll in the rest
+                    modifier = if (programmer) Modifier.heightIn(min = 96.dp) else Modifier.weight(1f).heightIn(min = 128.dp),
+                    primarySize = when (state.mode) {
+                        SessionMode.Standard -> 72.sp
+                        SessionMode.Scientific -> 52.sp
+                        SessionMode.Programmer -> 40.sp
+                    },
+                    corner = if (wide || programmer) null else ({
+                        IconButton(onClick = { panelOrdinal = Panel.History.ordinal }, modifier = Modifier.testTag("history-button").semantics { contentDescription = historyLabel }) {
+                            Icon(painterResource(R.drawable.ic_history), contentDescription = null)
+                        }
+                    }),
+                )
+                MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
+                Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
+                    when (state.mode) {
+                        SessionMode.Standard -> StandardKeypad(state, vm)
+                        SessionMode.Scientific -> ScientificKeypad(state, vm, wide)
+                        SessionMode.Programmer -> {
+                            RadixSelector(state, vm)
+                            WordSizeSelector(state, vm, Modifier.padding(vertical = 4.dp))
+                            BitPanel(state, vm, Modifier.padding(vertical = 4.dp))
+                            ProgrammerKeypad(state, vm)
+                        }
+                    }
+                }
+                SnackbarHost(snackbar)
+            }
+            if (wide) {
+                SidePanel(state, vm, showHistory = !programmer, modifier = Modifier.width(CalcDimens.PanelWidth).fillMaxSize())
+            }
+        }
+        if (!wide && panel != Panel.None) {
+            ModalBottomSheet(onDismissRequest = { panelOrdinal = Panel.None.ordinal }) {
+                if (panel == Panel.History) {
+                    HistoryPanel(state.history, onSelect = { vm.selectHistory(it); panelOrdinal = Panel.None.ordinal }, onDelete = vm::deleteHistory, onClear = vm::clearHistory)
+                } else {
+                    MemoryPanel(state.memory, onLoad = { vm.memoryLoad(it); panelOrdinal = Panel.None.ordinal }, onAdd = vm::memoryAdd, onSubtract = vm::memorySubtract, onClear = vm::memoryClear, onClearAll = vm::memoryClearAll)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TopBar(
+    mode: SessionMode,
+    onMode: (SessionMode) -> Unit,
+    onOpenLicenses: () -> Unit,
+    overflow: Boolean,
+    setOverflow: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        ModeSwitcher(mode, onMode, modifier = Modifier.weight(1f))
+        val more = stringResource(R.string.menu_more)
+        // the menu is a child of the box around its button, so it opens under the button and not at the row's start
+        androidx.compose.foundation.layout.Box {
+            IconButton(onClick = { setOverflow(true) }, modifier = Modifier.testTag("overflow").semantics { contentDescription = more }) {
+                Icon(painterResource(R.drawable.ic_more_vert), contentDescription = null)
+            }
+            DropdownMenu(expanded = overflow, onDismissRequest = { setOverflow(false) }) {
+                DropdownMenuItem(text = { Text(stringResource(R.string.menu_licenses)) }, onClick = { setOverflow(false); onOpenLicenses() })
+            }
+        }
+    }
+}
+
+@Composable
+private fun MemoryBar(state: CalculatorState, vm: CalculatorViewModel, showList: Boolean, onList: () -> Unit) {
+    val empty = state.memory.isEmpty()
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = CalcDimens.ScreenPadding, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
+    ) {
+        val m = Modifier.weight(1f)
+        CalcKey(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, m, label = stringResource(R.string.mc), enabled = !empty, testTag = "mc")
+        CalcKey(stringResource(R.string.mr_description), KeyRole.Memory, { vm.memoryLoad(0) }, m, label = stringResource(R.string.mr), enabled = !empty, testTag = "mr")
+        CalcKey(stringResource(R.string.m_plus_description), KeyRole.Memory, { vm.memoryAdd(0) }, m, label = stringResource(R.string.m_plus), testTag = "mplus")
+        CalcKey(stringResource(R.string.m_minus_description), KeyRole.Memory, { vm.memorySubtract(0) }, m, label = stringResource(R.string.m_minus), testTag = "mminus")
+        CalcKey(stringResource(R.string.ms_description), KeyRole.Memory, { vm.memorize() }, m, label = stringResource(R.string.ms), testTag = "ms")
+        if (showList) CalcKey(stringResource(R.string.memory_list_description), KeyRole.Memory, onList, m, label = "M", testTag = "memory-list")
+    }
+}
+
+@Composable
+private fun SidePanel(state: CalculatorState, vm: CalculatorViewModel, showHistory: Boolean, modifier: Modifier) {
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    Column(modifier = modifier) {
+        TabRow(selectedTabIndex = if (showHistory) tab else 0) {
+            if (showHistory) Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.history)) }, modifier = Modifier.testTag("tab-history"))
+            Tab(selected = !showHistory || tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.memory)) }, modifier = Modifier.testTag("tab-memory"))
+        }
+        if (showHistory && tab == 0) {
+            HistoryPanel(state.history, onSelect = vm::selectHistory, onDelete = vm::deleteHistory, onClear = vm::clearHistory)
+        } else {
+            MemoryPanel(state.memory, onLoad = vm::memoryLoad, onAdd = vm::memoryAdd, onSubtract = vm::memorySubtract, onClear = vm::memoryClear, onClearAll = vm::memoryClearAll)
+        }
+    }
+}
+
+// ---- keys ----
+
+/** A key of the session's vocabulary, with its label, description and role from the generated table. */
+@Composable
+internal fun RowScope.SessionKey(key: Key, vm: CalculatorViewModel, selected: Boolean = false, roleOverride: KeyRole? = null, enabled: Boolean = true) {
+    val info = key.info()
+    val label = when (key) {
+        Key.Decimal -> vm.decimalSeparator.toString()
+        else -> info.label
+    }
+    CalcKey(
+        description = stringResource(info.description),
+        role = roleOverride ?: info.role,
+        onClick = { vm.press(key) },
+        modifier = Modifier.weight(1f),
+        label = label,
+        icon = if (key == Key.Backspace) ({ Icon(painterResource(R.drawable.ic_backspace), contentDescription = null) }) else null,
+        selected = selected,
+        enabled = enabled,
+        testTag = "key-${key.name}",
+    )
+}
+
+@Composable
+internal fun KeyRow(modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+    Row(modifier = modifier.fillMaxWidth().padding(vertical = CalcDimens.KeyGap / 2), horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap), content = content)
+}

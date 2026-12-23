@@ -1,0 +1,47 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Native Android calculator (Kotlin, package com.even.calculator) porting the calculation
+  semantics of microsoft/calculator (MIT) to pure Kotlin/JVM.
+  - calc-core must have no Android or UI dependencies.
+  - Preserve Microsoft semantics (keystroke command state machine, Ratpack rational
+    arithmetic); never silently substitute simpler alternatives.
+  - Exact arithmetic is asserted with exact comparisons, never floating-point deltas.
+  - Ported files keep the Microsoft copyright and MIT notice.
+  - UI uses the Even Design System; do not duplicate its components or tokens.
+  - Never state a dependency, API or coordinate that was not verified against source.
+  - Background: docs/reconnaissance-report.md
+  - Colors and typography come from the Even Design System (EvenTheme tokens); app code has no
+    color literals. The only exception is the brand palette resource of the launcher icon and
+    splash (app/src/main/res/values/colors_brand.xml). Tokens the design system lacks are listed
+    in docs/design-system-gaps.md.
+  - The Even Design System is a private package. GitHub credentials are supplied only at build
+    time through environment variables; never write them into the repository or Gradle files.
+  - Keep each change independently verifiable. Do not tick a task whose behavior was not
+    actually verified; deferred checks (for example on-device) stay unticked and are reported.
+  - Disclose deviations from Microsoft behavior and any unverified claim in the change artifacts.
+  - The roadmap of planned future changes is docs/roadmap.md (a hand-kept backlog, not an
+    OpenSpec artifact).
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

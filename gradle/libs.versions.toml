@@ -1,0 +1,33 @@
+[versions]
+# Versions match the Even Design System catalog (svijaykoushik/even-design-system @ ea5c919),
+# the only combination verified to build the published artifact.
+agp = "9.1.1"
+kotlin = "2.2.10"
+composeBom = "2026.06.01"
+junit = "4.13.2"
+activityCompose = "1.13.1"
+evenDesignSystem = "1.0.0"
+# the versions activity-compose 1.13.1 already resolves; checked with :app:dependencies
+lifecycle = "2.9.4"
+androidxTestExtJunit = "1.3.0"
+androidxTestRunner = "1.5.2"
+# stable release listed on Google Maven (androidx.core:core-splashscreen)
+coreSplashscreen = "1.2.0"
+
+[libraries]
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExtJunit" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+even-design-system = { group = "com.even", name = "even-design-system", version.ref = "evenDesignSystem" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

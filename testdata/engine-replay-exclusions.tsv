@@ -1,0 +1,5 @@
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
+# Manager vectors that the Kotlin engine does not replay: id TAB reason. Every committed manager vector is replayed
+# unless it is listed here; the accounting test fails for a vector file that is neither replayed nor listed.
+# (None at present.)

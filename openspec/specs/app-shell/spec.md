@@ -7,7 +7,7 @@ The Android shell around the calculator: activity, state holder, navigation betw
 ## Requirements
 
 ### Requirement: Modes offered
-The app SHALL offer Standard, Scientific and Programmer modes and no others in this version, and SHALL open in the mode last used (default Standard). The display name SHALL stay `Calculator`.
+The app SHALL offer Standard, Scientific, Programmer and Converter modes and no others in this version, and SHALL open in the mode last used (default Standard). The display name SHALL stay `Calculator`.
 
 #### Scenario: Switch
 - **WHEN** the user picks Scientific in the mode switcher
@@ -16,6 +16,10 @@ The app SHALL offer Standard, Scientific and Programmer modes and no others in t
 #### Scenario: Programmer remembered
 - **WHEN** Programmer is picked and the app is restarted
 - **THEN** it opens in Programmer mode in decimal with a 64-bit word
+
+#### Scenario: Converter remembered
+- **WHEN** Converter is picked and the app is restarted
+- **THEN** it opens in Converter mode
 
 ### Requirement: State survives configuration changes
 The calculation, memory and history SHALL survive rotation, window resizing and dark-theme changes, held by a state holder scoped to the activity; they MAY be lost when the process is killed.

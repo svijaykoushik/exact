@@ -13,6 +13,8 @@ does not provide is listed here, with what the app does instead. Nothing was cha
 | `onSecondary` on `secondary` (amber) is 3.14:1 in the light theme, below the 4.5:1 of WCAG AA | The equals key uses `ink` there (4.88:1); `DesignTokensTest` asserts both the failure and the choice |
 | No elevation tokens | Keys are flat; panels use the `ModalBottomSheet` defaults |
 | No size token for a dense toggle (the programmer bit panel) | Bit toggles are 40 dp wide and 48 dp tall (`CalcDimens.BitWidth`, `BitHeight`) so that eight fit a 360 dp phone; the 48 dp minimum width of other keys is not met, which is a deliberate deviation. The design system owner may prefer 48 dp and a scrolling panel. `DesignTokensTest` asserts the height and the set/unset contrast |
+| No component for a dropdown picker (converter category and units) | Material3 `DropdownMenu` with the theme's colors; the trigger is a `TextButton` |
+| No swap icon (the converter's swap key) | The key carries the text `⇅` with a spoken description; no new icon was added to the app's Tabler set |
 | No component for segmented controls or panels | Material3 `SegmentedButton`, `ModalBottomSheet` and `TabRow` with the theme's colors |
 
 The contrast of every key role in light and dark, and of the display, is checked by `DesignTokensTest`.

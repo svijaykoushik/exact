@@ -55,6 +55,8 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     // The calculation engine: its public packages only (session, localization, paste); verifyAppBoundary enforces it.
     implementation(project(":calc-core"))
+    // The unit converter: pure Kotlin, used through its public classes (UnitConverter, ConverterState, ConverterKey).
+    implementation(project(":calc-units"))
 
     testImplementation(libs.junit)
 

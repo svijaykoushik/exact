@@ -11,3 +11,10 @@ dependencies {
 
     testImplementation(libs.junit)
 }
+
+// Golden vectors live in the repository's testdata directory and are read by the tests.
+tasks.withType<Test>().configureEach {
+    val testdata = rootProject.layout.projectDirectory.dir("testdata")
+    inputs.dir(testdata)
+    systemProperty("testdata.dir", testdata.asFile.absolutePath)
+}

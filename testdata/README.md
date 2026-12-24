@@ -22,6 +22,8 @@ files. Comparison is always exact string equality; there are no numeric toleranc
 | `session-vectors.tsv` | the standard and scientific vectors above that use only the keys of the session facade (`Key`) and the manager operations it offers, run as the view model does (mode command, then decimal radix); replayed through `CalculatorSession` | `tools/oracle/gen_session.py` |
 | `manager-ops.tsv` | the manager operations a command list may contain (name, argument kind, upstream function, meaning) | `tools/oracle/gen_managerops.py` |
 | `random-fixed.tsv` | doubles printed as C++ `fixed << setprecision(n)`, to pin the engine's random-number text | `tools/oracle/gen_randomfixed.py` |
+| `units-table.tsv` | the unit table of six regions (US, GB, IN, JP, LR, BS): categories with their negative support, units with order, default source/target flags, whimsical flag, English name and abbreviation; not a vector file (own columns, `C` and `U` rows) | `tools/oracle/gen_units_vectors.py` (via `gen_units.py`) |
+| `units-vectors.tsv` | unit-converter scenarios run through upstream's own `UnitConverter.cpp` (steps `cat:` `from:` `to:` `k:` `swap`) and the final state: from and to text, units, category, max-digits notices, switched-active flag; not a vector file (own columns) | `tools/oracle/gen_units_vectors.py` with `unit_driver.cpp` |
 | `oracle-known-differences.tsv` | vector ids where the oracle is known to differ from the upstream expectation, with a reason (optional; absent when there are none) | by hand |
 
 ## Vector file format

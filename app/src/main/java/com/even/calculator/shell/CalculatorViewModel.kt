@@ -20,16 +20,23 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
-/** Remembers the mode last used. */
+/**
+ * Remembers the mode last used: the session mode, and whether the converter was the one open (the converter is not a
+ * session mode; the session mode then stays the last calculator mode).
+ */
 internal interface ModeStore {
     fun load(): SessionMode
     fun save(mode: SessionMode)
+    fun loadConverter(): Boolean = false
+    fun saveConverter(open: Boolean) {}
 }
 
 internal class PreferencesModeStore(context: Context) : ModeStore {
     private val prefs = context.getSharedPreferences("calculator", Context.MODE_PRIVATE)
     override fun load(): SessionMode = prefs.getString("mode", null)?.let { name -> SessionMode.values().firstOrNull { it.name == name } } ?: SessionMode.Standard
     override fun save(mode: SessionMode) = prefs.edit().putString("mode", mode.name).apply()
+    override fun loadConverter(): Boolean = prefs.getBoolean("converter", false)
+    override fun saveConverter(open: Boolean) = prefs.edit().putBoolean("converter", open).apply()
 }
 
 internal enum class UiMessage { PasteRejected }
@@ -41,11 +48,28 @@ internal enum class UiMessage { PasteRejected }
 internal class CalculatorViewModel(private val session: CalculatorSession, private val store: ModeStore, val decimalSeparator: Char = '.') : ViewModel() {
     private val _state = MutableStateFlow(session.state)
     val state: StateFlow<CalculatorState> = _state.asStateFlow()
+    private val _appMode = MutableStateFlow(if (store.loadConverter()) AppMode.Converter else AppMode.of(session.state.mode))
+    /** The mode shown: a session mode, or the converter. */
+    val appMode: StateFlow<AppMode> = _appMode.asStateFlow()
     private val _messages = MutableSharedFlow<UiMessage>(extraBufferCapacity = 4)
     val messages: SharedFlow<UiMessage> = _messages.asSharedFlow()
 
     fun press(key: Key) { _state.value = session.press(key) }
-    fun setMode(mode: SessionMode) { store.save(mode); _state.value = session.setMode(mode) }
+    fun setMode(mode: SessionMode) {
+        store.save(mode)
+        store.saveConverter(false)
+        _state.value = session.setMode(mode)
+        _appMode.value = AppMode.of(mode)
+    }
+    /** Shows the converter; the calculation, memory and history of the session are left as they are. */
+    fun openConverter() {
+        store.saveConverter(true)
+        _appMode.value = AppMode.Converter
+    }
+    fun setAppMode(mode: AppMode) {
+        val session = mode.session
+        if (session == null) openConverter() else setMode(session)
+    }
     fun copyValue(): String = session.copyValue()
     fun paste(text: String) {
         val result = session.paste(text)

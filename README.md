@@ -7,7 +7,7 @@ port of the calculation semantics of [Microsoft Calculator](https://github.com/m
 | Module | Kind | Purpose |
 |---|---|---|
 | `calc-core` | pure Kotlin/JVM | Arbitrary-precision arithmetic, calculator engine and manager |
-| `calc-units` | pure Kotlin/JVM | Unit conversion |
+| `calc-units` | pure Kotlin/JVM | Unit conversion (a port of Microsoft Calculator's converter: 12 categories, regional default units) |
 | `calc-dates` | pure Kotlin/JVM | Date calculations |
 | `app` | Android | Compose UI, uses `com.even:even-design-system` |
 

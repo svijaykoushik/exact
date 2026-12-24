@@ -113,4 +113,14 @@ class DesignTokensTest {
         assertTrue(CalcDimens.BitHeight.value >= 48f)
         assertTrue(CalcDimens.BitWidth.value in 40f..CalcDimens.KeyMinSize.value)
     }
+
+    @Test fun converterFieldTextIsReadableOnTheFieldCardInBothThemes() {
+        // the converter fields are Even `card` surfaces with `ink` values and `inkMuted` unit names (ConverterScreen)
+        val failures = ArrayList<String>()
+        for ((name, _, even) in themes) {
+            if (contrastRatio(even.ink, even.card) < 4.5) failures += "$name value %.2f".format(contrastRatio(even.ink, even.card))
+            if (contrastRatio(even.inkMuted, even.card) < 4.5) failures += "$name unit name %.2f".format(contrastRatio(even.inkMuted, even.card))
+        }
+        assertTrue("converter field text below 4.5:1: $failures", failures.isEmpty())
+    }
 }

@@ -7,16 +7,21 @@ An item here becomes real when it is proposed as an OpenSpec change.
 ## Done (archived)
 
 `bootstrap-project`, `test-oracle-and-vectors`, `ratpack-numbers`, `ratpack-functions`, `engine-core`,
-`history-memory`, `formatting-localization`, `android-shell-and-design-system`, `app-branding`.
+`history-memory`, `formatting-localization`, `android-shell-and-design-system`, `app-branding`, `ui-programmer`,
+`units-converter` (implemented; archiving and its on-device check are still open, see below).
 
 ## Planned changes (not yet proposed)
 
 | Change | Scope |
 |---|---|
-| `ui-programmer` | Programmer calculator: bases, word size, bit operations and bit-flip panel on top of the existing engine |
-| `units-converter` | Unit conversion engine (`calc-units`) and screen |
+| `units-whimsical-and-suggestions` | The converter's whimsical units (upstream's banana, elephant and the like) and its suggested values, left out of `units-converter` |
 | `date-calculations` | Date difference and add/subtract (`calc-dates`) and screen |
 | `currency-conversion` | Currency conversion, handled separately because it needs rates from a network source |
+
+## Deferred checks
+
+`units-converter`: the Compose tests ran on a Xiaomi M2010J19SI (Android 12) and pass (41 of 41). Still not done: TalkBack on the
+fields, and a look at the converter in the light theme and in landscape.
 
 ## Deferred checks from archived changes
 

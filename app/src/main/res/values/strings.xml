@@ -4,6 +4,12 @@
     <string name="mode_standard">Standard</string>
     <string name="mode_scientific">Scientific</string>
     <string name="mode_programmer">Programmer</string>
+    <string name="mode_converter">Converter</string>
+    <string name="converter_category">Category %1$s</string>
+    <string name="converter_from_description">From, %1$s %2$s</string>
+    <string name="converter_to_description">To, %1$s %2$s</string>
+    <string name="converter_swap">Swap units</string>
+    <string name="converter_max_digits">Maximum digits reached</string>
     <string name="radix_selector">Number base</string>
     <string name="radix_hexadecimal">HEX</string>
     <string name="radix_decimal">DEC</string>

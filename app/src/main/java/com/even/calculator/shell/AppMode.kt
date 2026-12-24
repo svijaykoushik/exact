@@ -1,0 +1,29 @@
+package com.even.calculator.shell
+
+import com.even.calculator.calccore.session.SessionMode
+
+/** The four modes of the mode switcher: the three of the calculator session and the unit converter. */
+internal enum class AppMode {
+    Standard,
+    Scientific,
+    Programmer,
+    Converter,
+    ;
+
+    /** The session mode behind this one; null for the converter, which is not part of the session. */
+    val session: SessionMode?
+        get() = when (this) {
+            Standard -> SessionMode.Standard
+            Scientific -> SessionMode.Scientific
+            Programmer -> SessionMode.Programmer
+            Converter -> null
+        }
+
+    companion object {
+        fun of(mode: SessionMode): AppMode = when (mode) {
+            SessionMode.Standard -> Standard
+            SessionMode.Scientific -> Scientific
+            SessionMode.Programmer -> Programmer
+        }
+    }
+}

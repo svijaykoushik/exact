@@ -39,8 +39,9 @@ sources=(
   "$m"/CEngine/*.cpp "$m"/Ratpack/*.cpp
   "$m/CalculatorManager.cpp" "$m/CalculatorHistory.cpp"
   "$m/ExpressionCommand.cpp" "$m/NumberFormattingUtils.cpp"
+  "$m/UnitConverter.cpp"
 )
-# UnitConverter.cpp is excluded: it needs Windows ppltasks (currency only).
+# UnitConverter.cpp needs Windows ppltasks (currency refresh only); shim/ppltasks.h stands in for it.
 mkdir -p "$out/obj"
 flags=(-std=c++17 -O1 -include cmath -include string -include string_view -include sstream
        -I"$here/shim" -I"$m" -I"$m/Header Files" -I"$m/Ratpack")
@@ -50,6 +51,7 @@ printf '%s\n' "${sources[@]}" | xargs -P "$(nproc)" -I{} bash -c '
 ls "$out"/obj/*.o >/dev/null
 g++ "${flags[@]}" -Wno-deprecated-declarations "$here/driver.cpp" "$out"/obj/*.o -o "$out/oracle"
 g++ "${flags[@]}" -Wno-deprecated-declarations "$here/ratpack_driver.cpp" "$out"/obj/*.o -o "$out/oracle-ratpack"
+g++ "${flags[@]}" -Wno-deprecated-declarations "$here/unit_driver.cpp" "$out"/obj/*.o -o "$out/oracle-units"
 # Independent of upstream code: prints doubles as the engine's random command does (see gen_randomfixed.py).
 g++ -std=c++17 -O1 "$here/fixed_helper.cpp" -o "$out/fixed-helper"
 
@@ -58,4 +60,4 @@ if [ -n "$(git -C "$up" status --porcelain)" ]; then
   git -C "$up" status --porcelain >&2
   exit 1
 fi
-echo "oracle built: $out/oracle, $out/oracle-ratpack, $out/fixed-helper (upstream $actual)"
+echo "oracle built: $out/oracle, $out/oracle-ratpack, $out/oracle-units, $out/fixed-helper (upstream $actual)"

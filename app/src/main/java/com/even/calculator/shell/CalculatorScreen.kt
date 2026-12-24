@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.even.calculator.R
 import com.even.calculator.calccore.session.CalculatorState
 import com.even.calculator.calccore.session.Key
@@ -63,6 +64,8 @@ import com.even.calculator.programmer.RadixSelector
 import com.even.calculator.programmer.WordSizeSelector
 import com.even.calculator.scientific.ScientificKeypad
 import com.even.calculator.standard.StandardKeypad
+import com.even.calculator.units.ConverterScreen
+import com.even.calculator.units.ConverterViewModel
 import kotlinx.coroutines.launch
 
 private enum class Panel { None, History, Memory }
@@ -70,14 +73,20 @@ private enum class Panel { None, History, Memory }
 /** The calculator: mode switcher, display, memory bar, keypad, and the history and memory panels. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CalculatorScreen(vm: CalculatorViewModel, onOpenLicenses: () -> Unit) {
+internal fun CalculatorScreen(
+    vm: CalculatorViewModel,
+    onOpenLicenses: () -> Unit,
+    converter: ConverterViewModel = viewModel(factory = ConverterViewModel.Factory()),
+) {
     val state by vm.state.collectAsState()
+    val appMode by vm.appMode.collectAsState()
+    val converting = appMode == AppMode.Converter
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboard.current
     var panelOrdinal by rememberSaveable { mutableIntStateOf(Panel.None.ordinal) }
     var overflow by remember { mutableStateOf(false) }
-    val programmer = state.mode == SessionMode.Programmer
+    val programmer = !converting && state.mode == SessionMode.Programmer
     // the programmer calculator has no history, whatever panel was open in the mode before
     val panel = Panel.values()[panelOrdinal].let { if (programmer && it == Panel.History) Panel.None else it }
     val rejected = stringResource(R.string.message_paste_rejected)
@@ -104,47 +113,52 @@ internal fun CalculatorScreen(vm: CalculatorViewModel, onOpenLicenses: () -> Uni
         val wide = maxWidth >= CalcDimens.WideWindowDp.dp
         Row(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.weight(1f).fillMaxSize()) {
-                TopBar(state.mode, vm::setMode, onOpenLicenses = onOpenLicenses, overflow = overflow, setOverflow = { overflow = it })
+                TopBar(appMode, vm::setAppMode, onOpenLicenses = onOpenLicenses, overflow = overflow, setOverflow = { overflow = it })
                 val historyLabel = stringResource(R.string.history)
-                CalcDisplay(
-                    primary = state.primaryText,
-                    expression = state.expressionText,
-                    onCopy = copy,
-                    onPaste = paste,
-                    // the display takes the height the keypad leaves, so the keys sit at the bottom with no gap
-                    // in programmer mode the controls are tall: the display keeps a fixed height and the controls scroll in the rest
-                    modifier = if (programmer) Modifier.heightIn(min = 96.dp) else Modifier.weight(1f).heightIn(min = 128.dp),
-                    primarySize = when (state.mode) {
-                        SessionMode.Standard -> 72.sp
-                        SessionMode.Scientific -> 52.sp
-                        SessionMode.Programmer -> 40.sp
-                    },
-                    corner = if (wide || programmer) null else ({
-                        IconButton(onClick = { panelOrdinal = Panel.History.ordinal }, modifier = Modifier.testTag("history-button").semantics { contentDescription = historyLabel }) {
-                            Icon(painterResource(R.drawable.ic_history), contentDescription = null)
-                        }
-                    }),
-                )
-                MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
-                Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
-                    when (state.mode) {
-                        SessionMode.Standard -> StandardKeypad(state, vm)
-                        SessionMode.Scientific -> ScientificKeypad(state, vm, wide)
-                        SessionMode.Programmer -> {
-                            RadixSelector(state, vm)
-                            WordSizeSelector(state, vm, Modifier.padding(vertical = 4.dp))
-                            BitPanel(state, vm, Modifier.padding(vertical = 4.dp))
-                            ProgrammerKeypad(state, vm)
+                if (converting) {
+                    // no history and no memory: the converter fills the rest of the window
+                    ConverterScreen(converter, snackbar, modifier = Modifier.weight(1f, fill = false))
+                } else {
+                    CalcDisplay(
+                        primary = state.primaryText,
+                        expression = state.expressionText,
+                        onCopy = copy,
+                        onPaste = paste,
+                        // the display takes the height the keypad leaves, so the keys sit at the bottom with no gap
+                        // in programmer mode the controls are tall: the display keeps a fixed height and the controls scroll in the rest
+                        modifier = if (programmer) Modifier.heightIn(min = 96.dp) else Modifier.weight(1f).heightIn(min = 128.dp),
+                        primarySize = when (state.mode) {
+                            SessionMode.Standard -> 72.sp
+                            SessionMode.Scientific -> 52.sp
+                            SessionMode.Programmer -> 40.sp
+                        },
+                        corner = if (wide || programmer) null else ({
+                            IconButton(onClick = { panelOrdinal = Panel.History.ordinal }, modifier = Modifier.testTag("history-button").semantics { contentDescription = historyLabel }) {
+                                Icon(painterResource(R.drawable.ic_history), contentDescription = null)
+                            }
+                        }),
+                    )
+                    MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
+                    Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
+                        when (state.mode) {
+                            SessionMode.Standard -> StandardKeypad(state, vm)
+                            SessionMode.Scientific -> ScientificKeypad(state, vm, wide)
+                            SessionMode.Programmer -> {
+                                RadixSelector(state, vm)
+                                WordSizeSelector(state, vm, Modifier.padding(vertical = 4.dp))
+                                BitPanel(state, vm, Modifier.padding(vertical = 4.dp))
+                                ProgrammerKeypad(state, vm)
+                            }
                         }
                     }
                 }
                 SnackbarHost(snackbar)
             }
-            if (wide) {
+            if (wide && !converting) {
                 SidePanel(state, vm, showHistory = !programmer, modifier = Modifier.width(CalcDimens.PanelWidth).fillMaxSize())
             }
         }
-        if (!wide && panel != Panel.None) {
+        if (!wide && !converting && panel != Panel.None) {
             ModalBottomSheet(onDismissRequest = { panelOrdinal = Panel.None.ordinal }) {
                 if (panel == Panel.History) {
                     HistoryPanel(state.history, onSelect = { vm.selectHistory(it); panelOrdinal = Panel.None.ordinal }, onDelete = vm::deleteHistory, onClear = vm::clearHistory)
@@ -158,8 +172,8 @@ internal fun CalculatorScreen(vm: CalculatorViewModel, onOpenLicenses: () -> Uni
 
 @Composable
 private fun TopBar(
-    mode: SessionMode,
-    onMode: (SessionMode) -> Unit,
+    mode: AppMode,
+    onMode: (AppMode) -> Unit,
     onOpenLicenses: () -> Unit,
     overflow: Boolean,
     setOverflow: (Boolean) -> Unit,

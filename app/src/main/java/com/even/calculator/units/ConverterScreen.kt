@@ -1,0 +1,237 @@
+package com.even.calculator.units
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.even.calculator.R
+import com.even.calculator.calccore.session.Key
+import com.even.calculator.calcunits.ConverterKey
+import com.even.calculator.calcunits.ConverterState
+import com.even.calculator.calcunits.ConverterUnit
+import com.even.calculator.calcunits.UnitCategory
+import com.even.calculator.design.CalcDimens
+import com.even.calculator.design.CalcKey
+import com.even.calculator.design.FitText
+import com.even.calculator.design.KeyRole
+import com.even.calculator.design.info
+import com.even.designsystem.theme.EvenTheme
+
+/**
+ * The unit converter: category, the from field with its unit, the to field with its unit, and the keypad. The to field
+ * is read-only. No history and no memory.
+ */
+@Composable
+internal fun ConverterScreen(vm: ConverterViewModel, snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
+    val state by vm.state.collectAsState()
+    val limit = stringResource(R.string.converter_max_digits)
+    // the engine counts the digits it dropped at the 15-digit limit; one dropped while this screen is shown is announced
+    var announced by remember { mutableIntStateOf(state.maxDigitsCount) }
+    LaunchedEffect(state.maxDigitsCount) {
+        val dropped = state.maxDigitsCount > announced
+        announced = state.maxDigitsCount
+        if (dropped) snackbar.showSnackbar(limit)
+    }
+    Column(modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
+        CategoryPicker(state.category, vm.categories, vm::selectCategory)
+        ConverterField(
+            text = localizedConverterText(state.fromText, vm.settings),
+            unit = state.fromUnit,
+            units = state.units,
+            onUnit = vm::selectFromUnit,
+            descriptionRes = R.string.converter_from_description,
+            tag = "converter-from",
+            unitTag = "converter-from-unit",
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        ConverterField(
+            text = localizedConverterText(state.toText, vm.settings),
+            unit = state.toUnit,
+            units = state.units,
+            onUnit = vm::selectToUnit,
+            descriptionRes = R.string.converter_to_description,
+            tag = "converter-to",
+            unitTag = "converter-to-unit",
+            modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
+        )
+        ConverterKeypad(state, vm)
+    }
+}
+
+@Composable
+private fun CategoryPicker(category: UnitCategory, categories: List<UnitCategory>, onCategory: (UnitCategory) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.converter_category, category.name)
+    Box {
+        TextButton(
+            onClick = { open = true },
+            modifier = Modifier.testTag("converter-category").semantics { contentDescription = label },
+        ) {
+            Text(category.name, style = MaterialTheme.typography.titleLarge, color = EvenTheme.colors.ink)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            categories.forEach { c ->
+                DropdownMenuItem(
+                    text = { Text(c.name) },
+                    onClick = { open = false; onCategory(c) },
+                    modifier = Modifier.testTag("converter-category-${c.id}"),
+                )
+            }
+        }
+    }
+}
+
+/** One side of the conversion: the value, large and right-aligned, under its unit, which opens the unit list. */
+@Composable
+private fun ConverterField(
+    text: String,
+    unit: ConverterUnit,
+    units: List<ConverterUnit>,
+    onUnit: (ConverterUnit) -> Unit,
+    descriptionRes: Int,
+    tag: String,
+    unitTag: String,
+    modifier: Modifier = Modifier,
+) {
+    var open by remember { mutableStateOf(false) }
+    val description = stringResource(descriptionRes, text, unit.name)
+    Surface(
+        shape = RoundedCornerShape(CalcDimens.KeyCorner),
+        color = EvenTheme.colors.card,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Box {
+                TextButton(
+                    onClick = { open = true },
+                    modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).testTag(unitTag),
+                ) {
+                    Text("${unit.name} (${unit.abbreviation})", color = EvenTheme.colors.inkMuted, style = MaterialTheme.typography.titleMedium)
+                }
+                DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                    units.forEach { u ->
+                        DropdownMenuItem(
+                            text = { Text("${u.name} (${u.abbreviation})") },
+                            onClick = { open = false; onUnit(u) },
+                            modifier = Modifier.testTag("$unitTag-${u.id}"),
+                        )
+                    }
+                }
+            }
+            // one element for a screen reader: value and unit together, read again when the value changes
+            FitText(
+                text = text,
+                style = MaterialTheme.typography.displayLarge.copy(fontSize = 44.sp),
+                minSize = 20f,
+                color = EvenTheme.colors.ink,
+                modifier = Modifier
+                    .testTag(tag)
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = description
+                        liveRegion = LiveRegionMode.Polite
+                    },
+            )
+        }
+    }
+}
+
+/** The converter keys in the calculator's key style: digits, the decimal, negate (only where the category allows it), backspace, clear and swap. */
+@Composable
+private fun ConverterKeypad(state: ConverterState, vm: ConverterViewModel) {
+    @Composable
+    fun row(vararg keys: ConverterKey?) = Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = CalcDimens.KeyGap / 2),
+        horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        keys.forEach { key ->
+            if (key == null) {
+                SwapKey(vm, Modifier.weight(2f))  // the swap key takes the width of two
+            } else {
+                ConverterKeyButton(key, vm, enabled = key != ConverterKey.Negate || state.category.supportsNegative, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+    Column {
+        row(ConverterKey.Seven, ConverterKey.Eight, ConverterKey.Nine, ConverterKey.Backspace)
+        row(ConverterKey.Four, ConverterKey.Five, ConverterKey.Six, ConverterKey.Clear)
+        row(ConverterKey.One, ConverterKey.Two, ConverterKey.Three, ConverterKey.Negate)
+        row(ConverterKey.Decimal, ConverterKey.Zero, null)
+    }
+}
+
+@Composable
+private fun ConverterKeyButton(key: ConverterKey, vm: ConverterViewModel, enabled: Boolean, modifier: Modifier) {
+    val info = sessionKey(key).info()
+    CalcKey(
+        description = stringResource(info.description),
+        role = info.role,
+        onClick = { vm.press(key) },
+        modifier = modifier,
+        label = if (key == ConverterKey.Decimal) vm.decimalSeparator.toString() else info.label,
+        icon = if (key == ConverterKey.Backspace) ({ androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_backspace), contentDescription = null) }) else null,
+        enabled = enabled,
+        testTag = "converter-key-${key.name}",
+    )
+}
+
+@Composable
+private fun SwapKey(vm: ConverterViewModel, modifier: Modifier) {
+    CalcKey(
+        description = stringResource(R.string.converter_swap),
+        role = KeyRole.Operator,
+        onClick = vm::swap,
+        modifier = modifier,
+        label = "\u21C5",
+        testTag = "converter-swap",
+    )
+}
+
+/** The session key that carries the label, spoken description and role of a converter key (the same symbols and wording). */
+internal fun sessionKey(key: ConverterKey): Key = when (key) {
+    ConverterKey.Zero -> Key.Zero
+    ConverterKey.One -> Key.One
+    ConverterKey.Two -> Key.Two
+    ConverterKey.Three -> Key.Three
+    ConverterKey.Four -> Key.Four
+    ConverterKey.Five -> Key.Five
+    ConverterKey.Six -> Key.Six
+    ConverterKey.Seven -> Key.Seven
+    ConverterKey.Eight -> Key.Eight
+    ConverterKey.Nine -> Key.Nine
+    ConverterKey.Decimal -> Key.Decimal
+    ConverterKey.Negate -> Key.Negate
+    ConverterKey.Backspace -> Key.Backspace
+    ConverterKey.Clear -> Key.Clear
+}

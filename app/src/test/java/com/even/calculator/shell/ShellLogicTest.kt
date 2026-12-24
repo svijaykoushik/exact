@@ -12,9 +12,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ShellLogicTest {
-    private class FakeStore(var mode: SessionMode = SessionMode.Standard) : ModeStore {
+    private class FakeStore(var mode: SessionMode = SessionMode.Standard, var converter: Boolean = false) : ModeStore {
         override fun load() = mode
         override fun save(mode: SessionMode) { this.mode = mode }
+        override fun loadConverter() = converter
+        override fun saveConverter(open: Boolean) { converter = open }
     }
 
     private fun vm(store: ModeStore = FakeStore()) = CalculatorViewModel(CalculatorSession(mode = store.load()), store)
@@ -37,6 +39,47 @@ class ShellLogicTest {
         vm(store).setMode(SessionMode.Programmer)
         assertEquals(SessionMode.Programmer, store.mode)
         assertEquals(SessionMode.Programmer, vm(store).state.value.mode)
+    }
+
+    @Test fun opensInTheSessionModeByDefault() {
+        assertEquals(AppMode.Standard, vm().appMode.value)
+        assertEquals(AppMode.Programmer, vm(FakeStore(SessionMode.Programmer)).appMode.value)
+    }
+
+    @Test fun converterIsRememberedAndRestored() {
+        val store = FakeStore(SessionMode.Scientific)
+        val v = vm(store)
+        v.setAppMode(AppMode.Converter)
+        assertEquals(AppMode.Converter, v.appMode.value)
+        assertTrue(store.converter)
+        assertEquals(AppMode.Converter, vm(store).appMode.value)
+        // the session mode behind it stays the last calculator mode
+        assertEquals(SessionMode.Scientific, vm(store).state.value.mode)
+    }
+
+    @Test fun pickingACalculatorModeLeavesTheConverter() {
+        val store = FakeStore()
+        val v = vm(store)
+        v.openConverter()
+        v.setAppMode(AppMode.Programmer)
+        assertEquals(AppMode.Programmer, v.appMode.value)
+        assertEquals(SessionMode.Programmer, v.state.value.mode)
+        assertTrue(!store.converter)
+        assertEquals(AppMode.Programmer, vm(store).appMode.value)
+    }
+
+    @Test fun theConverterLeavesTheCalculationAndMemoryAlone() {
+        val v = vm()
+        v.press(Key.Seven); v.memorize()
+        v.press(Key.Eight)
+        val before = v.state.value
+        v.openConverter()
+        assertEquals(before.primaryText, v.state.value.primaryText)
+        assertEquals(before.memory, v.state.value.memory)
+    }
+
+    @Test fun everyAppModeButTheConverterIsASessionMode() {
+        assertEquals(listOf(SessionMode.Standard, SessionMode.Scientific, SessionMode.Programmer, null), AppMode.values().map { it.session })
     }
 
     @Test fun programmerIntentsReachTheSession() {

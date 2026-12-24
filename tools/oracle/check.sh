@@ -24,10 +24,11 @@ python3 gen_pastecases.py "$tmp/paste-cases.tsv"
 python3 gen_randomfixed.py "$root/build/oracle/fixed-helper" "$tmp/random-fixed.tsv"
 python3 gen_ratconst.py "$up/src/CalcManager/Ratpack/ratconst.h" "$tmp/RatConstTable.kt"
 python3 gen_commandsk.py "$up/src/CalcManager/Header Files/CCommand.h" "$root/testdata/commands.tsv" "$tmp/Commands.kt"
+python3 gen_units_vectors.py "$up" "$root/build/oracle/oracle-units" "$tmp"
 python3 gen_enginestrings.py "$up/src/CalcManager/Header Files/EngineStrings.h" "$up/src/Calculator/Resources/en-US/CEngineStrings.resw" "$tmp/EngineStrings.kt"
 
 status=0
-generated="commands.tsv upstream-manager.tsv upstream-manager-exclusions.tsv oracle-generated.tsv $(cd "$tmp" && ls ratpack-*.tsv engine-*.tsv) random-fixed.tsv manager-ops.tsv memory-history.tsv session-vectors.tsv session-programmer-vectors.tsv paste-upstream.tsv paste-cases.tsv"
+generated="commands.tsv upstream-manager.tsv upstream-manager-exclusions.tsv oracle-generated.tsv $(cd "$tmp" && ls ratpack-*.tsv engine-*.tsv) random-fixed.tsv manager-ops.tsv memory-history.tsv session-vectors.tsv session-programmer-vectors.tsv paste-upstream.tsv paste-cases.tsv units-table.tsv units-vectors.tsv"
 for f in $generated; do
   if ! diff -u "$root/testdata/$f" "$tmp/$f" > "$tmp/$f.diff"; then
     echo "STALE: testdata/$f differs from a fresh run (vector ids are at the start of the changed lines):" >&2
@@ -39,6 +40,13 @@ ratconst="$root/calc-core/src/main/kotlin/com/even/calculator/calccore/ratpack/R
 if ! diff -u "$ratconst" "$tmp/RatConstTable.kt" > "$tmp/RatConstTable.kt.diff"; then
   echo "STALE: RatConstTable.kt differs from a fresh run of gen_ratconst.py" >&2
   head -n 40 "$tmp/RatConstTable.kt.diff" >&2
+  status=1
+fi
+unittable="$root/calc-units/src/main/kotlin/com/even/calculator/calcunits/UnitTable.kt"
+python3 "$here/gen_units.py" "$up" kotlin "$tmp/UnitTable.kt"
+if ! diff -u "$unittable" "$tmp/UnitTable.kt" > "$tmp/UnitTable.kt.diff"; then
+  echo "STALE: UnitTable.kt differs from a fresh run of gen_units.py" >&2
+  head -n 40 "$tmp/UnitTable.kt.diff" >&2
   status=1
 fi
 engdir="$root/calc-core/src/main/kotlin/com/even/calculator/calccore/engine"

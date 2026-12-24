@@ -26,9 +26,9 @@ Every case starts with the Ratpack separator reset and allocations zero-filled (
 operation, `Name` or `Name:index` (`testdata/manager-ops.tsv`), applied to the `CalculatorManager`.
 
 Upstream files are never modified. `shim/` holds empty stand-ins for the Windows headers
-(`intsafe.h`, `ppltasks.h`, `winerror.h`), and the build adds `-include` flags for standard headers
-the upstream sources forgot. `UnitConverter.cpp` is not built (it needs Windows `ppltasks`; currency
-only). The engine uses US-locale separators (`.`, `,`, grouping `3;0`) because upstream defines them
+(`intsafe.h`, `winerror.h`) and a minimal `concurrency::task` in `ppltasks.h`, and the build adds `-include` flags for standard headers
+the upstream sources forgot. `UnitConverter.cpp` is built with the `ppltasks` stand-in (it uses `task` for currency
+refresh only, which the oracle never runs). The engine uses US-locale separators (`.`, `,`, grouping `3;0`) because upstream defines them
 in its Windows resource provider, not in `CEngineStrings.resw`.
 
 ## Ratpack-level oracle
@@ -41,11 +41,22 @@ reads `op TAB radix TAB precision TAB operands...` lines on stdin and prints one
 nothing). The vector generators run it in chunks with a timeout and stop, naming the request, if it
 hangs or crashes; nothing is skipped silently.
 
+## Unit-converter oracle
+
+`build.sh` also builds `build/oracle/oracle-units` from `unit_driver.cpp`: upstream's `UnitConverter.cpp`, unchanged,
+with a data loader that reads a unit table written by `gen_units.py` for one region (`build/oracle/units-tables/<region>.tsv`).
+`oracle-units <table>` reads one scenario per line (steps `cat:<id>`, `from:<id>`, `to:<id>`, `k:<command>`, `swap`) and prints
+the final state (see the header of `unit_driver.cpp`). The suggested-values callback is received and ignored. The table is
+derived from upstream's `UnitConverterDataLoader.cs` and the en-US resources, so the converter logic is checked
+independently of the Kotlin port while the unit data has one source.
+
 ## Scripts
 
 | Script | Purpose |
 |---|---|
 | `build.sh` | build the oracle at the commit pinned in `NOTICE` |
+| `gen_units.py` | upstream unit tables to the oracle's table form, per region (and the Kotlin table, added with the engine) |
+| `gen_units_vectors.py` | `testdata/units-table.tsv` and `testdata/units-vectors.tsv` by running `oracle-units` |
 | `gen_commands.py` | `testdata/commands.tsv` from upstream `Command.h` |
 | `extract_upstream.py` | `testdata/upstream-manager*.tsv` from upstream `CalculatorManagerTest.cpp` |
 | `generate.py` | `testdata/oracle-generated.tsv` from the curated case list inside the script |

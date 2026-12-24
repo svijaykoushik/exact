@@ -2,7 +2,7 @@ package com.even.calculator.shell
 
 import com.even.calculator.calccore.session.SessionMode
 
-/** The four modes of the mode switcher: the three of the calculator session and the unit converter. */
+/** The four modes of the navigation drawer: the three of the calculator session and the unit converter. */
 internal enum class AppMode {
     Standard,
     Scientific,

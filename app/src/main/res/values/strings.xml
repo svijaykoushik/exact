@@ -4,7 +4,7 @@
     <string name="mode_standard">Standard</string>
     <string name="mode_scientific">Scientific</string>
     <string name="mode_programmer">Programmer</string>
-    <string name="mode_converter">Converter</string>
+    <string name="mode_converter">Unit converter</string>
     <string name="converter_category">Category %1$s</string>
     <string name="converter_from_description">From, %1$s %2$s</string>
     <string name="converter_to_description">To, %1$s %2$s</string>
@@ -32,7 +32,8 @@
     <string name="bit_description">Bit %1$d, %2$s</string>
     <string name="bit_set">1</string>
     <string name="bit_clear">0</string>
-    <string name="mode_switcher">Calculator mode</string>
+    <string name="drawer_group_calculator">Calculator</string>
+    <string name="drawer_group_converter">Converter</string>
     <string name="display_description">Display is %1$s</string>
     <string name="display_expression_description">, expression %1$s</string>
     <string name="display_copy">Copy</string>
@@ -40,7 +41,7 @@
     <string name="message_copied">Copied</string>
     <string name="message_paste_rejected">Invalid input</string>
     <string name="menu_licenses">Open-source licenses</string>
-    <string name="menu_more">More options</string>
+    <string name="menu_open_navigation">Open navigation</string>
     <string name="history">History</string>
     <string name="history_empty">There\'s no history yet</string>
     <string name="history_clear">Clear history</string>

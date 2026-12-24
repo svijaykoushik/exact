@@ -1,13 +1,13 @@
 # Third-party icons
 
-Three icons come from Tabler Icons (MIT License, copyright held by Paweł Kuna and contributors; check the exact line against the Tabler repository LICENSE before release), taken through Streamline's
+Four icons come from Tabler Icons (MIT License, copyright held by Paweł Kuna and contributors; check the exact line against the Tabler repository LICENSE before release), taken through Streamline's
 free "Tabler Line" set and converted to Android vector drawables (stroke width 1.75, tinted at run time):
 
 | Drawable | Tabler icon |
 |---|---|
 | `ic_backspace.xml` | backspace |
 | `ic_history.xml` | history |
-| `ic_more_vert.xml` | dots-vertical |
+| `ic_menu.xml` | menu-2 (three lines; drawn to Tabler's geometry, not downloaded from Streamline) |
 
 Streamline's Core Line set was tried first; most of its icons are pro assets that the free plan cannot download as SVG.
 MIT permission notice: Permission is hereby granted, free of charge, to any person obtaining a copy of this software

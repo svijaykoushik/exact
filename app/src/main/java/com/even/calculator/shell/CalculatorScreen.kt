@@ -14,23 +14,23 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -52,11 +52,12 @@ import com.even.calculator.calccore.session.Key
 import com.even.calculator.calccore.session.SessionMode
 import com.even.calculator.design.CalcDimens
 import com.even.calculator.design.CalcDisplay
+import com.even.calculator.design.CalcNavigationDrawer
+import com.even.calculator.design.label
 import com.even.calculator.design.CalcKey
 import com.even.calculator.design.HistoryPanel
 import com.even.calculator.design.KeyRole
 import com.even.calculator.design.MemoryPanel
-import com.even.calculator.design.ModeSwitcher
 import com.even.calculator.design.info
 import com.even.calculator.programmer.BitPanel
 import com.even.calculator.programmer.ProgrammerKeypad
@@ -66,11 +67,12 @@ import com.even.calculator.scientific.ScientificKeypad
 import com.even.calculator.standard.StandardKeypad
 import com.even.calculator.units.ConverterScreen
 import com.even.calculator.units.ConverterViewModel
+import com.even.designsystem.theme.EvenTheme
 import kotlinx.coroutines.launch
 
 private enum class Panel { None, History, Memory }
 
-/** The calculator: mode switcher, display, memory bar, keypad, and the history and memory panels. */
+/** The calculator: navigation drawer and top bar, display, memory bar, keypad, and the history and memory panels. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CalculatorScreen(
@@ -83,9 +85,9 @@ internal fun CalculatorScreen(
     val converting = appMode == AppMode.Converter
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
     val clipboard = LocalClipboard.current
     var panelOrdinal by rememberSaveable { mutableIntStateOf(Panel.None.ordinal) }
-    var overflow by remember { mutableStateOf(false) }
     val programmer = !converting && state.mode == SessionMode.Programmer
     // the programmer calculator has no history, whatever panel was open in the mode before
     val panel = Panel.values()[panelOrdinal].let { if (programmer && it == Panel.History) Panel.None else it }
@@ -109,61 +111,63 @@ internal fun CalculatorScreen(
         }
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
-        val wide = maxWidth >= CalcDimens.WideWindowDp.dp
-        Row(modifier = Modifier.fillMaxSize()) {
-            Column(modifier = Modifier.weight(1f).fillMaxSize()) {
-                TopBar(appMode, vm::setAppMode, onOpenLicenses = onOpenLicenses, overflow = overflow, setOverflow = { overflow = it })
-                val historyLabel = stringResource(R.string.history)
-                if (converting) {
-                    // no history and no memory: the converter fills the rest of the window
-                    ConverterScreen(converter, snackbar, modifier = Modifier.weight(1f, fill = false))
-                } else {
-                    CalcDisplay(
-                        primary = state.primaryText,
-                        expression = state.expressionText,
-                        onCopy = copy,
-                        onPaste = paste,
-                        // the display takes the height the keypad leaves, so the keys sit at the bottom with no gap
-                        // in programmer mode the controls are tall: the display keeps a fixed height and the controls scroll in the rest
-                        modifier = if (programmer) Modifier.heightIn(min = 96.dp) else Modifier.weight(1f).heightIn(min = 128.dp),
-                        primarySize = when (state.mode) {
-                            SessionMode.Standard -> 72.sp
-                            SessionMode.Scientific -> 52.sp
-                            SessionMode.Programmer -> 40.sp
-                        },
-                        corner = if (wide || programmer) null else ({
-                            IconButton(onClick = { panelOrdinal = Panel.History.ordinal }, modifier = Modifier.testTag("history-button").semantics { contentDescription = historyLabel }) {
-                                Icon(painterResource(R.drawable.ic_history), contentDescription = null)
-                            }
-                        }),
-                    )
-                    MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
-                    Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
-                        when (state.mode) {
-                            SessionMode.Standard -> StandardKeypad(state, vm)
-                            SessionMode.Scientific -> ScientificKeypad(state, vm, wide)
-                            SessionMode.Programmer -> {
-                                RadixSelector(state, vm)
-                                WordSizeSelector(state, vm, Modifier.padding(vertical = 4.dp))
-                                BitPanel(state, vm, Modifier.padding(vertical = 4.dp))
-                                ProgrammerKeypad(state, vm)
+    CalcNavigationDrawer(appMode, vm::setAppMode, onOpenLicenses, drawerState) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+            val wide = maxWidth >= CalcDimens.WideWindowDp.dp
+            Row(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.weight(1f).fillMaxSize()) {
+                    TopBar(appMode, onMenu = { scope.launch { drawerState.open() } })
+                    val historyLabel = stringResource(R.string.history)
+                    if (converting) {
+                        // no history and no memory: the converter fills the rest of the window
+                        ConverterScreen(converter, snackbar, modifier = Modifier.weight(1f, fill = false))
+                    } else {
+                        CalcDisplay(
+                            primary = state.primaryText,
+                            expression = state.expressionText,
+                            onCopy = copy,
+                            onPaste = paste,
+                            // the display takes the height the keypad leaves, so the keys sit at the bottom with no gap
+                            // in programmer mode the controls are tall: the display keeps a fixed height and the controls scroll in the rest
+                            modifier = if (programmer) Modifier.heightIn(min = 96.dp) else Modifier.weight(1f).heightIn(min = 128.dp),
+                            primarySize = when (state.mode) {
+                                SessionMode.Standard -> 72.sp
+                                SessionMode.Scientific -> 52.sp
+                                SessionMode.Programmer -> 40.sp
+                            },
+                            corner = if (wide || programmer) null else ({
+                                IconButton(onClick = { panelOrdinal = Panel.History.ordinal }, modifier = Modifier.testTag("history-button").semantics { contentDescription = historyLabel }) {
+                                    Icon(painterResource(R.drawable.ic_history), contentDescription = null)
+                                }
+                            }),
+                        )
+                        MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
+                        Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
+                            when (state.mode) {
+                                SessionMode.Standard -> StandardKeypad(state, vm)
+                                SessionMode.Scientific -> ScientificKeypad(state, vm, wide)
+                                SessionMode.Programmer -> {
+                                    RadixSelector(state, vm)
+                                    WordSizeSelector(state, vm, Modifier.padding(vertical = 4.dp))
+                                    BitPanel(state, vm, Modifier.padding(vertical = 4.dp))
+                                    ProgrammerKeypad(state, vm)
+                                }
                             }
                         }
                     }
+                    SnackbarHost(snackbar)
                 }
-                SnackbarHost(snackbar)
+                if (wide && !converting) {
+                    SidePanel(state, vm, showHistory = !programmer, modifier = Modifier.width(CalcDimens.PanelWidth).fillMaxSize())
+                }
             }
-            if (wide && !converting) {
-                SidePanel(state, vm, showHistory = !programmer, modifier = Modifier.width(CalcDimens.PanelWidth).fillMaxSize())
-            }
-        }
-        if (!wide && !converting && panel != Panel.None) {
-            ModalBottomSheet(onDismissRequest = { panelOrdinal = Panel.None.ordinal }) {
-                if (panel == Panel.History) {
-                    HistoryPanel(state.history, onSelect = { vm.selectHistory(it); panelOrdinal = Panel.None.ordinal }, onDelete = vm::deleteHistory, onClear = vm::clearHistory)
-                } else {
-                    MemoryPanel(state.memory, onLoad = { vm.memoryLoad(it); panelOrdinal = Panel.None.ordinal }, onAdd = vm::memoryAdd, onSubtract = vm::memorySubtract, onClear = vm::memoryClear, onClearAll = vm::memoryClearAll)
+            if (!wide && !converting && panel != Panel.None) {
+                ModalBottomSheet(onDismissRequest = { panelOrdinal = Panel.None.ordinal }) {
+                    if (panel == Panel.History) {
+                        HistoryPanel(state.history, onSelect = { vm.selectHistory(it); panelOrdinal = Panel.None.ordinal }, onDelete = vm::deleteHistory, onClear = vm::clearHistory)
+                    } else {
+                        MemoryPanel(state.memory, onLoad = { vm.memoryLoad(it); panelOrdinal = Panel.None.ordinal }, onAdd = vm::memoryAdd, onSubtract = vm::memorySubtract, onClear = vm::memoryClear, onClearAll = vm::memoryClearAll)
+                    }
                 }
             }
         }
@@ -171,29 +175,17 @@ internal fun CalculatorScreen(
 }
 
 @Composable
-private fun TopBar(
-    mode: AppMode,
-    onMode: (AppMode) -> Unit,
-    onOpenLicenses: () -> Unit,
-    overflow: Boolean,
-    setOverflow: (Boolean) -> Unit,
-) {
+private fun TopBar(mode: AppMode, onMenu: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        ModeSwitcher(mode, onMode, modifier = Modifier.weight(1f))
-        val more = stringResource(R.string.menu_more)
-        // the menu is a child of the box around its button, so it opens under the button and not at the row's start
-        androidx.compose.foundation.layout.Box {
-            IconButton(onClick = { setOverflow(true) }, modifier = Modifier.testTag("overflow").semantics { contentDescription = more }) {
-                Icon(painterResource(R.drawable.ic_more_vert), contentDescription = null)
-            }
-            DropdownMenu(expanded = overflow, onDismissRequest = { setOverflow(false) }) {
-                DropdownMenuItem(text = { Text(stringResource(R.string.menu_licenses)) }, onClick = { setOverflow(false); onOpenLicenses() })
-            }
+        val open = stringResource(R.string.menu_open_navigation)
+        IconButton(onClick = onMenu, modifier = Modifier.testTag("menu").semantics { contentDescription = open }) {
+            Icon(painterResource(R.drawable.ic_menu), contentDescription = null)
         }
+        Text(mode.label(), style = MaterialTheme.typography.titleLarge, color = EvenTheme.colors.ink, modifier = Modifier.testTag("mode-title"))
     }
 }
 

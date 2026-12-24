@@ -12,6 +12,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertIsDisplayed
@@ -51,7 +53,7 @@ class CalculatorFlowTest {
     private fun display() = rule.onNodeWithTag("display")
 
     private fun resetToStandard() {
-        rule.onNodeWithTag("mode-standard").performClick()
+        pickMode(rule, "standard")
         tap("Clear")
         rule.onNodeWithTag("mc").performClick()
     }
@@ -86,14 +88,39 @@ class CalculatorFlowTest {
         display().assertContentDescriptionContains("Display is 5", substring = true)
     }
 
-    // where the menu opens (under its button, at the right) is checked on the device screenshot: the bounds of a popup
-    // are relative to the popup window, so they cannot be compared with the button's here
-    @Test fun overflowMenuOpensLicenses() {
+    @Test fun drawerOpensLicenses() {
         resetToStandard()
-        rule.onNodeWithTag("overflow").performClick()
-        rule.onNodeWithText("Open-source licenses").performClick()
+        openDrawer(rule)
+        rule.onNodeWithTag("drawer-licenses").performClick()
         rule.onNodeWithText("derived from Microsoft Calculator", substring = true).assertExists()
         rule.onNodeWithText("Back").performClick()
+    }
+
+    @Test fun drawerListsTheModesAndMarksTheCurrentOne() {
+        resetToStandard()
+        openDrawer(rule)
+        for (mode in listOf("standard", "scientific", "programmer", "converter")) rule.onNodeWithTag("mode-$mode").assertIsDisplayed()
+        rule.onNodeWithTag("mode-standard").assertIsSelected()
+        rule.onNodeWithTag("mode-scientific").assertIsNotSelected()
+        rule.onNodeWithTag("drawer-licenses").assertIsDisplayed()
+    }
+
+    @Test fun pickingAModeClosesTheDrawerAndTitlesTheTopBar() {
+        resetToStandard()
+        pickMode(rule, "scientific")
+        rule.onNodeWithTag("mode-scientific").assertIsNotDisplayed()
+        rule.onNodeWithTag("mode-title").assertTextContains("Scientific")
+        rule.onNodeWithTag("mode-title").assertIsDisplayed()
+    }
+
+    @Test fun backClosesTheDrawerAndStaysOnTheMode() {
+        resetToStandard()
+        openDrawer(rule)
+        rule.onNodeWithTag("mode-standard").assertIsDisplayed()
+        androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().runOnMainSync { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+        rule.onNodeWithTag("mode-standard").assertIsNotDisplayed()
+        rule.onNodeWithTag("mode-title").assertTextContains("Standard")
     }
 
     @Test fun historyItemCanBeDeleted() {
@@ -137,7 +164,7 @@ class CalculatorFlowTest {
     private fun selectedGroup(i: Int) = rule.onNodeWithTag("group-$i").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
 
     @Test fun touchingATabSlidesItsGroupIn() {
-        rule.onNodeWithTag("mode-scientific").performClick()
+        pickMode(rule, "scientific")
         selectedGroup(0)
         rule.onNodeWithTag("group-1").performClick()
         selectedGroup(1)
@@ -151,7 +178,7 @@ class CalculatorFlowTest {
     }
 
     @Test fun swipingMovesBetweenGroupsAndStopsAtTheLast() {
-        rule.onNodeWithTag("mode-scientific").performClick()
+        pickMode(rule, "scientific")
         rule.onNodeWithTag("group-0").performClick()
         selectedGroup(0)
         rule.onNodeWithTag("group-pager").performTouchInput { swipeLeft() }
@@ -173,7 +200,7 @@ class CalculatorFlowTest {
     @Test fun modeSwitchShowsScientificKeys() {
         resetToStandard()
         rule.onNodeWithTag("key-Percent").assertExists()
-        rule.onNodeWithTag("mode-scientific").performClick()
+        pickMode(rule, "scientific")
         rule.onNodeWithTag("toggle-second").assertIsDisplayed()
         rule.onNodeWithTag("key-Percent").assertDoesNotExist()
         resetToStandard()
@@ -205,7 +232,7 @@ class CalculatorFlowTest {
     }
 
     @Test fun scientificKeysAreAtLeast48dpAndDescribed() {
-        rule.onNodeWithTag("mode-scientific").performClick()
+        pickMode(rule, "scientific")
         assertAllKeysAreUsable()
         resetToStandard()
     }

@@ -135,8 +135,9 @@ class ConverterLayoutTest {
         rule.onNodeWithTag("converter-swap").assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
     }
 
-    @Test fun switcherOffersFourModesAndMarksTheConverter() {
+    @Test fun drawerOffersFourModesAndMarksTheConverter() {
         show()
+        openDrawer(rule)
         for (mode in listOf("standard", "scientific", "programmer", "converter")) rule.onNodeWithTag("mode-$mode").assertExists()
         rule.onNodeWithTag("mode-converter").assertIsSelected()
     }
@@ -149,10 +150,10 @@ class ConverterLayoutTest {
 
     @Test fun pickingACalculatorModeLeavesTheConverter() {
         show()
-        rule.onNodeWithTag("mode-scientific").performClick()
+        pickMode(rule, "scientific")
         rule.onNodeWithTag("converter-from").assertDoesNotExist()
         rule.onNodeWithTag("display").assertExists()
-        rule.onNodeWithTag("mode-converter").performClick()
+        pickMode(rule, "converter")
         rule.onNodeWithTag("converter-from").assertExists()
     }
 }
@@ -163,7 +164,7 @@ class ConverterRotationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     @Test fun selectionAndValuesSurviveRotation() {
-        rule.onNodeWithTag("mode-converter").performClick()
+        pickMode(rule, "converter")
         rule.onNodeWithTag("converter-category").performClick()
         rule.onNodeWithTag("converter-category-7").performClick()
         rule.onNodeWithTag("converter-from-unit").performClick()
@@ -176,6 +177,6 @@ class ConverterRotationTest {
         rule.onNodeWithTag("converter-from").assertContentDescriptionContains("Celsius", substring = true)
         rule.onNodeWithTag("converter-to").assertContentDescriptionContains("212", substring = true)
         // leave the app in the calculator, as the other flow tests expect
-        rule.onNodeWithTag("mode-standard").performClick()
+        pickMode(rule, "standard")
     }
 }

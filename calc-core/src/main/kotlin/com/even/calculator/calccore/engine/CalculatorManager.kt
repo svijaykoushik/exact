@@ -78,6 +78,9 @@ internal class CalculatorManager(
     /** Displays the "Invalid input" error, for a paste that is not a number. */
     fun displayPasteError() = engine.displayError(CalcError.DOMAIN)
 
+    /** Whether the active engine is currently recording a non-empty entry. */
+    fun isRecordingEntry(): Boolean = currentCalculatorEngine?.let { it.fInRecordingState() && !it.isInputEmpty() } ?: false
+
     /**
      * Resets the manager: standard mode, regular degrees, no exponential format, all entries cleared and, if
      * [clearMemory], memory cleared. Memory is cleared through the current (standard) engine only, as upstream does.

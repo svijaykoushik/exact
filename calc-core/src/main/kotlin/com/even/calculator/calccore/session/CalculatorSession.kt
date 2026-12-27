@@ -468,6 +468,7 @@ class CalculatorSession internal constructor(
             isExponentialFormat = exponentialFormat,
             maxDigitsReached = maxDigits,
             copyText = copyTextOf(sink.primary, sink.isError),
+            canClearEntry = !sink.isError && manager.isRecordingEntry(),
             radix = radix,
             wordSize = word,
             radixRenderings = renderings,

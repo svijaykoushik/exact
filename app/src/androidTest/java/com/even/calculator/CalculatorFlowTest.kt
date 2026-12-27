@@ -54,8 +54,9 @@ class CalculatorFlowTest {
 
     private fun resetToStandard() {
         pickMode(rule, "standard")
+        if (rule.onAllNodesWithTag("key-ClearEntry").fetchSemanticsNodes().isNotEmpty()) tap("ClearEntry")
         tap("Clear")
-        rule.onNodeWithTag("mc").performClick()
+        rule.onNodeWithTag("mc").performScrollTo().performClick()
     }
 
     @Test fun twoPlusThreeIsFive() {
@@ -74,9 +75,9 @@ class CalculatorFlowTest {
     @Test fun memoryStoreAndList() {
         resetToStandard()
         tap("Five")
-        rule.onNodeWithTag("ms").performClick()
+        rule.onNodeWithTag("ms").performScrollTo().performClick()
         tap("Clear")
-        rule.onNodeWithTag("memory-list").performClick()
+        rule.onNodeWithTag("memory-list").performScrollTo().performClick()
         rule.onNodeWithTag("memory-item-0").assertIsDisplayed()
     }
 
@@ -235,6 +236,37 @@ class CalculatorFlowTest {
         pickMode(rule, "scientific")
         assertAllKeysAreUsable()
         resetToStandard()
+    }
+    @Test fun standard5x4LayoutAndOperatorOrder() {
+        resetToStandard()
+        val row5 = listOf("Clear", "Backspace", "Percent", "Divide").map { key(it).fetchSemanticsNode().boundsInRoot }
+        for (i in 0 until row5.lastIndex) {
+            assertTrue("row 5 left-to-right at $i", row5[i].left < row5[i + 1].left)
+        }
+        val rightCol = listOf("Divide", "Multiply", "Subtract", "Add", "Equals").map { key(it).fetchSemanticsNode().boundsInRoot }
+        for (i in 0 until rightCol.lastIndex) {
+            assertTrue("right column top-to-bottom at $i", rightCol[i].top < rightCol[i + 1].top)
+        }
+    }
+
+    @Test fun standardSmartCeCToggle() {
+        resetToStandard()
+        key("Clear").assertIsDisplayed()
+        tap("One", "Two", "Add", "Three", "Four")
+        key("ClearEntry").assertIsDisplayed().performClick()
+        display().assertContentDescriptionContains("Display is 0", substring = true)
+        key("Clear").assertIsDisplayed().performClick()
+        display().assertContentDescriptionContains("Display is 0", substring = true)
+    }
+
+    @Test fun standardActionBarScrollsAndHas48dpTouchTargets() {
+        resetToStandard()
+        rule.onNodeWithTag("standard-action-bar").assertIsDisplayed()
+        for (tag in listOf("key-Reciprocal", "key-Square", "key-SquareRoot", "mc", "mr", "mplus", "mminus", "ms", "memory-list")) {
+            rule.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
+                .assertWidthIsAtLeast(48.dp)
+                .assertHeightIsAtLeast(48.dp)
+        }
     }
 }
 

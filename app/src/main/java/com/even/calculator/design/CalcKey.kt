@@ -1,9 +1,12 @@
 package com.even.calculator.design
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -12,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -21,6 +25,55 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.even.designsystem.theme.EvenTheme
+
+/**
+ * A compact chip-height action key for the Standard mode scrollable bar.
+ * Its visual surface is [CalcDimens.ActionChipHeight] tall inside a >= 48 dp touch target.
+ */
+@Composable
+internal fun ActionChip(
+    description: String,
+    role: KeyRole,
+    onClick: () -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    enabled: Boolean = true,
+    testTag: String? = null,
+) {
+    val colors = keyColors(role, MaterialTheme.colorScheme, EvenTheme.colors, selected)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .defaultMinSize(minWidth = CalcDimens.KeyMinSize, minHeight = CalcDimens.KeyMinSize)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .alpha(if (enabled) 1f else 0.38f)
+            .semantics {
+                contentDescription = description
+                this.selected = selected
+            }
+            .let { if (testTag != null) it.testTag(testTag) else it },
+    ) {
+        Surface(
+            shape = RoundedCornerShape(CalcDimens.ActionChipCorner),
+            color = colors.container,
+            contentColor = colors.content,
+            border = colors.border?.let { BorderStroke(if (selected) 2.dp else 1.dp, it) },
+            modifier = Modifier.height(CalcDimens.ActionChipHeight).defaultMinSize(minWidth = CalcDimens.KeyMinSize),
+        ) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 14.dp)) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.content,
+                    maxLines = 1,
+                    softWrap = false,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
 
 /** One key of the calculator: a rounded surface in the colors of its [role], at least 48 dp by 48 dp. */
 @Composable

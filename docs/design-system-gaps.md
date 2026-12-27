@@ -8,6 +8,7 @@ does not provide is listed here, with what the app does instead. Nothing was cha
 | No spacing scale | `CalcDimens` in `app/.../design/CalcTokens.kt` (key gap 8dp, screen padding 16dp) |
 | No shape tokens | Key corner 16dp in `CalcDimens` |
 | No size tokens for touch targets | Minimum key size 48dp, height 52dp in `CalcDimens`; a test asserts at least 48dp |
+| No compact chip height token for action bars | `ActionChipHeight` (36 dp) and `ActionChipCorner` (12 dp) in `CalcDimens` for the Standard action bar, wrapped in a 48 dp minimum touch target |
 | No key or button state tokens (pressed, selected, disabled) | `keyColors()` in `CalcTokens.kt` maps each key role to design-system colors; a pending operator uses `primaryContainer` with a `primary` border; disabled keys use alpha 0.38 |
 | No semantic roles for operator, equals, clear, memory | The role mapping in `keyColors()`: operators `primary` / `onPrimary`; equals `secondary` with the better-contrast of `onSecondary` or `ink`; clear `terracottaSoft`; memory `amberSoft`; digits `surfaceElevated`; functions `card` with an `outline` border |
 | `onSecondary` on `secondary` (amber) is 3.14:1 in the light theme, below the 4.5:1 of WCAG AA | The equals key uses `ink` there (4.88:1); `DesignTokensTest` asserts both the failure and the choice |

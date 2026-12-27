@@ -1,6 +1,7 @@
 package com.even.calculator.shell
 
 import android.content.ClipData
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -50,6 +51,7 @@ import com.even.calculator.R
 import com.even.calculator.calccore.session.CalculatorState
 import com.even.calculator.calccore.session.Key
 import com.even.calculator.calccore.session.SessionMode
+import com.even.calculator.design.ActionChip
 import com.even.calculator.design.CalcDimens
 import com.even.calculator.design.CalcDisplay
 import com.even.calculator.design.CalcNavigationDrawer
@@ -141,7 +143,11 @@ internal fun CalculatorScreen(
                                 }
                             }),
                         )
-                        MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
+                        if (state.mode == SessionMode.Standard) {
+                            StandardActionBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
+                        } else {
+                            MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
+                        }
                         Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
                             when (state.mode) {
                                 SessionMode.Standard -> StandardKeypad(state, vm)
@@ -186,6 +192,36 @@ private fun TopBar(mode: AppMode, onMenu: () -> Unit) {
             Icon(painterResource(R.drawable.ic_menu), contentDescription = null)
         }
         Text(mode.label(), style = MaterialTheme.typography.titleLarge, color = EvenTheme.colors.ink, modifier = Modifier.testTag("mode-title"))
+    }
+}
+
+@Composable
+private fun StandardActionBar(state: CalculatorState, vm: CalculatorViewModel, showList: Boolean, onList: () -> Unit) {
+    val empty = state.memory.isEmpty()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = CalcDimens.ScreenPadding, vertical = 2.dp)
+            .testTag("standard-action-bar"),
+        horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
+    ) {
+        for (key in listOf(Key.Reciprocal, Key.Square, Key.SquareRoot)) {
+            val info = key.info()
+            ActionChip(
+                description = stringResource(info.description),
+                role = info.role,
+                onClick = { vm.press(key) },
+                label = info.label ?: "",
+                testTag = "key-${key.name}",
+            )
+        }
+        ActionChip(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, stringResource(R.string.mc), enabled = !empty, testTag = "mc")
+        ActionChip(stringResource(R.string.mr_description), KeyRole.Memory, { vm.memoryLoad(0) }, stringResource(R.string.mr), enabled = !empty, testTag = "mr")
+        ActionChip(stringResource(R.string.m_plus_description), KeyRole.Memory, { vm.memoryAdd(0) }, stringResource(R.string.m_plus), testTag = "mplus")
+        ActionChip(stringResource(R.string.m_minus_description), KeyRole.Memory, { vm.memorySubtract(0) }, stringResource(R.string.m_minus), testTag = "mminus")
+        ActionChip(stringResource(R.string.ms_description), KeyRole.Memory, { vm.memorize() }, stringResource(R.string.ms), testTag = "ms")
+        if (showList) ActionChip(stringResource(R.string.memory_list_description), KeyRole.Memory, onList, "M", testTag = "memory-list")
     }
 }
 

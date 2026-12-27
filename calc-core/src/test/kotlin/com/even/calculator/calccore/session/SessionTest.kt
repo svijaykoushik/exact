@@ -434,4 +434,19 @@ class SessionTest {
         c.type("+1=")
         assertEquals("1.5", c.state.primaryText)
     }
+
+    @Test fun canClearEntryTracksActiveInputAndError() {
+        val c = CalculatorSession()
+        assertFalse(c.state.canClearEntry)
+        assertTrue(c.type("12").canClearEntry)
+        assertFalse(c.press(Key.Add).canClearEntry)
+        assertTrue(c.type("34").canClearEntry)
+        val afterCe = c.press(Key.ClearEntry)
+        assertFalse(afterCe.canClearEntry)
+        assertEquals("0", afterCe.primaryText)
+        assertEquals("12 + ", afterCe.expressionText)
+        assertFalse(c.type("5=").canClearEntry)
+        assertFalse(c.type("1/0=").canClearEntry)
+        assertTrue(c.state.isError)
+    }
 }

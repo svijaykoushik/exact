@@ -15,6 +15,8 @@ import kotlin.math.pow
 internal object CalcDimens {
     val KeyMinSize: Dp = 48.dp
     val KeyHeight: Dp = 60.dp
+    val ActionChipHeight: Dp = 36.dp
+    val ActionChipCorner: Dp = 12.dp
     val KeyGap: Dp = 8.dp
     val KeyCorner: Dp = 16.dp
     val ScreenPadding: Dp = 16.dp

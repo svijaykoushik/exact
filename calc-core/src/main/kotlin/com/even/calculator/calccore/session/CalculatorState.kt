@@ -43,6 +43,7 @@ data class CalculatorState(
     val isExponentialFormat: Boolean,
     val maxDigitsReached: Boolean,
     val copyText: String,
+    val canClearEntry: Boolean = false,
     val radix: Radix = Radix.Decimal,
     val wordSize: WordSize = WordSize.QWord,
     val radixRenderings: RadixRenderings = RadixRenderings(),

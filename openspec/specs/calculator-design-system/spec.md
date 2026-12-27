@@ -14,7 +14,7 @@ Calculator colors SHALL come from `EvenTheme.colors` and `MaterialTheme`; the ap
 - **THEN** there are none, and every color is read from `EvenTheme.colors` or `MaterialTheme.colorScheme`
 
 ### Requirement: Key roles
-Keys SHALL have roles (digit, operator, function, equals, clear, memory, toggle) with a container and content color per role, in light and dark, taken from the Even Design System colors, and a visible pressed, focused and selected state. The operator keys SHALL use the primary color (`colorScheme.primary`) as container with `onPrimary` as content; the operator pending in the expression SHALL be shown selected. The equals key SHALL use a different accent from the operators.
+Keys SHALL have roles (digit, operator, function, equals, clear, memory, toggle) with a container and content color per role, in light and dark, taken from the Even Design System colors, and a visible pressed, focused and selected state. The operator keys (`÷`, `×`, `−`, `+`) SHALL use the primary color (`colorScheme.primary`, Sage Green) as container with `onPrimary` as content; the operator pending in the expression SHALL be shown selected. The equals key SHALL use a different accent from the operators.
 
 #### Scenario: Operators in primary
 - **WHEN** the operator role is resolved in the light and the dark theme
@@ -36,11 +36,15 @@ The text of every key role and of the display SHALL have a contrast ratio of at 
 - **THEN** every ratio is at least 4.5
 
 ### Requirement: Touch and labels
-Every key SHALL be at least 48 dp by 48 dp, SHALL have a content description that says what it does (for example "square root", "memory add"), and the display SHALL expose its text for screen readers as one element.
+Every key SHALL have a touch target of at least 48 dp by 48 dp, SHALL have a content description that says what it does (for example "square root", "memory add"), and the display SHALL expose its text for screen readers as one element. Keys in the Standard mode horizontally scrollable action bar MAY use a smaller chip-like visual height (for example 36 dp) provided their interactive touch target remains at least 48 dp tall, with that visual height token documented in `docs/design-system-gaps.md`.
 
 #### Scenario: Instrumented
 - **WHEN** the Compose test finds all keys of the scientific screen
 - **THEN** each has height and width of at least 48 dp and a non-empty description
+
+#### Scenario: Action bar chip touch target
+- **WHEN** a chip-height button in the Standard action bar is measured
+- **THEN** its interactive touch target is at least 48 dp tall and it has a non-empty content description
 
 ### Requirement: Display fitting
 The primary text SHALL shrink to fit its line down to a readable minimum and then scroll horizontally, never wrap or clip digits; tabular numerals SHALL be used.

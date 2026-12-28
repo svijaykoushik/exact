@@ -42,11 +42,14 @@ import com.even.designsystem.theme.EvenTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TestRule
+import org.junit.rules.Timeout
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class CalculatorFlowTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @get:Rule(order = 0) val timeout: TestRule = Timeout.seconds(30)
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<MainActivity>()
 
     private fun key(name: String) = rule.onNodeWithTag("key-$name")
     private fun tap(vararg names: String) = names.forEach { key(it).performClick() }
@@ -200,10 +203,11 @@ class CalculatorFlowTest {
 
     @Test fun modeSwitchShowsScientificKeys() {
         resetToStandard()
+        rule.onNodeWithTag("toggle-second").assertDoesNotExist()
         rule.onNodeWithTag("key-Percent").assertExists()
         pickMode(rule, "scientific")
         rule.onNodeWithTag("toggle-second").assertIsDisplayed()
-        rule.onNodeWithTag("key-Percent").assertDoesNotExist()
+        rule.onNodeWithTag("key-Percent").assertIsDisplayed()
         resetToStandard()
     }
 
@@ -273,7 +277,8 @@ class CalculatorFlowTest {
 /** The screen in a window of a given size, with no activity: checks the narrow and the wide layouts. */
 @RunWith(AndroidJUnit4::class)
 class CalculatorLayoutTest {
-    @get:Rule val rule = createComposeRule()
+    @get:Rule(order = 0) val timeout: TestRule = Timeout.seconds(30)
+    @get:Rule(order = 1) val rule = createComposeRule()
 
     private class MemoryStore : ModeStore {
         var mode = SessionMode.Standard

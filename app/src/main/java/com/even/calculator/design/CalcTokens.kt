@@ -50,27 +50,21 @@ private fun relativeLuminance(c: Color): Double {
 }
 
 /**
- * The colors of a key role. Operators use the primary color with `onPrimary`; the pending operator is shown selected
- * with the primary container and a primary border. The equals key uses the secondary color with whichever of
- * `onSecondary` and the ink has the higher contrast with it (the design system's `onSecondary` on the light amber
- * is 3.1 to 1).
+ * The colors of a key role. Operators and equals use the primary color with `onPrimary`; the pending operator is
+ * shown selected with the primary container and a primary border. Clear/backspace and memory keys share the
+ * function role (`card` with an `outline` border).
  */
 internal fun keyColors(role: KeyRole, scheme: ColorScheme, even: EvenColors, selected: Boolean = false): KeyColors = when (role) {
     KeyRole.Operator ->
         if (selected) KeyColors(scheme.primaryContainer, scheme.onPrimaryContainer, scheme.primary)
         else KeyColors(scheme.primary, scheme.onPrimary, null)
     KeyRole.Digit -> KeyColors(even.surfaceElevated, even.ink, null)
-    KeyRole.Function -> KeyColors(even.card, even.ink, even.outline)
-    KeyRole.Equals -> KeyColors(scheme.secondary, betterContent(scheme.secondary, scheme.onSecondary, even.ink), null)
-    KeyRole.Clear -> KeyColors(even.terracottaSoft, even.ink, null)
-    KeyRole.Memory -> KeyColors(even.amberSoft, even.ink, null)
+    KeyRole.Function, KeyRole.Clear, KeyRole.Memory -> KeyColors(even.card, even.ink, even.outline)
+    KeyRole.Equals -> KeyColors(scheme.primary, scheme.onPrimary, null)
     KeyRole.Toggle ->
         if (selected) KeyColors(scheme.primaryContainer, scheme.onPrimaryContainer, scheme.primary)
         else KeyColors(even.card, even.ink, even.outline)
 }
-
-private fun betterContent(container: Color, first: Color, second: Color): Color =
-    if (contrastRatio(first, container) >= contrastRatio(second, container)) first else second
 
 /** The height of the keys below this point; the scientific keypad makes them lower so that every key fits a phone in portrait. */
 internal val LocalKeyHeight = androidx.compose.runtime.compositionLocalOf { CalcDimens.KeyHeight }

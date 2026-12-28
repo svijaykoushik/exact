@@ -84,11 +84,11 @@ On narrow windows the scientific keypad SHALL show the function keys in named gr
 - **THEN** the trigonometric keys slide in and the Trig tab is selected
 
 ### Requirement: Keys within reach of the thumb
-In the scientific keypad, backspace, clear, clear entry and equals SHALL be in the bottom row of the numeric block, and equals SHALL be as large as the plus key.
+In the scientific keypad, the 5×4 numeric block SHALL use the same key layout as Standard mode (`CE`/`C`, `⌫`, `%`, `÷` on row 1; `7`, `8`, `9`, `×` on row 2; `4`, `5`, `6`, `−` on row 3; `1`, `2`, `3`, `+` on row 4; `±`, `0`, `.`, `=` on row 5), anchored to the right edge on windows 600 dp wide or more and at the bottom on narrow windows. `CE` and `C` SHALL share the smart toggle behavior of Standard mode (`CE` when `canClearEntry == true`, otherwise `C`).
 
 #### Scenario: Bottom row
 - **WHEN** the scientific keypad is shown
-- **THEN** backspace, clear, clear entry and equals are the keys of the row under the digits and plus
+- **THEN** the 5×4 numeric block has `CE`/`C`, `⌫`, `%`, `÷` on its top row and `±`, `0`, `.`, `=` on its bottom row
 
 ### Requirement: Swiping between function groups
 A horizontal swipe on the function groups SHALL move to the neighbouring group, and a swipe past the first or last group SHALL stretch elastically and stay on that group.

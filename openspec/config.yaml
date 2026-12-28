@@ -23,6 +23,11 @@ context: |
   - Disclose deviations from Microsoft behavior and any unverified claim in the change artifacts.
   - The roadmap of planned future changes is docs/roadmap.md (a hand-kept backlog, not an
     OpenSpec artifact).
+  - Instrumented tests on MIUI devices: `connectedDebugAndroidTest` uninstalls APKs after each run
+    (clearing MIUI `appops` and re-triggering "Install via USB" prompts). Instead, assemble and
+    install (`assembleDebug`, `assembleDebugAndroidTest`, `adb install -r -t`), grant
+    `adb shell appops set <pkg> 10021 allow` and `SYSTEM_ALERT_WINDOW allow` for both
+    `com.even.calculator` and `com.even.calculator.test`, and run `adb shell am instrument -w -e timeout_msec 60000 ... com.even.calculator.test/androidx.test.runner.AndroidJUnitRunner`. Keep outer JUnit `Timeout` rules (`@get:Rule(order = 0)`) on UI test classes.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

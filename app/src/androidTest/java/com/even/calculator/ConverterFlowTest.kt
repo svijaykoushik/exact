@@ -27,12 +27,15 @@ import com.even.calculator.units.ConverterViewModel
 import com.even.designsystem.theme.EvenTheme
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TestRule
+import org.junit.rules.Timeout
 import org.junit.runner.RunWith
 
 /** The converter screen in windows of a given size, with no activity (spec: unit-converter-screen). */
 @RunWith(AndroidJUnit4::class)
 class ConverterLayoutTest {
-    @get:Rule val rule = createComposeRule()
+    @get:Rule(order = 0) val timeout: TestRule = Timeout.seconds(30)
+    @get:Rule(order = 1) val rule = createComposeRule()
 
     private class MemoryStore(var converter: Boolean = true) : ModeStore {
         var mode = SessionMode.Standard
@@ -161,7 +164,8 @@ class ConverterLayoutTest {
 /** The converter in the activity: its state survives a rotation (spec: unit-converter-screen). */
 @RunWith(AndroidJUnit4::class)
 class ConverterRotationTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @get:Rule(order = 0) val timeout: TestRule = Timeout.seconds(30)
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<MainActivity>()
 
     @Test fun selectionAndValuesSurviveRotation() {
         pickMode(rule, "converter")

@@ -49,10 +49,10 @@ internal fun trigKey(i: Int, second: Boolean, hyp: Boolean, rec: Boolean): Key {
 
 /**
  * The scientific keypad. A fixed row (2nd, pi, e and the parentheses), then the functions in three groups of two rows
- * (Algebra, Trig, Numbers) and a numeric block whose bottom row holds backspace, clear, clear entry and equals. On narrow
- * windows the groups are pages of a pager above a row of symbol tabs: touching a tab slides
- * its group in, swiping does the same, and the first and last page stretch elastically at the ends. On wide windows
- * all groups are shown at once. The second-function, hyperbolic and reciprocal toggles pick the key a position sends.
+ * (Algebra, Trig, Numbers) and the shared 5x4 core numeric block (CE/C, backspace, percent, operators, digits, equals).
+ * On narrow windows the groups are pages of a pager above a row of symbol tabs: touching a tab slides its group in,
+ * swiping does the same, and the first and last page stretch elastically at the ends. On wide windows all groups are
+ * shown at once with the 5x4 core grid anchored to the right edge.
  */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
@@ -101,22 +101,11 @@ internal fun ScientificKeypad(state: CalculatorState, vm: CalculatorViewModel, w
         },
     )
 
-    // the digits with the keys that are needed while typing at the bottom, in reach of the thumb; = is as big as +
-    val numericBlock: @Composable (Modifier) -> Unit = { modifier ->
-        Column(modifier) {
-            KeyRow { key(Key.Seven); key(Key.Eight); key(Key.Nine); key(Key.Divide) }
-            KeyRow { key(Key.Four); key(Key.Five); key(Key.Six); key(Key.Multiply) }
-            KeyRow { key(Key.One); key(Key.Two); key(Key.Three); key(Key.Subtract) }
-            KeyRow { key(Key.Negate); key(Key.Zero); key(Key.Decimal); key(Key.Add) }
-            KeyRow { key(Key.Backspace); key(Key.Clear); key(Key.ClearEntry); key(Key.Equals) }
-        }
-    }
-
     androidx.compose.runtime.CompositionLocalProvider(com.even.calculator.design.LocalKeyHeight provides CalcDimens.KeyMinSize) {
         if (wide) {
             Row(horizontalArrangement = Arrangement.spacedBy(CalcDimens.ScreenPadding)) {
                 Column(Modifier.weight(5f)) { fixedRow(); groups.forEach { (_, _, content) -> content() } }
-                numericBlock(Modifier.weight(4f))
+                com.even.calculator.shell.CoreKeypadGrid(state, vm, Modifier.weight(4f))
             }
         } else {
             val pager = rememberPagerState { groups.size }
@@ -143,7 +132,7 @@ internal fun ScientificKeypad(state: CalculatorState, vm: CalculatorViewModel, w
                         )
                     }
                 }
-                numericBlock(Modifier)
+                com.even.calculator.shell.CoreKeypadGrid(state, vm)
             }
         }
     }

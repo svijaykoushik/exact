@@ -59,17 +59,22 @@ class DesignTokensTest {
         }
     }
 
-    @Test fun equalsIsNotTheOperatorColor() {
+    @Test fun actionRolesUseThePrimaryColors() {
         for ((_, scheme, even) in themes) {
-            assertNotEquals(keyColors(KeyRole.Operator, scheme, even).container, keyColors(KeyRole.Equals, scheme, even).container)
+            for (role in listOf(KeyRole.Operator, KeyRole.Equals)) {
+                val c = keyColors(role, scheme, even)
+                assertEquals(scheme.primary, c.container)
+                assertEquals(scheme.onPrimary, c.content)
+            }
         }
     }
 
-    @Test fun designSystemOnSecondaryOnLightAmberFailsAndTheKeyDoesNotUseIt() {
-        // recorded in docs/design-system-gaps.md: the design system's own pair is below 4.5:1 in the light theme
-        assertTrue(contrastRatio(EvenLightColorScheme.onSecondary, EvenLightColorScheme.secondary) < 4.5)
-        val c = keyColors(KeyRole.Equals, EvenLightColorScheme, LightEvenColors)
-        assertEquals(LightEvenColors.ink, c.content)
+    @Test fun clearAndMemoryMatchFunctionColors() {
+        for ((_, scheme, even) in themes) {
+            val fn = keyColors(KeyRole.Function, scheme, even)
+            assertEquals(fn, keyColors(KeyRole.Clear, scheme, even))
+            assertEquals(fn, keyColors(KeyRole.Memory, scheme, even))
+        }
     }
 
     @Test fun nothingIsTransparent() {

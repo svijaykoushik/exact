@@ -43,6 +43,19 @@ GITHUB_ACTOR=<user> GITHUB_TOKEN=... ./gradlew build           # everything, inc
 Without credentials the engine modules still build and test; `:app` fails immediately with a message
 naming the missing credentials.
 
+### Instrumented tests on MIUI / Xiaomi devices
+
+`./gradlew :app:connectedDebugAndroidTest` uninstalls the APKs after each run, which resets MIUI
+background-popup permissions (`10021` / `SYSTEM_ALERT_WINDOW`) and causes Activity-launching tests to
+hang waiting for focus. To run instrumented tests reliably on MIUI:
+
+1. Build and install the APKs (accepting the on-device "Install via USB" prompt if shown):
+   `adb install -r -t app/build/outputs/apk/debug/app-debug.apk` and `app-debug-androidTest.apk`
+2. Grant background pop-up and overlay permissions:
+   `adb shell appops set com.even.calculator 10021 allow && adb shell appops set com.even.calculator SYSTEM_ALERT_WINDOW allow` (and the same for `com.even.calculator.test`)
+3. Run via `am instrument`:
+   `adb shell am instrument -w -e timeout_msec 60000 com.even.calculator.test/androidx.test.runner.AndroidJUnitRunner`
+
 If the package cannot be fetched from GitHub Packages, an untested alternative is to run
 `./gradlew :design-system:publishToMavenLocal` in a checkout of the design system and add
 `mavenLocal { content { includeGroup("com.even") } }` to the repositories in `settings.gradle.kts`

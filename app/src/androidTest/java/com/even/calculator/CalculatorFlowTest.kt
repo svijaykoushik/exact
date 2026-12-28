@@ -165,39 +165,57 @@ class CalculatorFlowTest {
         tap("Clear")
     }
 
-    private fun selectedGroup(i: Int) = rule.onNodeWithTag("group-$i").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
-
-    @Test fun touchingATabSlidesItsGroupIn() {
+    @Test fun trigonometryFlyoutDispatchesTrigAndHyp() {
         pickMode(rule, "scientific")
-        selectedGroup(0)
-        rule.onNodeWithTag("group-1").performClick()
-        selectedGroup(1)
+        rule.onNodeWithTag("flyout-trig").assertIsDisplayed().performClick()
         rule.onNodeWithTag("key-Sin").assertIsDisplayed()
-        tap("Nine", "Zero", "Sin")
+        rule.onNodeWithTag("toggle-hyp").performClick()
+        rule.onNodeWithTag("key-Sinh").assertIsDisplayed()
+        rule.onNodeWithTag("toggle-hyp").performClick()
+        rule.onNodeWithTag("key-Sin").performClick()
+        display().assertContentDescriptionContains("Display is 0", substring = true)
+        tap("Nine", "Zero")
+        rule.onNodeWithTag("flyout-trig").performClick()
+        rule.onNodeWithTag("key-Sin").performClick()
         display().assertContentDescriptionContains("Display is 1", substring = true)
         tap("Clear")
-        rule.onNodeWithTag("group-0").performClick()
-        selectedGroup(0)
         resetToStandard()
     }
 
-    @Test fun swipingMovesBetweenGroupsAndStopsAtTheLast() {
+    @Test fun functionFlyoutDispatchesFloorAndAngleBarCycles() {
         pickMode(rule, "scientific")
-        rule.onNodeWithTag("group-0").performClick()
-        selectedGroup(0)
-        rule.onNodeWithTag("group-pager").performTouchInput { swipeLeft() }
-        rule.waitForIdle()
-        selectedGroup(1)
-        rule.onNodeWithTag("group-pager").performTouchInput { swipeLeft() }
-        rule.waitForIdle()
-        selectedGroup(2)
-        // a further swipe stretches the last group and stays on it
-        rule.onNodeWithTag("group-pager").performTouchInput { swipeLeft() }
-        rule.waitForIdle()
-        selectedGroup(2)
-        rule.onNodeWithTag("group-pager").performTouchInput { swipeRight() }
-        rule.waitForIdle()
-        selectedGroup(1)
+        rule.onNodeWithTag("scientific-angle-bar").assertIsDisplayed()
+        rule.onNodeWithTag("angle").assertIsDisplayed().performClick()
+        rule.onNodeWithTag("angle").assertContentDescriptionContains("RAD", substring = true)
+        rule.onNodeWithTag("angle").performClick()
+        rule.onNodeWithTag("angle").assertContentDescriptionContains("GRAD", substring = true)
+        rule.onNodeWithTag("angle").performClick()
+        rule.onNodeWithTag("angle").assertContentDescriptionContains("DEG", substring = true)
+
+        tap("Three", "Decimal", "Seven")
+        rule.onNodeWithTag("flyout-function").assertIsDisplayed().performClick()
+        rule.onNodeWithTag("key-Floor").assertIsDisplayed().performClick()
+        display().assertContentDescriptionContains("Display is 3", substring = true)
+        tap("Clear")
+        resetToStandard()
+    }
+
+    @Test fun scientificOg5x7GridAndSecondToggle() {
+        pickMode(rule, "scientific")
+        key("Mod").assertIsDisplayed()
+        key("Percent").assertDoesNotExist()
+        tap("One", "Seven", "Mod", "Five", "Equals")
+        display().assertContentDescriptionContains("Display is 2", substring = true)
+        tap("Clear")
+
+        rule.onNodeWithTag("toggle-second").performClick()
+        key("Cube").assertIsDisplayed()
+        key("CubeRoot").assertIsDisplayed()
+        key("YRoot").assertIsDisplayed()
+        key("TwoPowerX").assertIsDisplayed()
+        key("LogBaseY").assertIsDisplayed()
+        key("EPowerX").assertIsDisplayed()
+        rule.onNodeWithTag("toggle-second").performClick()
         resetToStandard()
     }
 
@@ -207,7 +225,8 @@ class CalculatorFlowTest {
         rule.onNodeWithTag("key-Percent").assertExists()
         pickMode(rule, "scientific")
         rule.onNodeWithTag("toggle-second").assertIsDisplayed()
-        rule.onNodeWithTag("key-Percent").assertIsDisplayed()
+        rule.onNodeWithTag("key-Mod").assertIsDisplayed()
+        rule.onNodeWithTag("key-Percent").assertDoesNotExist()
         resetToStandard()
     }
 
@@ -304,9 +323,12 @@ class CalculatorLayoutTest {
         rule.onNodeWithTag("history-panel").assertExists()
     }
 
-    @Test fun wideScientificShowsAllFunctionKeysWithoutMore() {
+    @Test fun wideScientificShowsOg5x7AndDockedPanel() {
         show(840, 480, SessionMode.Scientific)
-        rule.onNodeWithTag("key-Sin").assertExists()
+        rule.onNodeWithTag("flyout-trig").assertExists()
+        rule.onNodeWithTag("flyout-function").assertExists()
+        rule.onNodeWithTag("key-Mod").assertExists()
+        rule.onNodeWithTag("tab-history").assertExists()
         rule.onNodeWithTag("group-0").assertDoesNotExist()
     }
 

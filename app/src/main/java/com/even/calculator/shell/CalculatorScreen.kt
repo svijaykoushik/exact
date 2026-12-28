@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.even.calculator.R
+import com.even.calculator.calccore.session.AngleMode
 import com.even.calculator.calccore.session.CalculatorState
 import com.even.calculator.calccore.session.Key
 import com.even.calculator.calccore.session.SessionMode
@@ -146,12 +147,15 @@ internal fun CalculatorScreen(
                         if (state.mode == SessionMode.Standard) {
                             StandardActionBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
                         } else {
+                            if (state.mode == SessionMode.Scientific) {
+                                ScientificAngleBar(state, vm)
+                            }
                             MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
                         }
                         Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
                             when (state.mode) {
                                 SessionMode.Standard -> StandardKeypad(state, vm)
-                                SessionMode.Scientific -> ScientificKeypad(state, vm, wide)
+                                SessionMode.Scientific -> ScientificKeypad(state, vm)
                                 SessionMode.Programmer -> {
                                     RadixSelector(state, vm)
                                     WordSizeSelector(state, vm, Modifier.padding(vertical = 4.dp))
@@ -222,6 +226,44 @@ private fun StandardActionBar(state: CalculatorState, vm: CalculatorViewModel, s
         ActionChip(stringResource(R.string.m_minus_description), KeyRole.Memory, { vm.memorySubtract(0) }, stringResource(R.string.m_minus), testTag = "mminus")
         ActionChip(stringResource(R.string.ms_description), KeyRole.Memory, { vm.memorize() }, stringResource(R.string.ms), testTag = "ms")
         if (showList) ActionChip(stringResource(R.string.memory_list_description), KeyRole.Memory, onList, "M", testTag = "memory-list")
+    }
+}
+
+@Composable
+private fun ScientificAngleBar(state: CalculatorState, vm: CalculatorViewModel) {
+    val angle = when (state.angleMode) {
+        AngleMode.Degrees -> "DEG"
+        AngleMode.Radians -> "RAD"
+        AngleMode.Grads -> "GRAD"
+    }
+    val next = when (state.angleMode) {
+        AngleMode.Degrees -> Key.Radians
+        AngleMode.Radians -> Key.Grads
+        AngleMode.Grads -> Key.Degrees
+    }
+    val feInfo = Key.FToE.info()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = CalcDimens.ScreenPadding)
+            .testTag("scientific-angle-bar"),
+        horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
+    ) {
+        ActionChip(
+            description = stringResource(R.string.angle_description, angle),
+            role = KeyRole.Toggle,
+            onClick = { vm.press(next) },
+            label = angle,
+            testTag = "angle",
+        )
+        ActionChip(
+            description = stringResource(feInfo.description),
+            role = KeyRole.Toggle,
+            onClick = { vm.press(Key.FToE) },
+            label = feInfo.label ?: "F-E",
+            selected = state.isExponentialFormat,
+            testTag = "key-FToE",
+        )
     }
 }
 

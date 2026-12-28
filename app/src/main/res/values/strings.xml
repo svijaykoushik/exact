@@ -64,7 +64,7 @@
     <string name="m_plus_description">Memory add</string>
     <string name="m_minus_description">Memory subtract</string>
     <string name="ms_description">Memory store</string>
-    <string name="second">2nd</string>
+    <string name="second">2\u207f\u1d48</string>
     <string name="second_description">Second functions</string>
     <string name="hyp">hyp</string>
     <string name="hyp_description">Hyperbolic functions</string>
@@ -77,6 +77,10 @@
     <string name="tab_trig_description">Trigonometry and angles</string>
     <string name="tab_numbers">\u230ax\u230b</string>
     <string name="tab_numbers_description">Exponent, rounding, degrees minutes seconds and random</string>
+    <string name="trig_flyout">Trigonometry</string>
+    <string name="trig_flyout_description">Trigonometry functions</string>
+    <string name="function_flyout">\u0192unctions</string>
+    <string name="function_flyout_description">Mathematical functions</string>
     <string name="angle_description">Angle unit, %1$s. Tap to change</string>
     <string name="licenses_back">Back</string>
     <string name="licenses_title">Portions of the calculation engine are derived from Microsoft Calculator.</string>

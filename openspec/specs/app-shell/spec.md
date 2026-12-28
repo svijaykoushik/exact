@@ -76,26 +76,27 @@ History and memory SHALL be shown in a bottom sheet on narrow windows and in a d
 - **WHEN** Programmer mode is shown on a narrow or wide window
 - **THEN** no history button or panel is present and the memory controls are
 
-### Requirement: Scientific function groups
-On narrow windows the scientific keypad SHALL show the function keys in named groups (Algebra, Trig, Numbers) as tab-like components, shown as symbols with spoken descriptions, below the keys they switch and under a fixed row of 2nd, pi, e and the parentheses. Touching a tab SHALL slide its group in. On windows 600 dp wide or more all groups SHALL be shown at once. Every key of every group SHALL stay in the accessibility tree.
+### Requirement: Scientific OG keypad layout
+On both narrow and wide (`>= 600 dp`) windows, Scientific mode SHALL present the upstream 5-column by 7-row keypad grid with `mod` (and without `%`), smart `CE`/`C`, Unicode mathematical notation labels (`2ⁿᵈ`, `¹⁄ₓ`, `²√x`/`³√x`, `xʸ`/`ʸ√x`, `10ˣ`/`2ˣ`, `eˣ`), and `2ⁿᵈ` alternate functions in the left column and root/power positions. Wide windows SHALL dock the History/Memory panel beside the 5×7 keypad.
 
-#### Scenario: Tab selects a group
-- **WHEN** the user touches the Trig tab
-- **THEN** the trigonometric keys slide in and the Trig tab is selected
+#### Scenario: Scientific 5x7 grid rows
+- **WHEN** Scientific mode is shown on a narrow or wide window
+- **THEN** the keypad displays the 5×7 grid with `2ⁿᵈ, π, e, CE/C, ⌫` on row 1, `x², ¹⁄ₓ, |x|, exp, mod` on row 2, `²√x, (, ), n!, ÷` on row 3, digits `7–9`, `4–6`, `1–3` with `×`, `−`, `+` on rows 4–6, and `ln, ±, 0, ., =` on row 7
 
-### Requirement: Keys within reach of the thumb
-In the scientific keypad, the 5×4 numeric block SHALL use the same key layout as Standard mode (`CE`/`C`, `⌫`, `%`, `÷` on row 1; `7`, `8`, `9`, `×` on row 2; `4`, `5`, `6`, `−` on row 3; `1`, `2`, `3`, `+` on row 4; `±`, `0`, `.`, `=` on row 5), anchored to the right edge on windows 600 dp wide or more and at the bottom on narrow windows. `CE` and `C` SHALL share the smart toggle behavior of Standard mode (`CE` when `canClearEntry == true`, otherwise `C`).
+#### Scenario: Second function toggle updates grid keys
+- **WHEN** the user toggles `2ⁿᵈ` in Scientific mode
+- **THEN** the left-column and root/power keys switch to `x³`, `³√x`, `ʸ√x`, `2ˣ`, `logᵧx`, and `eˣ`
 
-#### Scenario: Bottom row
-- **WHEN** the scientific keypad is shown
-- **THEN** the 5×4 numeric block has `CE`/`C`, `⌫`, `%`, `÷` on its top row and `±`, `0`, `.`, `=` on its bottom row
+### Requirement: Scientific angle, F-E, and flyout controls
+Above the 5×7 Scientific keypad, the screen SHALL display the angle-mode cycle button (`DEG` / `RAD` / `GRAD`) and `F-E` toggle, the `MemoryBar`, and two flyout triggers (`Trigonometry` and `ƒunctions`). Opening `Trigonometry` SHALL present `2ⁿᵈ`, `hyp`, and the 6 trigonometric functions (`sin`, `cos`, `tan`, `sec`, `csc`, `cot`, updated for `2ⁿᵈ` and `hyp`). Opening `ƒunctions` SHALL present `⌊x⌋`, `⌈x⌉`, `rand`, and `dms`.
 
-### Requirement: Swiping between function groups
-A horizontal swipe on the function groups SHALL move to the neighbouring group, and a swipe past the first or last group SHALL stretch elastically and stay on that group.
+#### Scenario: Trigonometry flyout dispatches trig functions
+- **WHEN** the user opens the `Trigonometry` flyout, toggles `hyp`, and presses `sin`
+- **THEN** `Key.Sinh` is dispatched to the session
 
-#### Scenario: Swipe stops at the last group
-- **WHEN** the Numbers group is shown and the user swipes toward the next group
-- **THEN** the group stretches and returns, and Numbers stays selected
+#### Scenario: Function flyout dispatches number functions
+- **WHEN** the user opens the `Function` flyout and presses `⌊x⌋`
+- **THEN** `Key.Floor` is dispatched to the session
 
 ### Requirement: Copy and paste
 Long-pressing the display SHALL offer copy of the primary text as an ASCII-digit value and paste of the clipboard through the session's validation; a rejected paste SHALL give a brief, non-blocking message.
@@ -145,12 +146,12 @@ In Standard mode, `CE` and `C` SHALL be combined into a single key on row 5 from
 - **THEN** the smart clear key displays `C`, and pressing it clears the error and resets the expression
 
 ### Requirement: Standard scrollable action bar
-In Standard mode, the unary operators `1/x`, `x²`, `√` and the memory operations (`MC`, `MR`, `M+`, `M-`, `MS`, and `M` on narrow windows) SHALL be placed in a single horizontally scrollable action bar above the 5x4 keypad instead of a separate `MemoryBar` and 6th keypad row. Scientific and Programmer modes SHALL keep their existing `MemoryBar` and keypads unchanged.
+In Standard mode, the unary operators `¹⁄ₓ`, `x²`, `²√x` and the memory operations (`MC`, `MR`, `M+`, `M-`, `MS`, and `M` on narrow windows) SHALL be placed in a single horizontally scrollable action bar above the 5x4 keypad instead of a separate `MemoryBar` and 6th keypad row. Programmer mode SHALL keep its existing `MemoryBar` and keypad unchanged, and Scientific mode SHALL keep its `MemoryBar` above the OG Scientific controls.
 
 #### Scenario: Standard action bar items
 - **WHEN** Standard mode is shown on a narrow window
-- **THEN** `1/x`, `x²`, `√`, `MC`, `MR`, `M+`, `M-`, `MS`, and `M` are reachable in the horizontally scrollable action bar above the 5x4 grid
+- **THEN** `¹⁄ₓ`, `x²`, `²√x`, `MC`, `MR`, `M+`, `M-`, `MS`, and `M` are reachable in the horizontally scrollable action bar above the 5x4 grid
 
 #### Scenario: Scientific and Programmer modes unchanged
 - **WHEN** Scientific or Programmer mode is shown
-- **THEN** the standard `MemoryBar` and existing mode keypads are displayed as before
+- **THEN** the standard `MemoryBar` is displayed above the mode's controls

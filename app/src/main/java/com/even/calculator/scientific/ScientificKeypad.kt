@@ -1,41 +1,38 @@
 package com.even.calculator.scientific
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Tab
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.material3.TabRow
-import androidx.compose.material3.Text
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.platform.testTag
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.even.calculator.R
-import com.even.calculator.calccore.session.AngleMode
 import com.even.calculator.calccore.session.CalculatorState
 import com.even.calculator.calccore.session.Key
+import com.even.calculator.design.ActionChip
 import com.even.calculator.design.CalcDimens
 import com.even.calculator.design.CalcKey
 import com.even.calculator.design.KeyRole
+import com.even.calculator.design.LocalKeyHeight
+import com.even.calculator.design.info
 import com.even.calculator.shell.CalculatorViewModel
 import com.even.calculator.shell.KeyRow
 import com.even.calculator.shell.SessionKey
 import com.even.calculator.shell.pendingOperator
+import com.even.designsystem.theme.EvenTheme
 
 /** The trigonometric key of position [i] (0 sine, 1 cosine, 2 tangent) for the toggles, as Microsoft's scientific keypad has them. */
 internal fun trigKey(i: Int, second: Boolean, hyp: Boolean, rec: Boolean): Key {
@@ -48,91 +45,135 @@ internal fun trigKey(i: Int, second: Boolean, hyp: Boolean, rec: Boolean): Key {
 }
 
 /**
- * The scientific keypad. A fixed row (2nd, pi, e and the parentheses), then the functions in three groups of two rows
- * (Algebra, Trig, Numbers) and the shared 5x4 core numeric block (CE/C, backspace, percent, operators, digits, equals).
- * On narrow windows the groups are pages of a pager above a row of symbol tabs: touching a tab slides its group in,
- * swiping does the same, and the first and last page stretch elastically at the ends. On wide windows all groups are
- * shown at once with the 5x4 core grid anchored to the right edge.
+ * Upstream Windows Calculator Scientific keypad: `Trigonometry` and `Function` flyout triggers above a 5x7 grid
+ * (`2nd`, `pi`, `e`, smart `CE`/`C`, backspace on row 1; `mod` and algebra/powers on the left and top; digits and
+ * operators on rows 3-7). Used identically on both narrow and wide windows.
  */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-internal fun ScientificKeypad(state: CalculatorState, vm: CalculatorViewModel, wide: Boolean) {
+internal fun ScientificKeypad(state: CalculatorState, vm: CalculatorViewModel) {
     var second by rememberSaveable { mutableStateOf(false) }
+    var trigSecond by rememberSaveable { mutableStateOf(false) }
     var hyp by rememberSaveable { mutableStateOf(false) }
-    var rec by rememberSaveable { mutableStateOf(false) }
+    var trigOpen by remember { mutableStateOf(false) }
+    var funcOpen by remember { mutableStateOf(false) }
     val pending = pendingOperator(state.expressionText)
+    val clearKey = if (state.canClearEntry) Key.ClearEntry else Key.Clear
+
     @Composable fun RowScope.key(k: Key) = SessionKey(k, vm, selected = k == pending)
     @Composable fun RowScope.toggle(label: String, description: String, on: Boolean, tag: String, onClick: () -> Unit) =
         CalcKey(description, KeyRole.Toggle, onClick, Modifier.weight(1f), label = label, selected = on, testTag = tag)
 
-    // 2nd, the constants and the parentheses stay in view whatever group is shown
-    val fixedRow: @Composable () -> Unit = {
-        KeyRow {
-            toggle(stringResource(R.string.second), stringResource(R.string.second_description), second, "toggle-second") { second = !second }
-            key(Key.Pi); key(Key.Euler); key(Key.OpenParenthesis); key(Key.CloseParenthesis)
-        }
+    @Composable fun RowScope.flyoutKey(k: Key, onPick: () -> Unit) {
+        val info = k.info()
+        CalcKey(
+            description = stringResource(info.description),
+            role = info.role,
+            onClick = { vm.press(k); onPick() },
+            modifier = Modifier.weight(1f),
+            label = info.label,
+            testTag = "key-${k.name}",
+        )
     }
 
-    // each group is two rows; fewer keys in a row make them wider. The title is a symbol, its description a string
-    val groups: List<Triple<String, String, @Composable () -> Unit>> = listOf(
-        Triple(stringResource(R.string.tab_algebra), stringResource(R.string.tab_algebra_description)) {
-            KeyRow { key(if (second) Key.Cube else Key.Square); key(Key.Reciprocal); key(Key.Mod); key(Key.Factorial); key(Key.Abs) }
-            KeyRow {
-                key(if (second) Key.CubeRoot else Key.SquareRoot); key(if (second) Key.YRoot else Key.Power)
-                key(if (second) Key.TwoPowerX else Key.TenPowerX); key(if (second) Key.LogBaseY else Key.Log); key(if (second) Key.EPowerX else Key.Ln)
-            }
-        },
-        Triple(stringResource(R.string.tab_trig), stringResource(R.string.tab_trig_description)) {
-            KeyRow {
-                key(trigKey(0, second, hyp, rec)); key(trigKey(1, second, hyp, rec)); key(trigKey(2, second, hyp, rec))
-                toggle(stringResource(R.string.hyp), stringResource(R.string.hyp_description), hyp, "toggle-hyp") { hyp = !hyp }
-                toggle(stringResource(R.string.rec), stringResource(R.string.rec_description), rec, "toggle-rec") { rec = !rec }
-            }
-            KeyRow {
-                val angle = when (state.angleMode) { AngleMode.Degrees -> "DEG"; AngleMode.Radians -> "RAD"; AngleMode.Grads -> "GRAD" }
-                val next = when (state.angleMode) { AngleMode.Degrees -> Key.Radians; AngleMode.Radians -> Key.Grads; AngleMode.Grads -> Key.Degrees }
-                CalcKey(stringResource(R.string.angle_description, angle), KeyRole.Toggle, { vm.press(next) }, Modifier.weight(1f), label = angle, testTag = "angle")
-                SessionKey(Key.FToE, vm, selected = state.isExponentialFormat, roleOverride = KeyRole.Toggle)
-            }
-        },
-        Triple(stringResource(R.string.tab_numbers), stringResource(R.string.tab_numbers_description)) {
-            KeyRow { key(Key.Exp); key(Key.Floor); key(Key.Ceil) }
-            KeyRow { key(Key.Dms); key(Key.Random) }
-        },
-    )
-
-    androidx.compose.runtime.CompositionLocalProvider(com.even.calculator.design.LocalKeyHeight provides CalcDimens.KeyMinSize) {
-        if (wide) {
-            Row(horizontalArrangement = Arrangement.spacedBy(CalcDimens.ScreenPadding)) {
-                Column(Modifier.weight(5f)) { fixedRow(); groups.forEach { (_, _, content) -> content() } }
-                com.even.calculator.shell.CoreKeypadGrid(state, vm, Modifier.weight(4f))
-            }
-        } else {
-            val pager = rememberPagerState { groups.size }
-            val scope = rememberCoroutineScope()
-            Column {
-                fixedRow()
-                // every group stays composed so its keys are always in the semantics tree; the default overscroll effect
-                // stretches the first and last group at the ends
-                HorizontalPager(state = pager, modifier = Modifier.testTag("group-pager"), beyondViewportPageCount = groups.size, pageSpacing = CalcDimens.ScreenPadding, verticalAlignment = Alignment.Top) { page ->
-                    Column { groups[page].third() }
-                }
-                // the tabs sit under the keys they switch, near the thumb
-                TabRow(
-                    selectedTabIndex = pager.currentPage,
-                    containerColor = androidx.compose.ui.graphics.Color.Transparent,
-                    divider = {},
-                ) {
-                    groups.forEachIndexed { index, (title, description, _) ->
-                        Tab(
-                            selected = pager.currentPage == index,
-                            onClick = { scope.launch { pager.animateScrollToPage(index) } },
-                            text = { Text(title, style = MaterialTheme.typography.titleLarge) },
-                            modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).testTag("group-$index").semantics { contentDescription = description },
-                        )
+    CompositionLocalProvider(LocalKeyHeight provides CalcDimens.KeyMinSize) {
+        Column {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = CalcDimens.KeyGap / 2),
+                horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
+            ) {
+                Box {
+                    ActionChip(
+                        description = stringResource(R.string.trig_flyout_description),
+                        role = KeyRole.Function,
+                        onClick = { trigOpen = true },
+                        label = "${stringResource(R.string.trig_flyout)} ▾",
+                        selected = trigOpen,
+                        testTag = "flyout-trig",
+                    )
+                    DropdownMenu(
+                        expanded = trigOpen,
+                        onDismissRequest = { trigOpen = false },
+                        containerColor = EvenTheme.colors.card,
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = CalcDimens.KeyGap, vertical = CalcDimens.KeyGap / 2).width(228.dp),
+                            verticalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap / 2),
+                        ) {
+                            KeyRow {
+                                toggle(stringResource(R.string.second), stringResource(R.string.second_description), trigSecond, "trig-second") { trigSecond = !trigSecond }
+                                toggle(stringResource(R.string.hyp), stringResource(R.string.hyp_description), hyp, "toggle-hyp") { hyp = !hyp }
+                            }
+                            KeyRow {
+                                flyoutKey(trigKey(0, trigSecond, hyp, false)) { trigOpen = false }
+                                flyoutKey(trigKey(1, trigSecond, hyp, false)) { trigOpen = false }
+                                flyoutKey(trigKey(2, trigSecond, hyp, false)) { trigOpen = false }
+                            }
+                            KeyRow {
+                                flyoutKey(trigKey(0, trigSecond, hyp, true)) { trigOpen = false }
+                                flyoutKey(trigKey(1, trigSecond, hyp, true)) { trigOpen = false }
+                                flyoutKey(trigKey(2, trigSecond, hyp, true)) { trigOpen = false }
+                            }
+                        }
                     }
                 }
-                com.even.calculator.shell.CoreKeypadGrid(state, vm)
+                Box {
+                    ActionChip(
+                        description = stringResource(R.string.function_flyout_description),
+                        role = KeyRole.Function,
+                        onClick = { funcOpen = true },
+                        label = "${stringResource(R.string.function_flyout)} ▾",
+                        selected = funcOpen,
+                        testTag = "flyout-function",
+                    )
+                    DropdownMenu(
+                        expanded = funcOpen,
+                        onDismissRequest = { funcOpen = false },
+                        containerColor = EvenTheme.colors.card,
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = CalcDimens.KeyGap, vertical = CalcDimens.KeyGap / 2).width(160.dp),
+                            verticalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap / 2),
+                        ) {
+                            KeyRow {
+                                flyoutKey(Key.Floor) { funcOpen = false }
+                                flyoutKey(Key.Ceil) { funcOpen = false }
+                            }
+                            KeyRow {
+                                flyoutKey(Key.Random) { funcOpen = false }
+                                flyoutKey(Key.Dms) { funcOpen = false }
+                            }
+                        }
+                    }
+                }
+            }
+
+            KeyRow {
+                toggle(stringResource(R.string.second), stringResource(R.string.second_description), second, "toggle-second") { second = !second }
+                key(Key.Pi); key(Key.Euler); key(clearKey); key(Key.Backspace)
+            }
+            KeyRow {
+                key(if (second) Key.Cube else Key.Square)
+                key(Key.Reciprocal); key(Key.Abs); key(Key.Exp); key(Key.Mod)
+            }
+            KeyRow {
+                key(if (second) Key.CubeRoot else Key.SquareRoot)
+                key(Key.OpenParenthesis); key(Key.CloseParenthesis); key(Key.Factorial); key(Key.Divide)
+            }
+            KeyRow {
+                key(if (second) Key.YRoot else Key.Power)
+                key(Key.Seven); key(Key.Eight); key(Key.Nine); key(Key.Multiply)
+            }
+            KeyRow {
+                key(if (second) Key.TwoPowerX else Key.TenPowerX)
+                key(Key.Four); key(Key.Five); key(Key.Six); key(Key.Subtract)
+            }
+            KeyRow {
+                key(if (second) Key.LogBaseY else Key.Log)
+                key(Key.One); key(Key.Two); key(Key.Three); key(Key.Add)
+            }
+            KeyRow {
+                key(if (second) Key.EPowerX else Key.Ln)
+                key(Key.Negate); key(Key.Zero); key(Key.Decimal); key(Key.Equals)
             }
         }
     }

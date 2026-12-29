@@ -68,3 +68,11 @@ internal fun keyColors(role: KeyRole, scheme: ColorScheme, even: EvenColors, sel
 
 /** The height of the keys below this point; the scientific keypad makes them lower so that every key fits a phone in portrait. */
 internal val LocalKeyHeight = androidx.compose.runtime.compositionLocalOf { CalcDimens.KeyHeight }
+
+/**
+ * The share of the gaps around a key that belongs to its touch area, on each side. Zero outside a keypad grid; a
+ * grid row sets it, so that no point between its keys is dead.
+ */
+internal data class KeyInset(val horizontal: Dp = 0.dp, val vertical: Dp = 0.dp)
+
+internal val LocalKeyInset = androidx.compose.runtime.compositionLocalOf { KeyInset() }

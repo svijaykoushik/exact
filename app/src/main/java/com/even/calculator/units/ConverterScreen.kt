@@ -1,5 +1,10 @@
 package com.even.calculator.units
 
+import com.even.calculator.shell.scrollWhenOverflowing
+import com.even.calculator.shell.KeyRow
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,9 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -67,7 +70,7 @@ internal fun ConverterScreen(vm: ConverterViewModel, snackbar: SnackbarHostState
         announced = state.maxDigitsCount
         if (dropped) snackbar.showSnackbar(limit)
     }
-    Column(modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
+    Column(modifier = modifier.fillMaxWidth().scrollWhenOverflowing().padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
         CategoryPicker(state.category, vm.categories, vm::selectCategory)
         ConverterField(
             text = localizedConverterText(state.fromText, vm.settings),
@@ -174,24 +177,26 @@ private fun ConverterField(
 @Composable
 private fun ConverterKeypad(state: ConverterState, vm: ConverterViewModel) {
     @Composable
-    fun row(vararg keys: ConverterKey?) = Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = CalcDimens.KeyGap / 2),
-        horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        keys.forEach { key ->
-            if (key == null) {
-                SwapKey(vm, Modifier.weight(2f))  // the swap key takes the width of two
-            } else {
-                ConverterKeyButton(key, vm, enabled = key != ConverterKey.Negate || state.category.supportsNegative, modifier = Modifier.weight(1f))
-            }
-        }
-    }
+    fun RowScope.keyButton(key: ConverterKey, modifier: Modifier) =
+        ConverterKeyButton(key, vm, enabled = key != ConverterKey.Negate || state.category.supportsNegative, modifier = modifier)
+
+    @Composable
+    fun row(vararg keys: ConverterKey) = KeyRow { keys.forEach { keyButton(it, Modifier.weight(1f)) } }
+
     Column {
         row(ConverterKey.Seven, ConverterKey.Eight, ConverterKey.Nine, ConverterKey.Backspace)
         row(ConverterKey.Four, ConverterKey.Five, ConverterKey.Six, ConverterKey.Clear)
         row(ConverterKey.One, ConverterKey.Two, ConverterKey.Three, ConverterKey.Negate)
-        row(ConverterKey.Decimal, ConverterKey.Zero, null)
+        // two keys and the swap key, which takes the width of two: with two gaps, not three, their width differs
+        // from the keys above, so it is worked out from the width of the row
+        BoxWithConstraints {
+            val width = (maxWidth - CalcDimens.KeyGap * 2) / 4
+            KeyRow {
+                keyButton(ConverterKey.Decimal, Modifier.width(width + CalcDimens.KeyGap))
+                keyButton(ConverterKey.Zero, Modifier.width(width + CalcDimens.KeyGap))
+                SwapKey(vm, Modifier.width(width * 2 + CalcDimens.KeyGap))
+            }
+        }
     }
 }
 

@@ -1,5 +1,10 @@
 package com.even.calculator.shell
 
+import com.even.calculator.design.LocalKeyInset
+import com.even.calculator.design.KeyInset
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.layout.layout
+import androidx.compose.runtime.CompositionLocalProvider
 import android.content.ClipData
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -157,7 +162,7 @@ internal fun CalculatorScreen(
                             }
                             MemoryBar(state, vm, showList = !wide, onList = { panelOrdinal = Panel.Memory.ordinal })
                         }
-                        Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).verticalScroll(rememberScrollState()).padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
+                        Column(modifier = Modifier.then(if (programmer) Modifier.weight(1f, fill = false) else Modifier).scrollWhenOverflowing().padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
                             when (state.mode) {
                                 SessionMode.Standard -> StandardKeypad(state, vm)
                                 SessionMode.Scientific -> ScientificKeypad(state, vm)
@@ -331,9 +336,35 @@ internal fun RowScope.SessionKey(key: Key, vm: CalculatorViewModel, selected: Bo
     )
 }
 
+/**
+ * One row of a keypad grid. Its keys share the gaps between them ([LocalKeyInset]), so the row is wider than its
+ * container by half a gap on each side and the keys are drawn flush with the container.
+ */
 @Composable
-internal fun KeyRow(modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
-    Row(modifier = modifier.fillMaxWidth().padding(vertical = CalcDimens.KeyGap / 2), horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap), content = content)
+internal fun KeyRow(verticalInset: Dp = CalcDimens.KeyGap / 2, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+    val inset = KeyInset(horizontal = CalcDimens.KeyGap / 2, vertical = verticalInset)
+    CompositionLocalProvider(LocalKeyInset provides inset) {
+        Row(modifier = Modifier.bleed(inset.horizontal).fillMaxWidth(), content = content)
+    }
+}
+
+/**
+ * Scrolls vertically only when the content does not fit. A scroll container that has nothing to scroll still takes a
+ * press that drifts past the touch slop, and the key under it is then not pressed.
+ */
+@Composable
+internal fun Modifier.scrollWhenOverflowing(): Modifier {
+    val scroll = rememberScrollState()
+    return verticalScroll(scroll, enabled = scroll.maxValue > 0)
+}
+
+/** Lays the content out [by] wider than the space given, on each side. */
+private fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints ->
+    val extra = by.roundToPx()
+    // a menu measures its content with an unbounded width to find how wide it wants to be: that stays unbounded
+    val maxWidth = if (constraints.hasBoundedWidth) constraints.maxWidth + extra * 2 else constraints.maxWidth
+    val placeable = measurable.measure(constraints.copy(minWidth = constraints.minWidth + extra * 2, maxWidth = maxWidth))
+    layout((placeable.width - extra * 2).coerceAtLeast(0), placeable.height) { placeable.place(-extra, 0) }
 }
 
 /** Shared 5x4 core keypad (smart CE/C, backspace, percent, operators, digits, equals) used by Standard and Scientific modes. */

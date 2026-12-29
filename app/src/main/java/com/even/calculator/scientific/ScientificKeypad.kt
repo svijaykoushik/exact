@@ -34,6 +34,9 @@ import com.even.calculator.shell.SessionKey
 import com.even.calculator.shell.pendingOperator
 import com.even.designsystem.theme.EvenTheme
 
+/** The flyout rows are drawn 12 dp apart, so each key takes 6 dp of that above and below. */
+private val FlyoutInset = CalcDimens.KeyGap * 3 / 4
+
 /** The trigonometric key of position [i] (0 sine, 1 cosine, 2 tangent) for the toggles, as Microsoft's scientific keypad has them. */
 internal fun trigKey(i: Int, second: Boolean, hyp: Boolean, rec: Boolean): Key {
     val table = arrayOf(
@@ -96,19 +99,18 @@ internal fun ScientificKeypad(state: CalculatorState, vm: CalculatorViewModel) {
                         containerColor = EvenTheme.colors.card,
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = CalcDimens.KeyGap, vertical = CalcDimens.KeyGap / 2).width(228.dp),
-                            verticalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap / 2),
+                            modifier = Modifier.padding(horizontal = CalcDimens.KeyGap, vertical = CalcDimens.KeyGap / 4).width(228.dp),
                         ) {
-                            KeyRow {
+                            KeyRow(FlyoutInset) {
                                 toggle(stringResource(R.string.second), stringResource(R.string.second_description), trigSecond, "trig-second") { trigSecond = !trigSecond }
                                 toggle(stringResource(R.string.hyp), stringResource(R.string.hyp_description), hyp, "toggle-hyp") { hyp = !hyp }
                             }
-                            KeyRow {
+                            KeyRow(FlyoutInset) {
                                 flyoutKey(trigKey(0, trigSecond, hyp, false)) { trigOpen = false }
                                 flyoutKey(trigKey(1, trigSecond, hyp, false)) { trigOpen = false }
                                 flyoutKey(trigKey(2, trigSecond, hyp, false)) { trigOpen = false }
                             }
-                            KeyRow {
+                            KeyRow(FlyoutInset) {
                                 flyoutKey(trigKey(0, trigSecond, hyp, true)) { trigOpen = false }
                                 flyoutKey(trigKey(1, trigSecond, hyp, true)) { trigOpen = false }
                                 flyoutKey(trigKey(2, trigSecond, hyp, true)) { trigOpen = false }
@@ -131,14 +133,13 @@ internal fun ScientificKeypad(state: CalculatorState, vm: CalculatorViewModel) {
                         containerColor = EvenTheme.colors.card,
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = CalcDimens.KeyGap, vertical = CalcDimens.KeyGap / 2).width(160.dp),
-                            verticalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap / 2),
+                            modifier = Modifier.padding(horizontal = CalcDimens.KeyGap, vertical = CalcDimens.KeyGap / 4).width(160.dp),
                         ) {
-                            KeyRow {
+                            KeyRow(FlyoutInset) {
                                 flyoutKey(Key.Floor) { funcOpen = false }
                                 flyoutKey(Key.Ceil) { funcOpen = false }
                             }
-                            KeyRow {
+                            KeyRow(FlyoutInset) {
                                 flyoutKey(Key.Random) { funcOpen = false }
                                 flyoutKey(Key.Dms) { funcOpen = false }
                             }

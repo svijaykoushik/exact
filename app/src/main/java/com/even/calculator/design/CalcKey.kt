@@ -2,6 +2,8 @@ package com.even.calculator.design
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
@@ -11,7 +13,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -87,7 +91,10 @@ internal fun ActionChip(
     }
 }
 
-/** One key of the calculator: a rounded surface in the colors of its [role], at least 48 dp by 48 dp. */
+/**
+ * One key of the calculator: a rounded surface in the colors of its [role], at least 48 dp by 48 dp. The touch area
+ * is the rectangle around the surface, larger than it by [LocalKeyInset]; the press is drawn on the surface.
+ */
 @Composable
 internal fun CalcKey(
     description: String,
@@ -104,43 +111,51 @@ internal fun CalcKey(
     sound: Sound = pulse.sound(),
 ) {
     val colors = keyColors(role, MaterialTheme.colorScheme, EvenTheme.colors, selected)
-    Surface(
-        onClick = pulsing(pulse, sound, onClick),
-        enabled = enabled,
-        shape = RoundedCornerShape(CalcDimens.KeyCorner),
-        color = colors.container,
-        contentColor = colors.content,
-        border = colors.border?.let { BorderStroke(if (selected) 2.dp else 1.dp, it) },
+    val inset = LocalKeyInset.current
+    val interactions = remember { MutableInteractionSource() }
+    Box(
+        propagateMinConstraints = true,
         modifier = modifier
-            .defaultMinSize(minWidth = minWidth, minHeight = CalcDimens.KeyMinSize)
-            .heightIn(min = LocalKeyHeight.current)
+            .defaultMinSize(minWidth = minWidth + inset.horizontal * 2, minHeight = CalcDimens.KeyMinSize + inset.vertical * 2)
+            .heightIn(min = LocalKeyHeight.current + inset.vertical * 2)
             .alpha(if (enabled) 1f else 0.38f)
             .semantics {
                 contentDescription = description
                 this.selected = selected
             }
-            .let { if (testTag != null) it.testTag(testTag) else it },
+            .let { if (testTag != null) it.testTag(testTag) else it }
+            .clickable(interactionSource = interactions, indication = null, enabled = enabled, onClick = pulsing(pulse, sound, onClick)),
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            if (icon != null) {
-                icon()
-            } else if (label != null) {
-                val labelStyle = when (role) {
-                        // operator glyphs are small in the theme font; give them a heavier, larger style
-                        KeyRole.Operator, KeyRole.Equals -> MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                        KeyRole.Digit -> MaterialTheme.typography.headlineMedium
-                        else -> MaterialTheme.typography.titleMedium
+        Surface(
+            shape = RoundedCornerShape(CalcDimens.KeyCorner),
+            color = colors.container,
+            contentColor = colors.content,
+            border = colors.border?.let { BorderStroke(if (selected) 2.dp else 1.dp, it) },
+            modifier = Modifier
+                .padding(horizontal = inset.horizontal, vertical = inset.vertical)
+                .let { if (testTag != null) it.testTag("$testTag-face") else it },
+        ) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.indication(interactions, ripple())) {
+                if (icon != null) {
+                    icon()
+                } else if (label != null) {
+                    val labelStyle = when (role) {
+                            // operator glyphs are small in the theme font; give them a heavier, larger style
+                            KeyRole.Operator, KeyRole.Equals -> MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                            KeyRole.Digit -> MaterialTheme.typography.headlineMedium
+                            else -> MaterialTheme.typography.titleMedium
+                    }
+                    Text(
+                        text = label,
+                        style = labelStyle,
+                        color = colors.content,
+                        maxLines = 1,
+                        softWrap = false,
+                        // a long label (mod, 10^x) shrinks to the width of its key instead of being cut
+                        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = labelStyle.fontSize),
+                        textAlign = TextAlign.Center,
+                    )
                 }
-                Text(
-                    text = label,
-                    style = labelStyle,
-                    color = colors.content,
-                    maxLines = 1,
-                    softWrap = false,
-                    // a long label (mod, 10^x) shrinks to the width of its key instead of being cut
-                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = labelStyle.fontSize),
-                    textAlign = TextAlign.Center,
-                )
             }
         }
     }

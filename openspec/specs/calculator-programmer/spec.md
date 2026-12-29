@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change ui-programmer. Update Purpose after archive.
+The programmer mode of a calculator session: radix and word size, the bitwise and shift keys, which keys are enabled, the value in each radix, bit toggling and paste, as the Microsoft programmer calculator behaves.
 
 ## Requirements
 

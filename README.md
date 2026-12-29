@@ -72,6 +72,8 @@ locally (do not commit it).
 
 ## Licenses
 
+Exact is licensed under the MIT License, Copyright (c) 2026 Vijaykoushik, S. See `LICENSE`.
+
 Code derived from Microsoft Calculator is MIT-licensed, Copyright (c) Microsoft Corporation. See
 `LICENSE-MICROSOFT`, `NOTICE` and `docs/derived-file-header.md`. `./gradlew verifyLicenseHeaders`
-enforces the per-file header. The notice is also shown in the app.
+enforces the license files and per-file headers. The Microsoft notice is also shown in the app.

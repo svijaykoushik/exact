@@ -91,19 +91,25 @@ val verifyLicenseHeaders by tasks.registering {
         include("*/src/**/*.kt", "*/src/**/*.kts", "*/src/**/*.java")
         exclude("**/build/**")
     }
+    val projectLicenseFile = layout.projectDirectory.file("LICENSE")
     val licenseFile = layout.projectDirectory.file("LICENSE-MICROSOFT")
     val noticeFile = layout.projectDirectory.file("NOTICE")
     doLast {
         val problems = mutableListOf<String>()
 
-        val license = licenseFile.asFile
-        if (!license.exists()) {
-            problems += "LICENSE-MICROSOFT is missing"
-        } else {
-            val text = license.readText()
-            if (!text.contains("Copyright (c) Microsoft Corporation")) problems += "LICENSE-MICROSOFT lacks the Microsoft copyright line"
-            if (!text.contains("Permission is hereby granted, free of charge")) problems += "LICENSE-MICROSOFT lacks the MIT permission text"
+        fun checkMitLicense(regularFile: org.gradle.api.file.RegularFile, name: String, copyrightLine: String) {
+            val file = regularFile.asFile
+            if (!file.exists()) {
+                problems += "$name is missing"
+            } else {
+                val text = file.readText()
+                if (!text.contains(copyrightLine)) problems += "$name lacks the expected copyright line"
+                if (!text.contains("Permission is hereby granted, free of charge")) problems += "$name lacks the MIT permission text"
+            }
         }
+
+        checkMitLicense(projectLicenseFile, "LICENSE", "Copyright (c) 2026 Vijaykoushik, S.")
+        checkMitLicense(licenseFile, "LICENSE-MICROSOFT", "Copyright (c) Microsoft Corporation")
         val notice = noticeFile.asFile
         if (!notice.exists()) {
             problems += "NOTICE is missing"

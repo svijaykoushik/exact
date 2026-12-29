@@ -47,6 +47,9 @@ import com.even.calculator.design.FitText
 import com.even.calculator.design.KeyRole
 import com.even.calculator.design.info
 import com.even.designsystem.theme.EvenTheme
+import com.even.calculator.haptics.Pulse
+import com.even.calculator.haptics.pulsing
+import com.even.calculator.design.pulse
 
 /**
  * The unit converter: category, the from field with its unit, the to field with its unit, and the keypad. The to field
@@ -95,7 +98,7 @@ private fun CategoryPicker(category: UnitCategory, categories: List<UnitCategory
     val label = stringResource(R.string.converter_category, category.name)
     Box {
         TextButton(
-            onClick = { open = true },
+            onClick = pulsing { open = true },
             modifier = Modifier.testTag("converter-category").semantics { contentDescription = label },
         ) {
             Text(category.name, style = MaterialTheme.typography.titleLarge, color = EvenTheme.colors.ink)
@@ -104,7 +107,7 @@ private fun CategoryPicker(category: UnitCategory, categories: List<UnitCategory
             categories.forEach { c ->
                 DropdownMenuItem(
                     text = { Text(c.name) },
-                    onClick = { open = false; onCategory(c) },
+                    onClick = pulsing { open = false; onCategory(c) },
                     modifier = Modifier.testTag("converter-category-${c.id}"),
                 )
             }
@@ -134,7 +137,7 @@ private fun ConverterField(
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
             Box {
                 TextButton(
-                    onClick = { open = true },
+                    onClick = pulsing { open = true },
                     modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).testTag(unitTag),
                 ) {
                     Text("${unit.name} (${unit.abbreviation})", color = EvenTheme.colors.inkMuted, style = MaterialTheme.typography.titleMedium)
@@ -143,7 +146,7 @@ private fun ConverterField(
                     units.forEach { u ->
                         DropdownMenuItem(
                             text = { Text("${u.name} (${u.abbreviation})") },
-                            onClick = { open = false; onUnit(u) },
+                            onClick = pulsing { open = false; onUnit(u) },
                             modifier = Modifier.testTag("$unitTag-${u.id}"),
                         )
                     }
@@ -203,6 +206,7 @@ private fun ConverterKeyButton(key: ConverterKey, vm: ConverterViewModel, enable
         icon = if (key == ConverterKey.Backspace) ({ androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_backspace), contentDescription = null) }) else null,
         enabled = enabled,
         testTag = "converter-key-${key.name}",
+        pulse = if (key == ConverterKey.Backspace) Pulse.Tap else info.role.pulse(),
     )
 }
 

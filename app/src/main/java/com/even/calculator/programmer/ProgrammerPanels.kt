@@ -39,6 +39,7 @@ import com.even.calculator.design.LocalKeyHeight
 import com.even.calculator.design.keyColors
 import com.even.calculator.shell.CalculatorViewModel
 import com.even.designsystem.theme.EvenTheme
+import com.even.calculator.haptics.pulsing
 
 /** The four renderings of the value, one per radix; touching one selects that radix and the selected one is marked. */
 @Composable
@@ -65,7 +66,7 @@ private fun RadixRow(radix: Radix, name: String, description: String, text: Stri
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = { vm.setRadix(radix) })
+            .selectable(selected = selected, role = Role.RadioButton, onClick = pulsing { vm.setRadix(radix) })
             .semantics { contentDescription = description }
             .testTag("radix-${radix.name.lowercase()}"),
     ) {
@@ -94,7 +95,7 @@ internal fun WordSizeSelector(state: CalculatorState, vm: CalculatorViewModel, m
             )
             SegmentedButton(
                 selected = state.wordSize == size,
-                onClick = { vm.setWordSize(size) },
+                onClick = pulsing { vm.setWordSize(size) },
                 shape = SegmentedButtonDefaults.itemShape(index, sizes.size),
                 modifier = Modifier.semantics { contentDescription = description }.testTag("word-${size.name.lowercase()}"),
             ) {

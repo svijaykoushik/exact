@@ -25,6 +25,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.even.designsystem.theme.EvenTheme
+import com.even.calculator.haptics.Pulse
+import com.even.calculator.haptics.pulsing
+
+/**
+ * The pulse of a key by its role. Two keys differ from their role and pass their own: backspace (clear role, but
+ * it takes back one digit) gives the tick, and MC (memory role, but it empties the memory) the long buzz.
+ */
+internal fun KeyRole.pulse(): Pulse = if (this == KeyRole.Clear) Pulse.Destructive else Pulse.Tap
 
 /**
  * A compact chip-height action key for the Standard mode scrollable bar.
@@ -40,13 +48,14 @@ internal fun ActionChip(
     selected: Boolean = false,
     enabled: Boolean = true,
     testTag: String? = null,
+    pulse: Pulse = role.pulse(),
 ) {
     val colors = keyColors(role, MaterialTheme.colorScheme, EvenTheme.colors, selected)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .defaultMinSize(minWidth = CalcDimens.KeyMinSize, minHeight = CalcDimens.KeyMinSize)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = pulsing(pulse, onClick))
             .alpha(if (enabled) 1f else 0.38f)
             .semantics {
                 contentDescription = description
@@ -88,10 +97,11 @@ internal fun CalcKey(
     enabled: Boolean = true,
     testTag: String? = null,
     minWidth: Dp = CalcDimens.KeyMinSize,
+    pulse: Pulse = role.pulse(),
 ) {
     val colors = keyColors(role, MaterialTheme.colorScheme, EvenTheme.colors, selected)
     Surface(
-        onClick = onClick,
+        onClick = pulsing(pulse, onClick),
         enabled = enabled,
         shape = RoundedCornerShape(CalcDimens.KeyCorner),
         color = colors.container,

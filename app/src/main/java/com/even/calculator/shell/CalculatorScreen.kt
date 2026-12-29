@@ -72,6 +72,9 @@ import com.even.calculator.units.ConverterScreen
 import com.even.calculator.units.ConverterViewModel
 import com.even.designsystem.theme.EvenTheme
 import kotlinx.coroutines.launch
+import com.even.calculator.haptics.pulsing
+import com.even.calculator.haptics.Pulse
+import com.even.calculator.design.pulse
 
 private enum class Panel { None, History, Memory }
 
@@ -139,7 +142,7 @@ internal fun CalculatorScreen(
                                 SessionMode.Programmer -> 40.sp
                             },
                             corner = if (wide || programmer) null else ({
-                                IconButton(onClick = { panelOrdinal = Panel.History.ordinal }, modifier = Modifier.testTag("history-button").semantics { contentDescription = historyLabel }) {
+                                IconButton(onClick = pulsing { panelOrdinal = Panel.History.ordinal }, modifier = Modifier.testTag("history-button").semantics { contentDescription = historyLabel }) {
                                     Icon(painterResource(R.drawable.ic_history), contentDescription = null)
                                 }
                             }),
@@ -220,7 +223,7 @@ private fun StandardActionBar(state: CalculatorState, vm: CalculatorViewModel, s
                 testTag = "key-${key.name}",
             )
         }
-        ActionChip(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, stringResource(R.string.mc), enabled = !empty, testTag = "mc")
+        ActionChip(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, stringResource(R.string.mc), enabled = !empty, testTag = "mc", pulse = Pulse.Destructive)
         ActionChip(stringResource(R.string.mr_description), KeyRole.Memory, { vm.memoryLoad(0) }, stringResource(R.string.mr), enabled = !empty, testTag = "mr")
         ActionChip(stringResource(R.string.m_plus_description), KeyRole.Memory, { vm.memoryAdd(0) }, stringResource(R.string.m_plus), testTag = "mplus")
         ActionChip(stringResource(R.string.m_minus_description), KeyRole.Memory, { vm.memorySubtract(0) }, stringResource(R.string.m_minus), testTag = "mminus")
@@ -275,7 +278,7 @@ private fun MemoryBar(state: CalculatorState, vm: CalculatorViewModel, showList:
         horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
     ) {
         val m = Modifier.weight(1f)
-        CalcKey(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, m, label = stringResource(R.string.mc), enabled = !empty, testTag = "mc")
+        CalcKey(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, m, label = stringResource(R.string.mc), enabled = !empty, testTag = "mc", pulse = Pulse.Destructive)
         CalcKey(stringResource(R.string.mr_description), KeyRole.Memory, { vm.memoryLoad(0) }, m, label = stringResource(R.string.mr), enabled = !empty, testTag = "mr")
         CalcKey(stringResource(R.string.m_plus_description), KeyRole.Memory, { vm.memoryAdd(0) }, m, label = stringResource(R.string.m_plus), testTag = "mplus")
         CalcKey(stringResource(R.string.m_minus_description), KeyRole.Memory, { vm.memorySubtract(0) }, m, label = stringResource(R.string.m_minus), testTag = "mminus")
@@ -289,8 +292,8 @@ private fun SidePanel(state: CalculatorState, vm: CalculatorViewModel, showHisto
     var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(modifier = modifier) {
         TabRow(selectedTabIndex = if (showHistory) tab else 0) {
-            if (showHistory) Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.history)) }, modifier = Modifier.testTag("tab-history"))
-            Tab(selected = !showHistory || tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.memory)) }, modifier = Modifier.testTag("tab-memory"))
+            if (showHistory) Tab(selected = tab == 0, onClick = pulsing { tab = 0 }, text = { Text(stringResource(R.string.history)) }, modifier = Modifier.testTag("tab-history"))
+            Tab(selected = !showHistory || tab == 1, onClick = pulsing { tab = 1 }, text = { Text(stringResource(R.string.memory)) }, modifier = Modifier.testTag("tab-memory"))
         }
         if (showHistory && tab == 0) {
             HistoryPanel(state.history, onSelect = vm::selectHistory, onDelete = vm::deleteHistory, onClear = vm::clearHistory)
@@ -320,6 +323,7 @@ internal fun RowScope.SessionKey(key: Key, vm: CalculatorViewModel, selected: Bo
         selected = selected,
         enabled = enabled,
         testTag = "key-${key.name}",
+        pulse = if (key == Key.Backspace) Pulse.Tap else (roleOverride ?: info.role).pulse(),
     )
 }
 

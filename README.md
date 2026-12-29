@@ -53,6 +53,8 @@ hang waiting for focus. To run instrumented tests reliably on MIUI:
    `adb install -r -t app/build/outputs/apk/debug/app-debug.apk` and `app-debug-androidTest.apk`
 2. Grant background pop-up and overlay permissions:
    `adb shell appops set com.even.calculator 10021 allow && adb shell appops set com.even.calculator SYSTEM_ALERT_WINDOW allow` (and the same for `com.even.calculator.test`)
+   **Every reinstall resets this.** After the last install, grant it again and check that
+   `adb shell appops get com.even.calculator 10021` says `allow`; otherwise the run stalls on the home screen.
 3. Run via `am instrument`:
    `adb shell am instrument -w -e timeout_msec 60000 com.even.calculator.test/androidx.test.runner.AndroidJUnitRunner`
 

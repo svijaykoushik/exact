@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import com.even.calculator.R
 import com.even.calculator.calccore.session.HistoryEntry
 import com.even.designsystem.theme.EvenTheme
+import com.even.calculator.haptics.pulsing
+import com.even.calculator.haptics.Pulse
 
 @Composable
 internal fun HistoryPanel(
@@ -45,7 +47,7 @@ internal fun HistoryPanel(
                         Column(
                             modifier = Modifier
                                 .weight(1f)
-                                .clickable { onSelect(position) }
+                                .clickable(onClick = pulsing { onSelect(position) })
                                 .heightIn(min = CalcDimens.KeyMinSize)
                                 .padding(vertical = 8.dp)
                                 .semantics(mergeDescendants = true) { contentDescription = description },
@@ -54,12 +56,12 @@ internal fun HistoryPanel(
                             Text(item.result, color = EvenTheme.colors.ink, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
                         }
                         val delete = stringResource(R.string.history_delete)
-                        TextButton(onClick = { onDelete(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = delete }) { Text("\u00d7") }
+                        TextButton(onClick = pulsing(Pulse.Destructive) { onDelete(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = delete }) { Text("\u00d7") }
                     }
                     HorizontalDivider(color = EvenTheme.colors.outline)
                 }
             }
-            TextButton(onClick = onClear, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.history_clear)) }
+            TextButton(onClick = pulsing(Pulse.Destructive, onClear), modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.history_clear)) }
         }
     }
 }
@@ -90,7 +92,7 @@ internal fun MemoryPanel(
                             textAlign = TextAlign.End,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onLoad(position) }
+                                .clickable(onClick = pulsing { onLoad(position) })
                                 .heightIn(min = CalcDimens.KeyMinSize)
                                 .padding(vertical = 8.dp)
                                 .semantics { contentDescription = description },
@@ -99,15 +101,15 @@ internal fun MemoryPanel(
                             val clear = stringResource(R.string.memory_item_clear)
                             val add = stringResource(R.string.memory_item_add)
                             val sub = stringResource(R.string.memory_item_subtract)
-                            TextButton(onClick = { onClear(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = clear }) { Text(stringResource(R.string.mc)) }
-                            TextButton(onClick = { onAdd(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = add }) { Text(stringResource(R.string.m_plus)) }
-                            TextButton(onClick = { onSubtract(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = sub }) { Text(stringResource(R.string.m_minus)) }
+                            TextButton(onClick = pulsing(Pulse.Destructive) { onClear(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = clear }) { Text(stringResource(R.string.mc)) }
+                            TextButton(onClick = pulsing { onAdd(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = add }) { Text(stringResource(R.string.m_plus)) }
+                            TextButton(onClick = pulsing { onSubtract(position) }, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).semantics { contentDescription = sub }) { Text(stringResource(R.string.m_minus)) }
                         }
                     }
                     HorizontalDivider(color = EvenTheme.colors.outline)
                 }
             }
-            TextButton(onClick = onClearAll, modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.memory_clear_all)) }
+            TextButton(onClick = pulsing(Pulse.Destructive, onClearAll), modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.memory_clear_all)) }
         }
     }
 }

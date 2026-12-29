@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.even.calculator.R
 import com.even.designsystem.theme.EvenTheme
+import com.even.calculator.haptics.pulsing
 
 /** A one-line text that shrinks to fit down to [minSize] and then scrolls horizontally, showing its end. */
 @Composable
@@ -105,8 +106,8 @@ internal fun CalcDisplay(
         // anchored at the right end of the display, where the number is, and not at its start
         Box(modifier = Modifier.align(Alignment.BottomEnd)) {
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text(stringResource(R.string.display_copy)) }, onClick = { menu = false; onCopy() })
-                DropdownMenuItem(text = { Text(stringResource(R.string.display_paste)) }, onClick = { menu = false; onPaste() })
+                DropdownMenuItem(text = { Text(stringResource(R.string.display_copy)) }, onClick = pulsing { menu = false; onCopy() })
+                DropdownMenuItem(text = { Text(stringResource(R.string.display_paste)) }, onClick = pulsing { menu = false; onPaste() })
             }
         }
     }

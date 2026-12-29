@@ -1,5 +1,6 @@
 package com.even.calculator
 
+import android.media.AudioManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,6 +9,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +24,10 @@ import com.even.calculator.haptics.DeviceHaptics
 import com.even.calculator.haptics.LocalHaptics
 import com.even.calculator.shell.CalculatorScreen
 import com.even.calculator.shell.CalculatorViewModel
+import com.even.calculator.sounds.KeySoundPlayer
+import com.even.calculator.sounds.KeySounds
+import com.even.calculator.sounds.LocalSounds
+import com.even.calculator.sounds.PoolVoices
 import com.even.designsystem.theme.EvenTheme
 
 class MainActivity : ComponentActivity() {
@@ -35,7 +43,15 @@ class MainActivity : ComponentActivity() {
                 val vm: CalculatorViewModel = viewModel(factory = CalculatorViewModel.Factory(applicationContext))
                 var showLicenses by rememberSaveable { mutableStateOf(false) }
                 val haptics = remember { DeviceHaptics(applicationContext) }
-                CompositionLocalProvider(LocalHaptics provides haptics) {
+                val sounds = remember { KeySoundPlayer(PoolVoices(cacheDir)::voice) }
+                val keySounds by vm.keySounds.collectAsState()
+                DisposableEffect(sounds) { onDispose { sounds.release() } }
+                LaunchedEffect(keySounds) {
+                    sounds.setting = keySounds
+                    // the volume buttons set the volume the sounds use, also between two sounds
+                    volumeControlStream = if (keySounds == KeySounds.Off) AudioManager.USE_DEFAULT_STREAM_TYPE else AudioManager.STREAM_MUSIC
+                }
+                CompositionLocalProvider(LocalHaptics provides haptics, LocalSounds provides sounds) {
                     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                         if (showLicenses) {
                             LicensesScreen(noticeText = notice.text(), onBack = { showLicenses = false })

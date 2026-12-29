@@ -14,6 +14,13 @@ port of the calculation semantics of [Microsoft Calculator](https://github.com/m
 The three engine modules must never depend on Android/Compose; `./gradlew verifyModuleBoundaries`
 enforces this. Project planning lives in `openspec/`; background in `docs/reconnaissance-report.md`.
 
+## Key sounds
+
+The navigation drawer offers **Key sounds**: Off (default), Beep or Music. Music plays a note for each
+digit, a sound for each of `+ − × ÷ =`, a falling tone for clearing and a soft click for other keys.
+Sounds use the media volume, so they are heard while the phone is on silent. This is an addition of
+this app, not part of Microsoft Calculator.
+
 ## Prerequisites
 
 - JDK 17

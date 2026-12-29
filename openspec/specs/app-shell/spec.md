@@ -37,11 +37,15 @@ The app SHALL provide a modal navigation drawer on the left, opened by a menu bu
 - **THEN** the top bar shows the menu button and the text for Scientific, and no segmented mode selector or overflow button
 
 ### Requirement: Drawer contents
-The drawer SHALL list Standard, Scientific and Programmer under a Calculator heading, and the unit converter, named Unit converter, under a Converter heading, which leaves room for further converters. It SHALL mark the current mode as selected and offer the open-source licenses below a divider.
+The drawer SHALL list Standard, Scientific and Programmer under a Calculator heading, and the unit converter, named Unit converter, under a Converter heading, which leaves room for further converters. It SHALL mark the current mode as selected, list Off, Beep and Music under a Key sounds heading, and offer the open-source licenses below a divider.
 
 #### Scenario: Entries
 - **WHEN** the drawer is open
-- **THEN** the Calculator heading is followed by Standard, Scientific and Programmer, the Converter heading by Unit converter, and a divider by the open-source licenses
+- **THEN** the Calculator heading is followed by Standard, Scientific and Programmer, the Converter heading by Unit converter, the Key sounds heading by Off, Beep and Music, and a divider by the open-source licenses
+
+#### Scenario: Choosing a key sound
+- **WHEN** the user picks Beep under Key sounds
+- **THEN** Beep is marked and announced as selected, and the drawer stays open on the same mode
 
 ### Requirement: Drawer actions
 Choosing a mode in the drawer SHALL close the drawer and switch to that mode. Choosing the open-source licenses SHALL close the drawer and show the licenses screen. The system back action SHALL close an open drawer before it does anything else. Every drawer entry SHALL have a spoken description and, for a mode, announce whether it is selected.

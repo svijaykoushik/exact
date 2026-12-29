@@ -50,6 +50,7 @@ import com.even.designsystem.theme.EvenTheme
 import com.even.calculator.haptics.Pulse
 import com.even.calculator.haptics.pulsing
 import com.even.calculator.design.pulse
+import com.even.calculator.sounds.sound
 
 /**
  * The unit converter: category, the from field with its unit, the to field with its unit, and the keypad. The to field
@@ -197,6 +198,7 @@ private fun ConverterKeypad(state: ConverterState, vm: ConverterViewModel) {
 @Composable
 private fun ConverterKeyButton(key: ConverterKey, vm: ConverterViewModel, enabled: Boolean, modifier: Modifier) {
     val info = sessionKey(key).info()
+    val pulse = if (key == ConverterKey.Backspace) Pulse.Tap else info.role.pulse()
     CalcKey(
         description = stringResource(info.description),
         role = info.role,
@@ -206,7 +208,8 @@ private fun ConverterKeyButton(key: ConverterKey, vm: ConverterViewModel, enable
         icon = if (key == ConverterKey.Backspace) ({ androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_backspace), contentDescription = null) }) else null,
         enabled = enabled,
         testTag = "converter-key-${key.name}",
-        pulse = if (key == ConverterKey.Backspace) Pulse.Tap else info.role.pulse(),
+        pulse = pulse,
+        sound = sessionKey(key).sound(pulse),
     )
 }
 

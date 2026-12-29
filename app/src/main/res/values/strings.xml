@@ -34,6 +34,10 @@
     <string name="bit_clear">0</string>
     <string name="drawer_group_calculator">Calculator</string>
     <string name="drawer_group_converter">Converter</string>
+    <string name="drawer_group_key_sounds">Key sounds</string>
+    <string name="key_sounds_off">Off</string>
+    <string name="key_sounds_beep">Beep</string>
+    <string name="key_sounds_music">Music</string>
     <string name="display_description">Display is %1$s</string>
     <string name="display_expression_description">, expression %1$s</string>
     <string name="display_copy">Copy</string>

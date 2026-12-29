@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.sp
 import com.even.designsystem.theme.EvenTheme
 import com.even.calculator.haptics.Pulse
 import com.even.calculator.haptics.pulsing
+import com.even.calculator.sounds.Sound
+import com.even.calculator.sounds.sound
 
 /**
  * The pulse of a key by its role. Two keys differ from their role and pass their own: backspace (clear role, but
@@ -49,13 +51,14 @@ internal fun ActionChip(
     enabled: Boolean = true,
     testTag: String? = null,
     pulse: Pulse = role.pulse(),
+    sound: Sound = pulse.sound(),
 ) {
     val colors = keyColors(role, MaterialTheme.colorScheme, EvenTheme.colors, selected)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .defaultMinSize(minWidth = CalcDimens.KeyMinSize, minHeight = CalcDimens.KeyMinSize)
-            .clickable(enabled = enabled, role = Role.Button, onClick = pulsing(pulse, onClick))
+            .clickable(enabled = enabled, role = Role.Button, onClick = pulsing(pulse, sound, onClick))
             .alpha(if (enabled) 1f else 0.38f)
             .semantics {
                 contentDescription = description
@@ -98,10 +101,11 @@ internal fun CalcKey(
     testTag: String? = null,
     minWidth: Dp = CalcDimens.KeyMinSize,
     pulse: Pulse = role.pulse(),
+    sound: Sound = pulse.sound(),
 ) {
     val colors = keyColors(role, MaterialTheme.colorScheme, EvenTheme.colors, selected)
     Surface(
-        onClick = pulsing(pulse, onClick),
+        onClick = pulsing(pulse, sound, onClick),
         enabled = enabled,
         shape = RoundedCornerShape(CalcDimens.KeyCorner),
         color = colors.container,

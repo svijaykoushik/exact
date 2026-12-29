@@ -75,6 +75,7 @@ import kotlinx.coroutines.launch
 import com.even.calculator.haptics.pulsing
 import com.even.calculator.haptics.Pulse
 import com.even.calculator.design.pulse
+import com.even.calculator.sounds.sound
 
 private enum class Panel { None, History, Memory }
 
@@ -88,6 +89,7 @@ internal fun CalculatorScreen(
 ) {
     val state by vm.state.collectAsState()
     val appMode by vm.appMode.collectAsState()
+    val keySounds by vm.keySounds.collectAsState()
     val converting = appMode == AppMode.Converter
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -117,7 +119,7 @@ internal fun CalculatorScreen(
         }
     }
 
-    CalcNavigationDrawer(appMode, vm::setAppMode, onOpenLicenses, drawerState) {
+    CalcNavigationDrawer(appMode, vm::setAppMode, keySounds, vm::setKeySounds, onOpenLicenses, drawerState) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
             val wide = maxWidth >= CalcDimens.WideWindowDp.dp
             Row(modifier = Modifier.fillMaxSize()) {
@@ -313,6 +315,7 @@ internal fun RowScope.SessionKey(key: Key, vm: CalculatorViewModel, selected: Bo
         Key.Decimal -> vm.decimalSeparator.toString()
         else -> info.label
     }
+    val pulse = if (key == Key.Backspace) Pulse.Tap else (roleOverride ?: info.role).pulse()
     CalcKey(
         description = stringResource(info.description),
         role = roleOverride ?: info.role,
@@ -323,7 +326,8 @@ internal fun RowScope.SessionKey(key: Key, vm: CalculatorViewModel, selected: Bo
         selected = selected,
         enabled = enabled,
         testTag = "key-${key.name}",
-        pulse = if (key == Key.Backspace) Pulse.Tap else (roleOverride ?: info.role).pulse(),
+        pulse = pulse,
+        sound = key.sound(pulse),
     )
 }
 

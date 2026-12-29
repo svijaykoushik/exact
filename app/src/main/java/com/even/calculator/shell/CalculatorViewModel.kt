@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
+import com.even.calculator.sounds.KeySounds
 import com.even.calculator.calccore.localization.JvmLocaleProvider
 import com.even.calculator.calccore.localization.LocalizationSettings
 import com.even.calculator.calccore.session.CalculatorSession
@@ -21,7 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
 /**
- * Remembers the mode last used: the session mode, and whether the converter was the one open (the converter is not a
+ * Remembers the key sound choice and the mode last used: the session mode, and whether the converter was the one open (the converter is not a
  * session mode; the session mode then stays the last calculator mode).
  */
 internal interface ModeStore {
@@ -29,6 +30,8 @@ internal interface ModeStore {
     fun save(mode: SessionMode)
     fun loadConverter(): Boolean = false
     fun saveConverter(open: Boolean) {}
+    fun loadKeySounds(): KeySounds = KeySounds.Off
+    fun saveKeySounds(sounds: KeySounds) {}
 }
 
 internal class PreferencesModeStore(context: Context) : ModeStore {
@@ -37,6 +40,8 @@ internal class PreferencesModeStore(context: Context) : ModeStore {
     override fun save(mode: SessionMode) = prefs.edit().putString("mode", mode.name).apply()
     override fun loadConverter(): Boolean = prefs.getBoolean("converter", false)
     override fun saveConverter(open: Boolean) = prefs.edit().putBoolean("converter", open).apply()
+    override fun loadKeySounds(): KeySounds = prefs.getString("keySounds", null)?.let { name -> KeySounds.entries.firstOrNull { it.name == name } } ?: KeySounds.Off
+    override fun saveKeySounds(sounds: KeySounds) = prefs.edit().putString("keySounds", sounds.name).apply()
 }
 
 internal enum class UiMessage { PasteRejected }
@@ -51,6 +56,8 @@ internal class CalculatorViewModel(private val session: CalculatorSession, priva
     private val _appMode = MutableStateFlow(if (store.loadConverter()) AppMode.Converter else AppMode.of(session.state.mode))
     /** The mode shown: a session mode, or the converter. */
     val appMode: StateFlow<AppMode> = _appMode.asStateFlow()
+    private val _keySounds = MutableStateFlow(store.loadKeySounds())
+    val keySounds: StateFlow<KeySounds> = _keySounds.asStateFlow()
     private val _messages = MutableSharedFlow<UiMessage>(extraBufferCapacity = 4)
     val messages: SharedFlow<UiMessage> = _messages.asSharedFlow()
 
@@ -69,6 +76,10 @@ internal class CalculatorViewModel(private val session: CalculatorSession, priva
     fun setAppMode(mode: AppMode) {
         val session = mode.session
         if (session == null) openConverter() else setMode(session)
+    }
+    fun setKeySounds(sounds: KeySounds) {
+        store.saveKeySounds(sounds)
+        _keySounds.value = sounds
     }
     fun copyValue(): String = session.copyValue()
     fun paste(text: String) {

@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.even.calculator.R
 import com.even.calculator.shell.AppMode
+import com.even.calculator.sounds.KeySounds
 import com.even.designsystem.theme.EvenTheme
 import kotlinx.coroutines.launch
 
@@ -40,13 +41,15 @@ internal fun AppMode.label(): String = stringResource(
 
 /**
  * The left modal drawer around [content]: Standard, Scientific and Programmer under a Calculator heading, Converter under its
- * own heading, and the open-source licenses below a divider. It never docks, whatever the window width (as in upstream), and
- * can be opened only by the menu button; a swipe or the scrim closes it. Picking an entry closes it.
+ * own heading, the key sound choices, and the open-source licenses below a divider. It never docks, whatever the window width (as in upstream), and
+ * can be opened only by the menu button; a swipe or the scrim closes it. Picking a mode or the licenses closes it.
  */
 @Composable
 internal fun CalcNavigationDrawer(
     mode: AppMode,
     onMode: (AppMode) -> Unit,
+    keySounds: KeySounds,
+    onKeySounds: (KeySounds) -> Unit,
     onOpenLicenses: () -> Unit,
     drawerState: DrawerState,
     content: @Composable () -> Unit,
@@ -73,6 +76,17 @@ internal fun CalcNavigationDrawer(
                     listOf(AppMode.Standard, AppMode.Scientific, AppMode.Programmer).forEach { DrawerMode(it, mode, itemColors, onMode, pick) }
                     DrawerHeading(stringResource(R.string.drawer_group_converter))
                     DrawerMode(AppMode.Converter, mode, itemColors, onMode, pick)
+                    DrawerHeading(stringResource(R.string.drawer_group_key_sounds))
+                    // the drawer stays open, so that the new choice is seen
+                    KeySounds.entries.forEach { choice ->
+                        NavigationDrawerItem(
+                            label = { Text(choice.label()) },
+                            selected = choice == keySounds,
+                            onClick = { onKeySounds(choice) },
+                            modifier = Modifier.testTag("sounds-${choice.name.lowercase()}"),
+                            colors = itemColors,
+                        )
+                    }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = EvenTheme.colors.outline)
                     NavigationDrawerItem(
                         label = { Text(stringResource(R.string.menu_licenses)) },
@@ -87,6 +101,15 @@ internal fun CalcNavigationDrawer(
         content = content,
     )
 }
+
+@Composable
+private fun KeySounds.label(): String = stringResource(
+    when (this) {
+        KeySounds.Off -> R.string.key_sounds_off
+        KeySounds.Beep -> R.string.key_sounds_beep
+        KeySounds.Music -> R.string.key_sounds_music
+    },
+)
 
 @Composable
 private fun DrawerHeading(text: String) {

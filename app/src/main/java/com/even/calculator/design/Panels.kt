@@ -61,7 +61,7 @@ internal fun HistoryPanel(
                     HorizontalDivider(color = EvenTheme.colors.outline)
                 }
             }
-            TextButton(onClick = pulsing(Pulse.Destructive, onClear), modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.history_clear)) }
+            TextButton(onClick = pulsing(Pulse.Destructive, onClick = onClear), modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.history_clear)) }
         }
     }
 }
@@ -109,7 +109,7 @@ internal fun MemoryPanel(
                     HorizontalDivider(color = EvenTheme.colors.outline)
                 }
             }
-            TextButton(onClick = pulsing(Pulse.Destructive, onClearAll), modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.memory_clear_all)) }
+            TextButton(onClick = pulsing(Pulse.Destructive, onClick = onClearAll), modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize)) { Text(stringResource(R.string.memory_clear_all)) }
         }
     }
 }

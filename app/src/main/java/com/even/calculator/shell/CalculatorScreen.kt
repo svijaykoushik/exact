@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import android.content.ClipData
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -280,17 +281,16 @@ private fun ScientificAngleBar(state: CalculatorState, vm: CalculatorViewModel) 
 @Composable
 private fun MemoryBar(state: CalculatorState, vm: CalculatorViewModel, showList: Boolean, onList: () -> Unit) {
     val empty = state.memory.isEmpty()
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = CalcDimens.ScreenPadding, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(CalcDimens.KeyGap),
-    ) {
-        val m = Modifier.weight(1f)
-        CalcKey(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, m, label = stringResource(R.string.mc), enabled = !empty, testTag = "mc", pulse = Pulse.Destructive)
-        CalcKey(stringResource(R.string.mr_description), KeyRole.Memory, { vm.memoryLoad(0) }, m, label = stringResource(R.string.mr), enabled = !empty, testTag = "mr")
-        CalcKey(stringResource(R.string.m_plus_description), KeyRole.Memory, { vm.memoryAdd(0) }, m, label = stringResource(R.string.m_plus), testTag = "mplus")
-        CalcKey(stringResource(R.string.m_minus_description), KeyRole.Memory, { vm.memorySubtract(0) }, m, label = stringResource(R.string.m_minus), testTag = "mminus")
-        CalcKey(stringResource(R.string.ms_description), KeyRole.Memory, { vm.memorize() }, m, label = stringResource(R.string.ms), testTag = "ms")
-        if (showList) CalcKey(stringResource(R.string.memory_list_description), KeyRole.Memory, onList, m, label = "M", testTag = "memory-list")
+    Box(modifier = Modifier.fillMaxWidth().padding(horizontal = CalcDimens.ScreenPadding)) {
+        KeyRow {
+            val m = Modifier.weight(1f)
+            CalcKey(stringResource(R.string.mc_description), KeyRole.Memory, { vm.memoryClearAll() }, m, label = stringResource(R.string.mc), enabled = !empty, testTag = "mc", pulse = Pulse.Destructive)
+            CalcKey(stringResource(R.string.mr_description), KeyRole.Memory, { vm.memoryLoad(0) }, m, label = stringResource(R.string.mr), enabled = !empty, testTag = "mr")
+            CalcKey(stringResource(R.string.m_plus_description), KeyRole.Memory, { vm.memoryAdd(0) }, m, label = stringResource(R.string.m_plus), testTag = "mplus")
+            CalcKey(stringResource(R.string.m_minus_description), KeyRole.Memory, { vm.memorySubtract(0) }, m, label = stringResource(R.string.m_minus), testTag = "mminus")
+            CalcKey(stringResource(R.string.ms_description), KeyRole.Memory, { vm.memorize() }, m, label = stringResource(R.string.ms), testTag = "ms")
+            if (showList) CalcKey(stringResource(R.string.memory_list_description), KeyRole.Memory, onList, m, label = "M", testTag = "memory-list")
+        }
     }
 }
 

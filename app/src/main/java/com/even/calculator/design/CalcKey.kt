@@ -58,11 +58,12 @@ internal fun ActionChip(
     sound: Sound = pulse.sound(),
 ) {
     val colors = keyColors(role, MaterialTheme.colorScheme, EvenTheme.colors, selected)
+    val interactions = remember { MutableInteractionSource() }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .defaultMinSize(minWidth = CalcDimens.KeyMinSize, minHeight = CalcDimens.KeyMinSize)
-            .clickable(enabled = enabled, role = Role.Button, onClick = pulsing(pulse, sound, onClick))
+            .clickable(interactionSource = interactions, indication = null, enabled = enabled, role = Role.Button, onClick = pulsing(pulse, sound, onClick))
             .alpha(if (enabled) 1f else 0.38f)
             .semantics {
                 contentDescription = description
@@ -77,7 +78,12 @@ internal fun ActionChip(
             border = colors.border?.let { BorderStroke(if (selected) 2.dp else 1.dp, it) },
             modifier = Modifier.height(CalcDimens.ActionChipHeight).defaultMinSize(minWidth = CalcDimens.KeyMinSize),
         ) {
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 14.dp)) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .indication(interactions, ripple())
+                    .padding(horizontal = 14.dp),
+            ) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelLarge,

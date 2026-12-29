@@ -179,4 +179,51 @@ class KeypadTouchAreaTest {
         node("converter-key-Clear").performClick()
         open("standard")
     }
+
+    @Test fun scientificMemoryRowGapTapAndDisabledMr() {
+        open("scientific")
+        // Clear any leftover memory first.
+        if (node("mc").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null) {
+            node("mc").performClick()
+        }
+        node("key-Five").performClick()
+        // Memory is empty: tapping disabled MR (and its gap) must not change the display.
+        tapAt("mr", centre("mr"))
+        tapAt("mr", gapBeside("mr", "mc"))
+        shows("display", "Display is 5")
+
+        // Tap in the gap between MS and M-, nearer MS, to store 5.
+        tapAt("ms", gapBeside("ms", "mminus"))
+        clear()
+        shows("display", "Display is 0")
+
+        // Recall from memory via MR.
+        node("mr").performClick()
+        shows("display", "Display is 5")
+
+        node("mc").performClick()
+        open("standard")
+    }
+
+    @Test fun programmerMemoryRowGapTapAndDisabledMr() {
+        open("programmer")
+        scrollTo("key-Zero")
+        if (node("mc").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null) {
+            node("mc").performClick()
+        }
+        node("key-Five").performClick()
+        tapAt("mr", centre("mr"))
+        tapAt("mr", gapBeside("mr", "mc"))
+        shows("display", "Display is 5")
+
+        tapAt("ms", gapBeside("ms", "mminus"))
+        clear()
+        shows("display", "Display is 0")
+
+        node("mr").performClick()
+        shows("display", "Display is 5")
+
+        node("mc").performClick()
+        open("standard")
+    }
 }

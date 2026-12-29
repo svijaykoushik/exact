@@ -2,7 +2,7 @@ schema: spec-driven
 skillsScope: project
 
 context: |
-  Native Android calculator (Kotlin, package com.even.calculator) porting the calculation
+  Native Android calculator (Exact, Kotlin, package io.github.svijaykoushik.exact) porting the calculation
   semantics of microsoft/calculator (MIT) to pure Kotlin/JVM.
   - calc-core must have no Android or UI dependencies.
   - Preserve Microsoft semantics (keystroke command state machine, Ratpack rational
@@ -27,7 +27,7 @@ context: |
     (clearing MIUI `appops` and re-triggering "Install via USB" prompts). Instead, assemble and
     install (`assembleDebug`, `assembleDebugAndroidTest`, `adb install -r -t`), grant
     `adb shell appops set <pkg> 10021 allow` and `SYSTEM_ALERT_WINDOW allow` for both
-    `com.even.calculator` and `com.even.calculator.test`, and run `adb shell am instrument -w -e timeout_msec 60000 ... com.even.calculator.test/androidx.test.runner.AndroidJUnitRunner`. Keep outer JUnit `Timeout` rules (`@get:Rule(order = 0)`) on UI test classes.
+    `io.github.svijaykoushik.exact` and `io.github.svijaykoushik.exact.test`, and run `adb shell am instrument -w -e timeout_msec 60000 ... io.github.svijaykoushik.exact.test/androidx.test.runner.AndroidJUnitRunner`. Keep outer JUnit `Timeout` rules (`@get:Rule(order = 0)`) on UI test classes.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

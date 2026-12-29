@@ -1,6 +1,6 @@
-# Even Calc
+# Exact
 
-Native Android calculator (Kotlin, `com.even.calculator`). The calculation engine is a Kotlin/JVM
+Native Android calculator (Kotlin, `io.github.svijaykoushik.exact`). The calculation engine is a Kotlin/JVM
 port of the calculation semantics of [Microsoft Calculator](https://github.com/microsoft/calculator)
 (MIT); the UI uses the Even Design System with Jetpack Compose.
 
@@ -59,11 +59,11 @@ hang waiting for focus. To run instrumented tests reliably on MIUI:
 1. Build and install the APKs (accepting the on-device "Install via USB" prompt if shown):
    `adb install -r -t app/build/outputs/apk/debug/app-debug.apk` and `app-debug-androidTest.apk`
 2. Grant background pop-up and overlay permissions:
-   `adb shell appops set com.even.calculator 10021 allow && adb shell appops set com.even.calculator SYSTEM_ALERT_WINDOW allow` (and the same for `com.even.calculator.test`)
+   `adb shell appops set io.github.svijaykoushik.exact 10021 allow && adb shell appops set io.github.svijaykoushik.exact SYSTEM_ALERT_WINDOW allow` (and the same for `io.github.svijaykoushik.exact.test`)
    **Every reinstall resets this.** After the last install, grant it again and check that
-   `adb shell appops get com.even.calculator 10021` says `allow`; otherwise the run stalls on the home screen.
+   `adb shell appops get io.github.svijaykoushik.exact 10021` says `allow`; otherwise the run stalls on the home screen.
 3. Run via `am instrument`:
-   `adb shell am instrument -w -e timeout_msec 60000 com.even.calculator.test/androidx.test.runner.AndroidJUnitRunner`
+   `adb shell am instrument -w -e timeout_msec 60000 io.github.svijaykoushik.exact.test/androidx.test.runner.AndroidJUnitRunner`
 
 If the package cannot be fetched from GitHub Packages, an untested alternative is to run
 `./gradlew :design-system:publishToMavenLocal` in a checkout of the design system and add

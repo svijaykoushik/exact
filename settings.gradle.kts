@@ -33,5 +33,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "even-calc"
+rootProject.name = "exact"
 include(":calc-core", ":calc-units", ":calc-dates", ":app")

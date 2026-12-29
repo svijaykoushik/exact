@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the module structure of the Even Calc project and the dependency rules that keep the calculation modules independent of Android and UI frameworks, so the engine stays portable and testable on a plain JVM.
+Defines the module structure of the Exact project and the dependency rules that keep the calculation modules independent of Android and UI frameworks, so the engine stays portable and testable on a plain JVM.
 
 ## Requirements
 
@@ -43,11 +43,11 @@ The Even Design System dependency SHALL be declared only by `app`, using the pub
 - **THEN** the engine modules still build and test successfully, and the `app` module fails with a message naming the missing credentials
 
 ### Requirement: Application identity
-The Android application SHALL use the application id and namespace `com.even.calculator` and SHALL present the display name "Calculator" to users.
+The Android application SHALL use the application id and namespace `io.github.svijaykoushik.exact` and SHALL present the display name "Calculator" to users.
 
 #### Scenario: Package name
 - **WHEN** the debug APK is built
-- **THEN** its manifest package and application id are `com.even.calculator`
+- **THEN** its manifest package and application id are `io.github.svijaykoushik.exact`
 
 #### Scenario: Display name
 - **WHEN** the debug APK is built
@@ -57,9 +57,9 @@ The Android application SHALL use the application id and namespace `com.even.cal
 `app` SHALL depend on `calc-core` and `calc-units`. From `calc-core` it SHALL use only the public packages (`session`, `localization`, `paste`); from `calc-units` it SHALL use the public converter classes (`UnitConverter`, `ConverterState`, `ConverterKey`, `UnitCategory`, `ConverterUnit`). The verification task SHALL fail when an `app` source file imports from the `engine` or `ratpack` package of `calc-core`.
 
 #### Scenario: Engine import
-- **WHEN** an `app` source file imports `com.even.calculator.calccore.engine`
+- **WHEN** an `app` source file imports `io.github.svijaykoushik.exact.calccore.engine`
 - **THEN** the verification task fails and names the file
 
 #### Scenario: Converter use
-- **WHEN** an `app` source file imports `com.even.calculator.calcunits.UnitConverter`
+- **WHEN** an `app` source file imports `io.github.svijaykoushik.exact.calcunits.UnitConverter`
 - **THEN** the verification task passes

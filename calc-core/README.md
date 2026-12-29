@@ -3,7 +3,7 @@
 Pure Kotlin/JVM calculation engine: a port of the calculation semantics of Microsoft Calculator
 (`https://github.com/microsoft/calculator`, MIT; see `NOTICE`). No Android or UI dependency.
 
-## Packages (`com.even.calculator.calccore`)
+## Packages (`io.github.svijaykoushik.exact.calccore`)
 
 | Package | Upstream | Content |
 |---|---|---|

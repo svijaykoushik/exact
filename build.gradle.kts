@@ -73,15 +73,15 @@ val requiredHeaderLines = listOf(
 
 // Main source directories that hold only ports of upstream files (the Ratpack and the engine packages).
 val derivedPackages = listOf(
-    "calc-core/src/main/kotlin/com/even/calculator/calccore/ratpack/",
-    "calc-core/src/main/kotlin/com/even/calculator/calccore/engine/",
-    "calc-core/src/main/kotlin/com/even/calculator/calccore/paste/",
-    "calc-core/src/main/kotlin/com/even/calculator/calccore/session/",
+    "calc-core/src/main/kotlin/io/github/svijaykoushik/exact/calccore/ratpack/",
+    "calc-core/src/main/kotlin/io/github/svijaykoushik/exact/calccore/engine/",
+    "calc-core/src/main/kotlin/io/github/svijaykoushik/exact/calccore/paste/",
+    "calc-core/src/main/kotlin/io/github/svijaykoushik/exact/calccore/session/",
 )
 
 // Single files of mixed packages that are ports (the rest of `localization` is original work).
 val derivedFiles = listOf(
-    "calc-core/src/main/kotlin/com/even/calculator/calccore/localization/LocalizationSettings.kt",
+    "calc-core/src/main/kotlin/io/github/svijaykoushik/exact/calccore/localization/LocalizationSettings.kt",
 )
 
 val verifyLicenseHeaders by tasks.registering {
@@ -152,7 +152,7 @@ val verifyAppBoundary by tasks.registering {
     val appDir = layout.projectDirectory.dir("app/src")
     doLast {
         val root = override.map { File(it) }.getOrElse(appDir.asFile)
-        val forbidden = Regex("""com\.even\.calculator\.calccore\.(engine|ratpack)\b""")
+        val forbidden = Regex("""io\.github\.svijaykoushik\.exact\.calccore\.(engine|ratpack)\b""")
         val problems = root.walkTopDown()
             .filter { it.isFile && (it.extension == "kt" || it.extension == "java") }
             .flatMap { file ->

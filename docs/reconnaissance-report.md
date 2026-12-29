@@ -1,4 +1,4 @@
-# Reconnaissance Report — Even Calc (Kotlin port of Microsoft Calculator engine)
+# Reconnaissance Report — Exact (Kotlin port of Microsoft Calculator engine)
 
 Status: **Revised after approval (Option A, module split, minSdk 26). `bootstrap-project` is being applied; engine work has not started.**
 Date: 2026-12-21
@@ -93,7 +93,7 @@ Gap: the unit tests are shallow on transcendental precision. The strongest oracl
 
 - Code is **MIT**, `Copyright (c) Microsoft Corporation` (`LICENSE`). Derived/ported files must keep that copyright and the MIT permission notice. Plan: a per-file header on ported files, plus `LICENSE-MICROSOFT` and a `NOTICE` section in the repo and in the app's "open source licenses" screen.
 - `NOTICE.txt` lists third-party items (e.g. Hebrew OpenType layout logic). They concern UI/fonts, not the calc core. They only need carrying over if we reuse that material. To be confirmed per file as we port.
-- Microsoft names, logos and the Windows Calculator icon are not something I verified as covered by MIT. Recommendation (my caution, not a verified legal finding): **don't reuse Microsoft branding/assets** (logo, icon, the name "Windows Calculator"). Decision 2026-12-21: the user-facing display name is the generic "Calculator"; "Even Calc" remains the project/repository name.
+- Microsoft names, logos and the Windows Calculator icon are not something I verified as covered by MIT. Recommendation (my caution, not a verified legal finding): **don't reuse Microsoft branding/assets** (logo, icon, the name "Windows Calculator"). Decision 2026-12-21: the user-facing display name is the generic "Calculator"; "Exact" (renamed from the working name "Even Calc") is the official project/repository name.
 - The Even Design System's own license is unknown (inaccessible).
 
 ## 3. Target architecture
@@ -101,7 +101,7 @@ Gap: the unit tests are shallow on transcendental precision. The strongest oracl
 ### 3.1 Module layout
 
 ```
-even-calc/
+exact/
   calc-core/    pure Kotlin/JVM (kotlin("jvm")), NO android.*, NO UI deps
     ratpack/    Number, Rat, radix conv, exp/log/trig/fact, string formatting
     engine/     Rational, RationalMath, CalcInput, CalcEngine, History collector

@@ -3,7 +3,7 @@
 Pure Kotlin/JVM unit converter: a port of the converter of Microsoft Calculator
 (`https://github.com/microsoft/calculator`, MIT; see `NOTICE`). No Android or UI dependency.
 
-## Public surface (`com.even.calculator.calcunits`)
+## Public surface (`io.github.svijaykoushik.exact.calcunits`)
 
 | Class | Purpose |
 |---|---|

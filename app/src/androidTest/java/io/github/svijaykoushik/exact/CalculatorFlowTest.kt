@@ -9,6 +9,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -106,7 +108,18 @@ class CalculatorFlowTest {
         for (mode in listOf("standard", "scientific", "programmer", "converter")) rule.onNodeWithTag("mode-$mode").assertIsDisplayed()
         rule.onNodeWithTag("mode-standard").assertIsSelected()
         rule.onNodeWithTag("mode-scientific").assertIsNotSelected()
-        rule.onNodeWithTag("drawer-licenses").assertIsDisplayed()
+        rule.onNodeWithTag("drawer-programmer-beta", useUnmergedTree = true).assertIsDisplayed()
+        rule.onNodeWithTag("mode-date-coming-soon").assertIsDisplayed().assertHasNoClickAction()
+        rule.onNodeWithTag("mode-currency-coming-soon").assertIsDisplayed().assertHasNoClickAction()
+        rule.onNodeWithTag("drawer-licenses").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag("drawer-github").performScrollTo().assertIsDisplayed().assertHasClickAction()
+    }
+
+    @Test fun programmerTopBarShowsBetaBadge() {
+        resetToStandard()
+        pickMode(rule, "programmer")
+        rule.onNodeWithTag("mode-title").assertTextContains("Programmer")
+        rule.onNodeWithTag("top-bar-beta").assertIsDisplayed()
     }
 
     @Test fun pickingAModeClosesTheDrawerAndTitlesTheTopBar() {

@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -143,6 +144,13 @@ class ConverterLayoutTest {
         openDrawer(rule)
         for (mode in listOf("standard", "scientific", "programmer", "converter")) rule.onNodeWithTag("mode-$mode").assertExists()
         rule.onNodeWithTag("mode-converter").assertIsSelected()
+    }
+
+    @Test fun dropdownPillsShowInvertedTriangleIndicator() {
+        show()
+        for (tag in listOf("converter-category", "converter-from-unit", "converter-to-unit")) {
+            rule.onNodeWithTag(tag).assertTextContains("▾", substring = true)
+        }
     }
 
     @Test fun aRememberedConverterOpensAgain() {

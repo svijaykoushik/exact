@@ -4,7 +4,13 @@
     <string name="mode_standard">Standard</string>
     <string name="mode_scientific">Scientific</string>
     <string name="mode_programmer">Programmer</string>
+    <string name="mode_date_calculator">Date calculator</string>
     <string name="mode_converter">Unit converter</string>
+    <string name="mode_currency">Currency</string>
+    <string name="badge_beta">Beta</string>
+    <string name="badge_coming_soon">Coming soon</string>
+    <string name="drawer_beta_description">%1$s, beta</string>
+    <string name="drawer_coming_soon_description">%1$s, coming soon</string>
     <string name="converter_category">Category %1$s</string>
     <string name="converter_from_description">From, %1$s %2$s</string>
     <string name="converter_to_description">To, %1$s %2$s</string>
@@ -45,6 +51,8 @@
     <string name="message_copied">Copied</string>
     <string name="message_paste_rejected">Invalid input</string>
     <string name="menu_licenses">Open-source licenses</string>
+    <string name="menu_github">Project on GitHub</string>
+    <string name="menu_github_description">Open project on GitHub</string>
     <string name="menu_open_navigation">Open navigation</string>
     <string name="history">History</string>
     <string name="history_empty">There\'s no history yet</string>

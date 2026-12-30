@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -164,5 +165,33 @@ internal fun CalcKey(
                 }
             }
         }
+    }
+}
+
+/** Compact pill badge (e.g. `Beta` or `Coming soon`) using EvenTheme and Material color tokens. */
+@Composable
+internal fun StatusBadge(
+    text: String,
+    modifier: Modifier = Modifier,
+    highlighted: Boolean = false,
+) {
+    val containerColor = if (highlighted) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent
+    val contentColor = if (highlighted) MaterialTheme.colorScheme.onSecondaryContainer else EvenTheme.colors.inkMuted
+    val border = if (highlighted) null else BorderStroke(1.dp, EvenTheme.colors.outline)
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = containerColor,
+        contentColor = contentColor,
+        border = border,
+        modifier = modifier,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            color = contentColor,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+        )
     }
 }

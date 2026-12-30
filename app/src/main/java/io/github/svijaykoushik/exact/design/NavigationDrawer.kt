@@ -1,12 +1,18 @@
 package io.github.svijaykoushik.exact.design
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
@@ -15,10 +21,15 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -27,6 +38,8 @@ import io.github.svijaykoushik.exact.shell.AppMode
 import io.github.svijaykoushik.exact.sounds.KeySounds
 import com.even.designsystem.theme.EvenTheme
 import kotlinx.coroutines.launch
+
+private const val PROJECT_GITHUB_URL = "https://github.com/svijaykoushik/exact"
 
 /** The display name of a mode, as shown in the top bar and the drawer. */
 @Composable
@@ -55,6 +68,7 @@ internal fun CalcNavigationDrawer(
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
     BackHandler(enabled = drawerState.isOpen) { scope.launch { drawerState.close() } }
     val ink = EvenTheme.colors.ink
     val itemColors = NavigationDrawerItemDefaults.colors(
@@ -74,8 +88,10 @@ internal fun CalcNavigationDrawer(
                 Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp)) {
                     DrawerHeading(stringResource(R.string.drawer_group_calculator))
                     listOf(AppMode.Standard, AppMode.Scientific, AppMode.Programmer).forEach { DrawerMode(it, mode, itemColors, onMode, pick) }
+                    ComingSoonDrawerItem(stringResource(R.string.mode_date_calculator), testTag = "mode-date-coming-soon")
                     DrawerHeading(stringResource(R.string.drawer_group_converter))
                     DrawerMode(AppMode.Converter, mode, itemColors, onMode, pick)
+                    ComingSoonDrawerItem(stringResource(R.string.mode_currency), testTag = "mode-currency-coming-soon")
                     DrawerHeading(stringResource(R.string.drawer_group_key_sounds))
                     // the drawer stays open, so that the new choice is seen
                     KeySounds.entries.forEach { choice ->
@@ -93,6 +109,21 @@ internal fun CalcNavigationDrawer(
                         selected = false,
                         onClick = { pick(onOpenLicenses) },
                         modifier = Modifier.testTag("drawer-licenses"),
+                        colors = itemColors,
+                    )
+                    val githubDescription = stringResource(R.string.menu_github_description)
+                    NavigationDrawerItem(
+                        label = { Text(stringResource(R.string.menu_github)) },
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_github),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        },
+                        selected = false,
+                        onClick = { pick { runCatching { uriHandler.openUri(PROJECT_GITHUB_URL) } } },
+                        modifier = Modifier.testTag("drawer-github").semantics { contentDescription = githubDescription },
                         colors = itemColors,
                     )
                 }
@@ -129,11 +160,44 @@ private fun DrawerMode(
     onMode: (AppMode) -> Unit,
     pick: (() -> Unit) -> Unit,
 ) {
+    val labelText = m.label()
+    val beta = m == AppMode.Programmer
+    val betaDescription = if (beta) stringResource(R.string.drawer_beta_description, labelText) else null
     NavigationDrawerItem(
-        label = { Text(m.label()) },
+        label = { Text(labelText) },
+        badge = if (beta) {
+            { StatusBadge(stringResource(R.string.badge_beta), highlighted = true, modifier = Modifier.testTag("drawer-programmer-beta")) }
+        } else {
+            null
+        },
         selected = m == current,
         onClick = { pick { onMode(m) } },
-        modifier = Modifier.testTag("mode-${m.name.lowercase()}"),
+        modifier = Modifier
+            .testTag("mode-${m.name.lowercase()}")
+            .let { if (betaDescription != null) it.semantics { contentDescription = betaDescription } else it },
         colors = colors,
     )
+}
+
+@Composable
+private fun ComingSoonDrawerItem(label: String, testTag: String) {
+    val description = stringResource(R.string.drawer_coming_soon_description, label)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 16.dp)
+            .alpha(0.6f)
+            .testTag(testTag)
+            .semantics(mergeDescendants = true) { contentDescription = description },
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = EvenTheme.colors.inkMuted,
+        )
+        StatusBadge(stringResource(R.string.badge_coming_soon))
+    }
 }

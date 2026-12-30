@@ -69,6 +69,7 @@ import io.github.svijaykoushik.exact.design.CalcKey
 import io.github.svijaykoushik.exact.design.HistoryPanel
 import io.github.svijaykoushik.exact.design.KeyRole
 import io.github.svijaykoushik.exact.design.MemoryPanel
+import io.github.svijaykoushik.exact.design.StatusBadge
 import io.github.svijaykoushik.exact.design.info
 import io.github.svijaykoushik.exact.programmer.BitPanel
 import io.github.svijaykoushik.exact.programmer.ProgrammerKeypad
@@ -208,13 +209,16 @@ private fun TopBar(mode: AppMode, onMenu: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         val open = stringResource(R.string.menu_open_navigation)
         IconButton(onClick = onMenu, modifier = Modifier.testTag("menu").semantics { contentDescription = open }) {
             Icon(painterResource(R.drawable.ic_menu), contentDescription = null)
         }
         Text(mode.label(), style = MaterialTheme.typography.titleLarge, color = EvenTheme.colors.ink, modifier = Modifier.testTag("mode-title"))
+        if (mode == AppMode.Programmer) {
+            StatusBadge(stringResource(R.string.badge_beta), highlighted = true, modifier = Modifier.testTag("top-bar-beta"))
+        }
     }
 }
 

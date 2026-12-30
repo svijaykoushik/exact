@@ -19,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -44,6 +43,7 @@ import io.github.svijaykoushik.exact.calcunits.ConverterKey
 import io.github.svijaykoushik.exact.calcunits.ConverterState
 import io.github.svijaykoushik.exact.calcunits.ConverterUnit
 import io.github.svijaykoushik.exact.calcunits.UnitCategory
+import io.github.svijaykoushik.exact.design.ActionChip
 import io.github.svijaykoushik.exact.design.CalcDimens
 import io.github.svijaykoushik.exact.design.CalcKey
 import io.github.svijaykoushik.exact.design.FitText
@@ -102,13 +102,19 @@ private fun CategoryPicker(category: UnitCategory, categories: List<UnitCategory
     var open by remember { mutableStateOf(false) }
     val label = stringResource(R.string.converter_category, category.name)
     Box {
-        TextButton(
-            onClick = pulsing { open = true },
-            modifier = Modifier.testTag("converter-category").semantics { contentDescription = label },
+        ActionChip(
+            description = label,
+            role = KeyRole.Function,
+            onClick = { open = true },
+            label = "${category.name} ▾",
+            selected = open,
+            testTag = "converter-category",
+        )
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            containerColor = EvenTheme.colors.card,
         ) {
-            Text(category.name, style = MaterialTheme.typography.titleLarge, color = EvenTheme.colors.ink)
-        }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             categories.forEach { c ->
                 DropdownMenuItem(
                     text = { Text(c.name) },
@@ -141,13 +147,20 @@ private fun ConverterField(
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
             Box {
-                TextButton(
-                    onClick = pulsing { open = true },
-                    modifier = Modifier.heightIn(min = CalcDimens.KeyMinSize).testTag(unitTag),
+                val unitLabel = "${unit.name} (${unit.abbreviation})"
+                ActionChip(
+                    description = unitLabel,
+                    role = KeyRole.Function,
+                    onClick = { open = true },
+                    label = "$unitLabel ▾",
+                    selected = open,
+                    testTag = unitTag,
+                )
+                DropdownMenu(
+                    expanded = open,
+                    onDismissRequest = { open = false },
+                    containerColor = EvenTheme.colors.card,
                 ) {
-                    Text("${unit.name} (${unit.abbreviation})", color = EvenTheme.colors.inkMuted, style = MaterialTheme.typography.titleMedium)
-                }
-                DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                     units.forEach { u ->
                         DropdownMenuItem(
                             text = { Text("${u.name} (${u.abbreviation})") },

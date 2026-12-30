@@ -37,7 +37,7 @@ import io.github.svijaykoushik.exact.calccore.paste.ViewMode
  * (tapping a token), state save and restore, the always-on-top flags.
  */
 class CalculatorSession internal constructor(
-    private val settings: LocalizationSettings,
+    private var settings: LocalizationSettings,
     mode: SessionMode,
     randomSource: RandomSource,
 ) {
@@ -45,7 +45,8 @@ class CalculatorSession internal constructor(
         this(settings, mode, RandomSource { kotlin.random.Random.nextDouble() })
 
     private val sink = Sink()
-    private val manager = CalculatorManager(sink, LocaleResourceProvider(settings), randomSource)
+    private val resourceProvider = LocaleResourceProvider(settings)
+    private val manager = CalculatorManager(sink, resourceProvider, randomSource)
     private var mode = SessionMode.Standard
     private var exponentialFormat = false
     private var maxDigits = false
@@ -85,6 +86,17 @@ class CalculatorSession internal constructor(
     /** Switches between the calculators (`SetCalculatorType`): memory is kept. */
     fun setMode(newMode: SessionMode): CalculatorState {
         changeMode(newMode)
+        return snapshot()
+    }
+
+    /**
+     * Replaces the active localization settings and refreshes initialized engines without resetting the current
+     * calculation, memory, or history.
+     */
+    fun updateSettings(newSettings: LocalizationSettings): CalculatorState {
+        settings = newSettings
+        resourceProvider.settings = newSettings
+        manager.settingsChanged()
         return snapshot()
     }
 

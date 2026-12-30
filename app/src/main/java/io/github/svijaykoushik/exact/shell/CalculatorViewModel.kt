@@ -4,8 +4,9 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
+import io.github.svijaykoushik.exact.localization.AndroidLocaleProvider
 import io.github.svijaykoushik.exact.sounds.KeySounds
-import io.github.svijaykoushik.exact.calccore.localization.JvmLocaleProvider
+import io.github.svijaykoushik.exact.calccore.localization.LocaleData
 import io.github.svijaykoushik.exact.calccore.localization.LocalizationSettings
 import io.github.svijaykoushik.exact.calccore.session.CalculatorSession
 import io.github.svijaykoushik.exact.calccore.session.CalculatorState
@@ -50,9 +51,16 @@ internal enum class UiMessage { PasteRejected }
  * Holds the calculation across configuration changes. All logic is in [CalculatorSession]; this only turns its states
  * into a flow and tells the screen the one thing it must say (a rejected paste). Calls are made on the main thread.
  */
-internal class CalculatorViewModel(private val session: CalculatorSession, private val store: ModeStore, val decimalSeparator: Char = '.') : ViewModel() {
+internal class CalculatorViewModel(
+    private val session: CalculatorSession,
+    private val store: ModeStore,
+    initialDecimalSeparator: Char = '.',
+) : ViewModel() {
     private val _state = MutableStateFlow(session.state)
     val state: StateFlow<CalculatorState> = _state.asStateFlow()
+    private val _decimalSeparator = MutableStateFlow(initialDecimalSeparator)
+    val decimalSeparator: StateFlow<Char> = _decimalSeparator.asStateFlow()
+    private var lastLocaleData: LocaleData? = null
     private val _appMode = MutableStateFlow(if (store.loadConverter()) AppMode.Converter else AppMode.of(session.state.mode))
     /** The mode shown: a session mode, or the converter. */
     val appMode: StateFlow<AppMode> = _appMode.asStateFlow()
@@ -100,12 +108,27 @@ internal class CalculatorViewModel(private val session: CalculatorSession, priva
     fun deleteHistory(i: Int) { _state.value = session.deleteHistory(i) }
     fun clearHistory() { _state.value = session.clearHistory() }
 
+    /** Refreshes [LocalizationSettings] when the device's formatting locale changes, preserving session state. */
+    fun refreshLocale(
+        locale: Locale = Locale.getDefault(Locale.Category.FORMAT),
+        localeDataOf: (Locale) -> LocaleData = AndroidLocaleProvider::localeData,
+    ) {
+        val newData = localeDataOf(locale)
+        if (newData == lastLocaleData) return
+        lastLocaleData = newData
+        val newSettings = LocalizationSettings(newData)
+        _state.value = session.updateSettings(newSettings)
+        _decimalSeparator.value = newSettings.getDecimalSeparator()
+    }
+
     class Factory(private val context: Context) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
             val store = PreferencesModeStore(context.applicationContext)
-            val settings = LocalizationSettings(JvmLocaleProvider.localeData(Locale.getDefault()))
-            return CalculatorViewModel(CalculatorSession(settings, store.load()), store, settings.getDecimalSeparator()) as T
+            val data = AndroidLocaleProvider.localeData(Locale.getDefault(Locale.Category.FORMAT))
+            val settings = LocalizationSettings(data)
+            return CalculatorViewModel(CalculatorSession(settings, store.load()), store, settings.getDecimalSeparator())
+                .apply { lastLocaleData = data } as T
         }
     }
 }

@@ -1,5 +1,6 @@
 package io.github.svijaykoushik.exact.shell
 
+import io.github.svijaykoushik.exact.calccore.localization.LocaleData
 import io.github.svijaykoushik.exact.calccore.session.CalculatorSession
 import io.github.svijaykoushik.exact.calccore.session.Key
 import io.github.svijaykoushik.exact.calccore.session.Radix
@@ -10,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
 class ShellLogicTest {
     private class FakeStore(var mode: SessionMode = SessionMode.Standard, var converter: Boolean = false) : ModeStore {
@@ -156,5 +158,27 @@ class ShellLogicTest {
         assertEquals(listOf(Key.ArcSec, Key.ArcCsc, Key.ArcCot), (0..2).map { trigKey(it, true, false, true) })
         assertEquals(listOf(Key.ArcSinh, Key.ArcCosh, Key.ArcTanh), (0..2).map { trigKey(it, true, true, false) })
         assertEquals(listOf(Key.ArcSech, Key.ArcCsch, Key.ArcCoth), (0..2).map { trigKey(it, true, true, true) })
+    }
+
+    @Test fun refreshLocaleUpdatesFormattingAndPreservesCalculationState() {
+        val v = vm()
+        v.press(Key.One); v.press(Key.Add); v.press(Key.Two); v.press(Key.Equals)
+        v.press(Key.One); v.press(Key.Zero); v.press(Key.Zero); v.press(Key.Zero); v.memorize()
+        v.press(Key.One); v.press(Key.Zero); v.press(Key.Zero); v.press(Key.Zero); v.press(Key.Zero); v.press(Key.Zero)
+        assertEquals("100,000", v.state.value.primaryText)
+
+        val enIn = LocaleData(decimalSeparator = '.', groupSeparator = ',', grouping = "3;2;0")
+        v.refreshLocale(Locale.forLanguageTag("en-IN")) { enIn }
+
+        assertEquals("1,00,000", v.state.value.primaryText)
+        assertEquals(listOf("1,000"), v.state.value.memory)
+        assertEquals(1, v.state.value.history.size)
+        assertEquals('.', v.decimalSeparator.value)
+
+        val deDe = LocaleData(decimalSeparator = ',', groupSeparator = '.', grouping = "3;0")
+        v.refreshLocale(Locale.forLanguageTag("de-DE")) { deDe }
+
+        assertEquals("100.000", v.state.value.primaryText)
+        assertEquals(',', v.decimalSeparator.value)
     }
 }

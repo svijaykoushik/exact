@@ -62,6 +62,7 @@ import io.github.svijaykoushik.exact.sounds.sound
 @Composable
 internal fun ConverterScreen(vm: ConverterViewModel, snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
     val state by vm.state.collectAsState()
+    val settings by vm.settings.collectAsState()
     val limit = stringResource(R.string.converter_max_digits)
     // the engine counts the digits it dropped at the 15-digit limit; one dropped while this screen is shown is announced
     var announced by remember { mutableIntStateOf(state.maxDigitsCount) }
@@ -73,7 +74,7 @@ internal fun ConverterScreen(vm: ConverterViewModel, snackbar: SnackbarHostState
     Column(modifier = modifier.fillMaxWidth().scrollWhenOverflowing().padding(horizontal = CalcDimens.ScreenPadding, vertical = 8.dp)) {
         CategoryPicker(state.category, vm.categories, vm::selectCategory)
         ConverterField(
-            text = localizedConverterText(state.fromText, vm.settings),
+            text = localizedConverterText(state.fromText, settings),
             unit = state.fromUnit,
             units = state.units,
             onUnit = vm::selectFromUnit,
@@ -83,7 +84,7 @@ internal fun ConverterScreen(vm: ConverterViewModel, snackbar: SnackbarHostState
             modifier = Modifier.padding(top = 8.dp),
         )
         ConverterField(
-            text = localizedConverterText(state.toText, vm.settings),
+            text = localizedConverterText(state.toText, settings),
             unit = state.toUnit,
             units = state.units,
             onUnit = vm::selectToUnit,
@@ -203,13 +204,14 @@ private fun ConverterKeypad(state: ConverterState, vm: ConverterViewModel) {
 @Composable
 private fun ConverterKeyButton(key: ConverterKey, vm: ConverterViewModel, enabled: Boolean, modifier: Modifier) {
     val info = sessionKey(key).info()
+    val decimalSeparator by vm.decimalSeparator.collectAsState()
     val pulse = if (key == ConverterKey.Backspace) Pulse.Tap else info.role.pulse()
     CalcKey(
         description = stringResource(info.description),
         role = info.role,
         onClick = { vm.press(key) },
         modifier = modifier,
-        label = if (key == ConverterKey.Decimal) vm.decimalSeparator.toString() else info.label,
+        label = if (key == ConverterKey.Decimal) decimalSeparator.toString() else info.label,
         icon = if (key == ConverterKey.Backspace) ({ androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_backspace), contentDescription = null) }) else null,
         enabled = enabled,
         testTag = "converter-key-${key.name}",

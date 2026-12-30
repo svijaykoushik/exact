@@ -131,7 +131,9 @@ internal class EngineText(provider: ResourceProvider) {
  * `EngineResourceProvider` (Calculator.ViewModels): answers `sDecimal`, `sThousand` and `sGrouping` from the locale
  * settings and every other id from the engine string table.
  */
-internal class LocaleResourceProvider(private val settings: io.github.svijaykoushik.exact.calccore.localization.LocalizationSettings) : ResourceProvider {
+internal class LocaleResourceProvider(
+    var settings: io.github.svijaykoushik.exact.calccore.localization.LocalizationSettings,
+) : ResourceProvider {
     override fun getCEngineString(id: String): String = when (id) {
         "sDecimal" -> settings.getDecimalSeparatorStr()
         "sThousand" -> settings.getNumberGroupingSeparatorStr()

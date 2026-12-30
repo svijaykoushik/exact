@@ -8,6 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
 class ConverterViewModelTest {
     private fun vm(region: String = "US", locale: LocaleData = LocaleData.EN_US) =
@@ -76,8 +77,22 @@ class ConverterViewModelTest {
     }
 
     @Test fun theDecimalKeyShowsTheLocalesSeparator() {
-        assertEquals(',', vm(locale = LocaleData(decimalSeparator = ',', groupSeparator = '.')).decimalSeparator)
-        assertEquals('.', vm().decimalSeparator)
+        assertEquals(',', vm(locale = LocaleData(decimalSeparator = ',', groupSeparator = '.')).decimalSeparator.value)
+        assertEquals('.', vm().decimalSeparator.value)
+    }
+
+    @Test fun refreshLocaleUpdatesSettingsAndPreservesConverterState() {
+        val v = vm()
+        v.press(ConverterKey.One); v.press(ConverterKey.Zero); v.press(ConverterKey.Zero); v.press(ConverterKey.Zero)
+        assertEquals("1000", v.state.value.fromText)
+
+        val deDe = LocaleData(decimalSeparator = ',', groupSeparator = '.', grouping = "3;0")
+        v.refreshLocale(Locale.forLanguageTag("de-DE")) { deDe }
+
+        assertEquals(',', v.decimalSeparator.value)
+        assertEquals(',', v.settings.value.getDecimalSeparator())
+        assertEquals('.', v.settings.value.getNumberGroupSeparator())
+        assertEquals("1000", v.state.value.fromText)
     }
 
     @Test fun everyConverterKeyHasASessionKeyForItsLabelAndDescription() {

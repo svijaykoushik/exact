@@ -330,6 +330,19 @@ internal class CalculatorManager(
 
     fun updateMaxIntDigits() = engine.updateMaxIntDigits()
 
+    /** Propagates updated localization settings to all initialized engines and refreshes the active display and memory. */
+    fun settingsChanged() {
+        listOfNotNull(
+            standardCalculatorEngine,
+            scientificCalculatorEngine,
+            programmerCalculatorEngine,
+        )
+            .filter { it !== currentCalculatorEngine }
+            .forEach { it.settingsChanged() }
+        currentCalculatorEngine?.settingsChanged()
+        setMemorizedNumbersString()
+    }
+
     fun decimalSeparator(): Char = currentCalculatorEngine?.decimalSeparator
         ?: shared.provider.getCEngineString("sDecimal")[0]
 

@@ -449,4 +449,34 @@ class SessionTest {
         assertFalse(c.type("1/0=").canClearEntry)
         assertTrue(c.state.isError)
     }
+
+    @Test fun updateSettingsFromEnUsToEnInPreservesEntryMemoryAndHistory() {
+        val c = CalculatorSession(LocalizationSettings(LocaleData.EN_US))
+        c.type("1+2=")
+        c.type("1000")
+        c.memorize()
+        val before = c.type("250000")
+        assertEquals("250,000", before.primaryText)
+        assertTrue(before.canClearEntry)
+
+        val enIn = LocalizationSettings(LocaleData(decimalSeparator = '.', groupSeparator = ',', grouping = "3;2;0"))
+        val updated = c.updateSettings(enIn)
+        assertEquals("2,50,000", updated.primaryText)
+        assertTrue(updated.canClearEntry)
+        assertEquals(listOf("1,000"), updated.memory)
+        assertEquals(1, updated.history.size)
+
+        val continued = c.type("+1=")
+        assertEquals("2,50,001", continued.primaryText)
+    }
+
+    @Test fun updateSettingsToDeDeUpdatesSeparators() {
+        val c = CalculatorSession(LocalizationSettings(LocaleData.EN_US))
+        assertEquals("1,234.5", c.type("1234.5").primaryText)
+
+        val deDe = LocalizationSettings(LocaleData(decimalSeparator = ',', groupSeparator = '.', grouping = "3;0"))
+        val updated = c.updateSettings(deDe)
+        assertEquals("1.234,5", updated.primaryText)
+        assertEquals("1234,5", updated.copyText)
+    }
 }

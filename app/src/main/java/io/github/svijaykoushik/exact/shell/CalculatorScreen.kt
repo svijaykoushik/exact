@@ -45,6 +45,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -96,6 +98,12 @@ internal fun CalculatorScreen(
     val state by vm.state.collectAsState()
     val appMode by vm.appMode.collectAsState()
     val keySounds by vm.keySounds.collectAsState()
+    val configuration = LocalConfiguration.current
+    LaunchedEffect(configuration) {
+        val formatLocale = Locale.getDefault(Locale.Category.FORMAT)
+        vm.refreshLocale(formatLocale)
+        converter.refreshLocale(formatLocale)
+    }
     val converting = appMode == AppMode.Converter
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -316,8 +324,9 @@ private fun SidePanel(state: CalculatorState, vm: CalculatorViewModel, showHisto
 @Composable
 internal fun RowScope.SessionKey(key: Key, vm: CalculatorViewModel, selected: Boolean = false, roleOverride: KeyRole? = null, enabled: Boolean = true) {
     val info = key.info()
+    val decimalSeparator by vm.decimalSeparator.collectAsState()
     val label = when (key) {
-        Key.Decimal -> vm.decimalSeparator.toString()
+        Key.Decimal -> decimalSeparator.toString()
         else -> info.label
     }
     val pulse = if (key == Key.Backspace) Pulse.Tap else (roleOverride ?: info.role).pulse()

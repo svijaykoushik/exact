@@ -29,6 +29,19 @@ android {
         testInstrumentationRunnerArguments["timeout_msec"] = "60000"
     }
 
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            // Fall back to debug signing for local release benchmarking when no release keystore is configured.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -53,6 +66,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.profileinstaller)
     // The calculation engine: its public packages only (session, localization, paste); verifyAppBoundary enforces it.
     implementation(project(":calc-core"))
     // The unit converter: pure Kotlin, used through its public classes (UnitConverter, ConverterState, ConverterKey).

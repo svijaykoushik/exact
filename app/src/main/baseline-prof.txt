@@ -1,0 +1,55 @@
+# Exact cold-start Baseline Profile (HRF)
+# Targeted at initial launch in Standard mode (MainActivity -> EvenTheme -> CalculatorScreen -> StandardKeypad).
+# Compose, Material3, Activity, and Lifecycle AARs contribute their own baseline profiles merged by AGP.
+
+# App entry point & shell
+HSPLio/github/svijaykoushik/exact/MainActivity;->*(**)**
+HSPLio/github/svijaykoushik/exact/MainActivity$*;->*(**)**
+HSPLio/github/svijaykoushik/exact/MainActivityKt;->*(**)**
+Lio/github/svijaykoushik/exact/MainActivity;
+Lio/github/svijaykoushik/exact/MainActivityKt;
+
+HSPLio/github/svijaykoushik/exact/shell/CalculatorScreenKt;->*(**)**
+HSPLio/github/svijaykoushik/exact/shell/CalculatorScreenKt$*;->*(**)**
+HSPLio/github/svijaykoushik/exact/shell/CalculatorViewModel;->*(**)**
+HSPLio/github/svijaykoushik/exact/shell/CalculatorViewModel$*;->*(**)**
+HSPLio/github/svijaykoushik/exact/shell/AppMode;->*(**)**
+HSPLio/github/svijaykoushik/exact/shell/AppModeKt;->*(**)**
+Lio/github/svijaykoushik/exact/shell/CalculatorScreenKt;
+Lio/github/svijaykoushik/exact/shell/CalculatorViewModel;
+Lio/github/svijaykoushik/exact/shell/AppMode;
+
+# Standard keypad & design components
+HSPLio/github/svijaykoushik/exact/standard/StandardKeypadKt;->*(**)**
+HSPLio/github/svijaykoushik/exact/standard/StandardKeypadKt$*;->*(**)**
+Lio/github/svijaykoushik/exact/standard/StandardKeypadKt;
+
+HSPLio/github/svijaykoushik/exact/design/CalcDisplayKt;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/CalcDisplayKt$*;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/CalcKeyKt;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/CalcKeyKt$*;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/CalcTokens;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/CalcDimens;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/KeyTableKt;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/NavigationDrawerKt;->*(**)**
+HSPLio/github/svijaykoushik/exact/design/NavigationDrawerKt$*;->*(**)**
+Lio/github/svijaykoushik/exact/design/CalcDisplayKt;
+Lio/github/svijaykoushik/exact/design/CalcKeyKt;
+Lio/github/svijaykoushik/exact/design/CalcDimens;
+Lio/github/svijaykoushik/exact/design/KeyTableKt;
+Lio/github/svijaykoushik/exact/design/NavigationDrawerKt;
+
+# Localization, haptics, and key sounds
+HSPLio/github/svijaykoushik/exact/localization/**;->*(**)**
+HSPLio/github/svijaykoushik/exact/haptics/**;->*(**)**
+HSPLio/github/svijaykoushik/exact/sounds/**;->*(**)**
+Lio/github/svijaykoushik/exact/localization/AndroidLocaleProvider;
+
+# Core calculation engine startup paths
+HSPLio/github/svijaykoushik/exact/calccore/session/**;->*(**)**
+HSPLio/github/svijaykoushik/exact/calccore/localization/**;->*(**)**
+HSPLio/github/svijaykoushik/exact/calccore/ratpack/**;->*(**)**
+
+# Even Design System theme & surface tokens
+HSPLcom/even/designsystem/theme/**;->*(**)**
+Lcom/even/designsystem/theme/**;

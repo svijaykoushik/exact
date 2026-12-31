@@ -94,16 +94,14 @@ private enum class Panel { None, History, Memory }
 internal fun CalculatorScreen(
     vm: CalculatorViewModel,
     onOpenLicenses: () -> Unit,
-    converter: ConverterViewModel = viewModel(factory = ConverterViewModel.Factory()),
+    converter: ConverterViewModel? = null,
 ) {
     val state by vm.state.collectAsState()
     val appMode by vm.appMode.collectAsState()
     val keySounds by vm.keySounds.collectAsState()
     val configuration = LocalConfiguration.current
     LaunchedEffect(configuration) {
-        val formatLocale = Locale.getDefault(Locale.Category.FORMAT)
-        vm.refreshLocale(formatLocale)
-        converter.refreshLocale(formatLocale)
+        vm.refreshLocale(Locale.getDefault(Locale.Category.FORMAT))
     }
     val converting = appMode == AppMode.Converter
     val snackbar = remember { SnackbarHostState() }
@@ -142,8 +140,12 @@ internal fun CalculatorScreen(
                     TopBar(appMode, onMenu = { scope.launch { drawerState.open() } })
                     val historyLabel = stringResource(R.string.history)
                     if (converting) {
+                        val activeConverter = converter ?: viewModel(factory = ConverterViewModel.Factory())
+                        LaunchedEffect(configuration, activeConverter) {
+                            activeConverter.refreshLocale(Locale.getDefault(Locale.Category.FORMAT))
+                        }
                         // no history and no memory: the converter fills the rest of the window
-                        ConverterScreen(converter, snackbar, modifier = Modifier.weight(1f, fill = false))
+                        ConverterScreen(activeConverter, snackbar, modifier = Modifier.weight(1f, fill = false))
                     } else {
                         CalcDisplay(
                             primary = state.primaryText,

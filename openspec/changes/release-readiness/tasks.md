@@ -27,4 +27,4 @@
 ## 5. Public Launch & v0.1.0 Tag
 
 - [x] 5.1 Switch `svijaykoushik/exact` repository visibility to public on GitHub and verify the repo, README, and GitHub Pages site are publicly accessible without authentication
-- [ ] 5.2 Push tag `v0.1.0` and verify the release workflow publishes the signed `exact-release.apk` and `.sha256` assets on GitHub Releases and the landing page download link succeeds
+- [x] 5.2 Push tag `v0.1.0` and verify the release workflow publishes the signed `exact-release.apk` and `.sha256` assets on GitHub Releases and the landing page download link succeeds

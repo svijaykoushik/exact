@@ -29,7 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import io.github.svijaykoushik.exact.haptics.Pulse
 import io.github.svijaykoushik.exact.haptics.pulsing
 import io.github.svijaykoushik.exact.sounds.Sound

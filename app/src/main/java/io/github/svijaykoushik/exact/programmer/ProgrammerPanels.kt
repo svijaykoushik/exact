@@ -38,7 +38,7 @@ import io.github.svijaykoushik.exact.design.KeyRole
 import io.github.svijaykoushik.exact.design.LocalKeyHeight
 import io.github.svijaykoushik.exact.design.keyColors
 import io.github.svijaykoushik.exact.shell.CalculatorViewModel
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import io.github.svijaykoushik.exact.haptics.pulsing
 
 /** The four renderings of the value, one per radix; touching one selects that radix and the selected one is marked. */

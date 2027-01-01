@@ -2,11 +2,11 @@ package io.github.svijaykoushik.exact.design
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
-import com.even.designsystem.theme.DarkEvenColors
-import com.even.designsystem.theme.EvenColors
-import com.even.designsystem.theme.EvenDarkColorScheme
-import com.even.designsystem.theme.EvenLightColorScheme
-import com.even.designsystem.theme.LightEvenColors
+import io.github.svijaykoushik.designsystem.theme.DarkEvenColors
+import io.github.svijaykoushik.designsystem.theme.EvenColors
+import io.github.svijaykoushik.designsystem.theme.EvenDarkColorScheme
+import io.github.svijaykoushik.designsystem.theme.EvenLightColorScheme
+import io.github.svijaykoushik.designsystem.theme.LightEvenColors
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

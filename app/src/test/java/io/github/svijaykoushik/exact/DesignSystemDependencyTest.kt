@@ -1,9 +1,9 @@
 package io.github.svijaykoushik.exact
 
-import com.even.designsystem.theme.EvenLightColorScheme
-import com.even.designsystem.theme.LightEvenColors
-import com.even.designsystem.theme.PaperInk
-import com.even.designsystem.theme.SageLight
+import io.github.svijaykoushik.designsystem.theme.EvenLightColorScheme
+import io.github.svijaykoushik.designsystem.theme.LightEvenColors
+import io.github.svijaykoushik.designsystem.theme.PaperInk
+import io.github.svijaykoushik.designsystem.theme.SageLight
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

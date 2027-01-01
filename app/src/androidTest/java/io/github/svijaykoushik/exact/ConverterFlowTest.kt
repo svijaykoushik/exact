@@ -25,7 +25,7 @@ import io.github.svijaykoushik.exact.shell.CalculatorScreen
 import io.github.svijaykoushik.exact.shell.CalculatorViewModel
 import io.github.svijaykoushik.exact.shell.ModeStore
 import io.github.svijaykoushik.exact.units.ConverterViewModel
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestRule

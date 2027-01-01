@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.svijaykoushik.exact.R
 import io.github.svijaykoushik.exact.calccore.session.HistoryEntry
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import io.github.svijaykoushik.exact.haptics.pulsing
 import io.github.svijaykoushik.exact.haptics.Pulse
 

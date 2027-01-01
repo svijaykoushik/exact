@@ -2,8 +2,8 @@ package io.github.svijaykoushik.exact.branding
 
 import androidx.compose.ui.graphics.Color
 import io.github.svijaykoushik.exact.design.contrastRatio
-import com.even.designsystem.theme.EvenDarkColorScheme
-import com.even.designsystem.theme.EvenLightColorScheme
+import io.github.svijaykoushik.designsystem.theme.EvenDarkColorScheme
+import io.github.svijaykoushik.designsystem.theme.EvenLightColorScheme
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals

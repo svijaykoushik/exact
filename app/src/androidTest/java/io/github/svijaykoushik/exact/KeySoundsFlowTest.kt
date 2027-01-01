@@ -32,7 +32,7 @@ import io.github.svijaykoushik.exact.sounds.Sounds
 import io.github.svijaykoushik.exact.sounds.samples
 import io.github.svijaykoushik.exact.sounds.wav
 import io.github.svijaykoushik.exact.units.ConverterViewModel
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Rule

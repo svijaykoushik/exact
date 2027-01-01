@@ -1,6 +1,6 @@
 # Third-party icons
 
-Four icons come from Tabler Icons (MIT License, copyright held by Paweł Kuna and contributors; check the exact line against the Tabler repository LICENSE before release), taken through Streamline's
+Four icons come from Tabler Icons (MIT License, Copyright (c) 2020-2026 Paweł Kuna; see https://github.com/tabler/tabler-icons/blob/main/LICENSE), taken through Streamline's
 free "Tabler Line" set and converted to Android vector drawables (stroke width 1.75, tinted at run time):
 
 | Drawable | Tabler icon |

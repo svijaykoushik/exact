@@ -32,7 +32,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.svijaykoushik.exact.R
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import io.github.svijaykoushik.exact.haptics.pulsing
 
 /** A one-line text that shrinks to fit down to [minSize] and then scrolls horizontally, showing its end. */

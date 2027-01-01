@@ -1,0 +1,31 @@
+# Landing Site
+
+## ADDED Requirements
+
+### Requirement: Static GitHub Pages site
+The repository SHALL include a static HTML/CSS landing page deployed to GitHub Pages via GitHub Actions.
+
+#### Scenario: Automated deployment on main
+- **WHEN** changes to the landing site are pushed to `main` (or triggered manually)
+- **THEN** GitHub Actions deploys the static site to GitHub Pages without requiring a client-side build framework
+
+### Requirement: Direct APK download
+The landing page SHALL provide a direct download link to the latest GitHub Release APK without requiring terminal verification steps in the main page flow.
+
+#### Scenario: Visitor downloads latest APK
+- **WHEN** a visitor clicks the download button on the landing page
+- **THEN** the browser downloads the latest signed release APK from GitHub Releases
+
+### Requirement: Mode showcase and outcome-focused copy
+The landing page SHALL present Exact's four active modes (Standard, Scientific, Programmer `Beta`, and Unit Converter) via an interactive mode switcher with Light/Dark screenshot views and concise, outcome-focused descriptions, excluding unshipped `Coming soon` modes and redundant UI narration.
+
+#### Scenario: Interactive mode inspection
+- **WHEN** a visitor selects any of the four active mode tabs or toggles Light/Dark theme
+- **THEN** the landing page displays real device screenshots and plain-language descriptions of what each mode helps the user accomplish
+
+### Requirement: Footer source and license links
+The landing page SHALL keep source repository, license, and privacy links quietly in the footer, without a main-flow verification band or unnecessary disclaimers about the `"Calculator"` launcher label.
+
+#### Scenario: Footer links available
+- **WHEN** a visitor scrolls to the footer
+- **THEN** links to the GitHub repository, MIT `LICENSE`, Microsoft `NOTICE`, and offline/zero-data privacy statement are present

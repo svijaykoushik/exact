@@ -49,7 +49,7 @@ import io.github.svijaykoushik.exact.design.CalcKey
 import io.github.svijaykoushik.exact.design.FitText
 import io.github.svijaykoushik.exact.design.KeyRole
 import io.github.svijaykoushik.exact.design.info
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import io.github.svijaykoushik.exact.haptics.Pulse
 import io.github.svijaykoushik.exact.haptics.pulsing
 import io.github.svijaykoushik.exact.design.pulse

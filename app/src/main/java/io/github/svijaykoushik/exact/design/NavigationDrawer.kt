@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import io.github.svijaykoushik.exact.R
 import io.github.svijaykoushik.exact.shell.AppMode
 import io.github.svijaykoushik.exact.sounds.KeySounds
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import kotlinx.coroutines.launch
 
 private const val PROJECT_GITHUB_URL = "https://github.com/svijaykoushik/exact"

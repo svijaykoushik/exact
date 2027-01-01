@@ -4,7 +4,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.even.designsystem.theme.EvenColors
+import io.github.svijaykoushik.designsystem.theme.EvenColors
 import kotlin.math.pow
 
 /**

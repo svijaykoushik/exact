@@ -79,7 +79,7 @@ import io.github.svijaykoushik.exact.scientific.ScientificKeypad
 import io.github.svijaykoushik.exact.standard.StandardKeypad
 import io.github.svijaykoushik.exact.units.ConverterScreen
 import io.github.svijaykoushik.exact.units.ConverterViewModel
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import kotlinx.coroutines.launch
 import io.github.svijaykoushik.exact.haptics.pulsing
 import io.github.svijaykoushik.exact.haptics.Pulse

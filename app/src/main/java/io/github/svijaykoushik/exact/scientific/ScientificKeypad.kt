@@ -32,7 +32,7 @@ import io.github.svijaykoushik.exact.shell.CalculatorViewModel
 import io.github.svijaykoushik.exact.shell.KeyRow
 import io.github.svijaykoushik.exact.shell.SessionKey
 import io.github.svijaykoushik.exact.shell.pendingOperator
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 
 /** The flyout rows are drawn 12 dp apart, so each key takes 6 dp of that above and below. */
 private val FlyoutInset = CalcDimens.KeyGap * 3 / 4

@@ -40,7 +40,7 @@ import io.github.svijaykoushik.exact.calccore.session.SessionMode
 import io.github.svijaykoushik.exact.shell.CalculatorScreen
 import io.github.svijaykoushik.exact.shell.CalculatorViewModel
 import io.github.svijaykoushik.exact.shell.ModeStore
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test

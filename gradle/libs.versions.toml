@@ -27,7 +27,7 @@ androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscree
 androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileinstaller" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
-even-design-system = { group = "com.even", name = "even-design-system", version.ref = "evenDesignSystem" }
+even-design-system = { group = "io.github.svijaykoushik", name = "even-design-system", version.ref = "evenDesignSystem" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

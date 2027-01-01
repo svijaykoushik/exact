@@ -9,7 +9,7 @@ port of the calculation semantics of [Microsoft Calculator](https://github.com/m
 | `calc-core` | pure Kotlin/JVM | Arbitrary-precision arithmetic, calculator engine and manager |
 | `calc-units` | pure Kotlin/JVM | Unit conversion (a port of Microsoft Calculator's converter: 12 categories, regional default units) |
 | `calc-dates` | pure Kotlin/JVM | Date calculations |
-| `app` | Android | Compose UI, uses `com.even:even-design-system` |
+| `app` | Android | Compose UI, uses `io.github.svijaykoushik:even-design-system` |
 
 The three engine modules must never depend on Android/Compose; `./gradlew verifyModuleBoundaries`
 enforces this. Project planning lives in `openspec/`; background in `docs/reconnaissance-report.md`.
@@ -27,28 +27,14 @@ this app, not part of Microsoft Calculator.
 - Android SDK with platform `android-36.1` (compileSdk 36, minor 1) and build-tools; set `ANDROID_HOME`
   or `sdk.dir` in `local.properties`
 - Gradle is provided by the wrapper (9.3.1)
-- For the `app` module only: read access to the private Even Design System package on GitHub Packages.
-  Use a GitHub account that can read `svijaykoushik/even-design-system` and whose token has
-  `read:packages`. With the GitHub CLI:
-
-  ```
-  gh auth refresh -h github.com -s read:packages        # once, on the account to use
-  GITHUB_ACTOR=<user> GITHUB_TOKEN=$(gh auth token --user <user>) ./gradlew build
-  ```
-
-  Without `gh`, create a token with `read:packages` and put `gpr.user` and `gpr.key` in
-  `~/.gradle/gradle.properties`. Nothing needs to be stored in this repository.
 
 ## Build and test
 
 ```
-./gradlew :calc-core:test :calc-units:test :calc-dates:test   # no credentials, no Android SDK needed
-GITHUB_ACTOR=<user> GITHUB_TOKEN=... ./gradlew build           # everything, including the app and checks
+./gradlew :calc-core:test :calc-units:test :calc-dates:test   # engine tests only (no Android SDK needed)
+./gradlew build                                               # everything, including the app and checks
 ./gradlew check                                               # includes verifyModuleBoundaries and verifyLicenseHeaders
 ```
-
-Without credentials the engine modules still build and test; `:app` fails immediately with a message
-naming the missing credentials.
 
 ### Instrumented tests on MIUI / Xiaomi devices
 
@@ -65,10 +51,10 @@ hang waiting for focus. To run instrumented tests reliably on MIUI:
 3. Run via `am instrument`:
    `adb shell am instrument -w -e timeout_msec 60000 io.github.svijaykoushik.exact.test/androidx.test.runner.AndroidJUnitRunner`
 
-If the package cannot be fetched from GitHub Packages, an untested alternative is to run
-`./gradlew :design-system:publishToMavenLocal` in a checkout of the design system and add
-`mavenLocal { content { includeGroup("com.even") } }` to the repositories in `settings.gradle.kts`
-locally (do not commit it).
+If you are testing an unpublished local checkout of the design system, run
+`./gradlew :design-system:publishToMavenLocal` there and add
+`mavenLocal { content { includeGroup("io.github.svijaykoushik") } }` to the repositories in
+`settings.gradle.kts` locally (do not commit it).
 
 ## Licenses
 

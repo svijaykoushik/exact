@@ -29,6 +29,30 @@ android {
         testInstrumentationRunnerArguments["timeout_msec"] = "60000"
     }
 
+    val releaseStoreFile = providers.gradleProperty("release.storeFile")
+        .orElse(providers.environmentVariable("RELEASE_STORE_FILE")).orNull
+    val releaseStorePassword = providers.gradleProperty("release.storePassword")
+        .orElse(providers.environmentVariable("RELEASE_STORE_PASSWORD")).orNull
+    val releaseKeyAlias = providers.gradleProperty("release.keyAlias")
+        .orElse(providers.environmentVariable("RELEASE_KEY_ALIAS")).orNull
+    val releaseKeyPassword = providers.gradleProperty("release.keyPassword")
+        .orElse(providers.environmentVariable("RELEASE_KEY_PASSWORD")).orNull
+    val hasReleaseSigning = !releaseStoreFile.isNullOrBlank() &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -37,7 +61,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Fall back to debug signing for local release benchmarking when no release keystore is configured.
+            signingConfig = if (hasReleaseSigning) signingConfigs.getByName("release") else null
+        }
+        create("benchmark") {
+            initWith(getByName("release"))
+            matchingFallbacks += listOf("release")
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -80,28 +108,6 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
-
-// Fail early with an actionable message instead of Gradle's "Username must not be null!".
-// Only the app needs credentials (Even Design System lives in private GitHub Packages);
-// the pure-Kotlin engine modules build without them.
-val checkGithubPackagesCredentials by tasks.registering {
-    val user = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR"))
-    val key = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN"))
-    doLast {
-        if (!user.isPresent || !key.isPresent) {
-            throw GradleException(
-                "GitHub Packages credentials are missing; the Even Design System " +
-                    "(com.even:even-design-system) is a private package.\n" +
-                    "Provide a user and a token with read:packages, either as Gradle properties " +
-                    "gpr.user / gpr.key (~/.gradle/gradle.properties) or as environment variables " +
-                    "GITHUB_ACTOR / GITHUB_TOKEN.\n" +
-                    "e.g. GITHUB_ACTOR=<user> GITHUB_TOKEN=\$(gh auth token --user <user>) ./gradlew :app:assembleDebug",
-            )
-        }
-    }
-}
-
-tasks.named("preBuild") { dependsOn(checkGithubPackagesCredentials) }
 
 // Bundle the Microsoft MIT notice (single source of truth: LICENSE-MICROSOFT at the repo root)
 // as an app asset so the licenses screen can show it.

@@ -28,7 +28,7 @@ import io.github.svijaykoushik.exact.sounds.KeySoundPlayer
 import io.github.svijaykoushik.exact.sounds.KeySounds
 import io.github.svijaykoushik.exact.sounds.LocalSounds
 import io.github.svijaykoushik.exact.sounds.PoolVoices
-import com.even.designsystem.theme.EvenTheme
+import io.github.svijaykoushik.designsystem.theme.EvenTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

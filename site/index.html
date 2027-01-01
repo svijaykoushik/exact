@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exact &mdash; Android Calculator</title>
+  <meta name="description" content="An Android calculator with no ads, no tracking, and four modes that stay out of your way." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">Exact</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#modes">Modes</a>
+        <a href="#behavior">Feel</a>
+        <a href="https://github.com/svijaykoushik/exact" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Android 8.0+</p>
+        <h1>Exact</h1>
+        <p class="lead">
+          An offline Android calculator with four modes, zero ads, and no tracking.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/svijaykoushik/exact/releases/latest/download/exact-release.apk">
+            Download APK
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visuals" aria-label="Exact Standard calculator in Light and Dark themes">
+        <figure class="phone-frame phone-back">
+          <img src="screenshots/standard-dark.png" alt="Exact Standard mode in Dark theme" loading="eager" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="screenshot-placeholder dark">
+            <span>Standard &middot; Dark</span>
+            <small>site/screenshots/standard-dark.png</small>
+          </div>
+        </figure>
+        <figure class="phone-frame phone-front">
+          <img src="screenshots/standard-light.png" alt="Exact Standard mode in Light theme" loading="eager" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="screenshot-placeholder">
+            <span>Standard &middot; Light</span>
+            <small>site/screenshots/standard-light.png</small>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 2: Active Mode Demonstration -->
+    <section id="modes" class="section container">
+      <div class="section-head">
+        <h2>Four modes, ready offline</h2>
+        <div class="theme-toggle" role="group" aria-label="Screenshot theme">
+          <button type="button" class="toggle-btn is-active" data-theme="light" aria-pressed="true">Light</button>
+          <button type="button" class="toggle-btn" data-theme="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Calculator modes">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" aria-controls="panel-standard" id="tab-standard" data-mode="standard">Standard</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-scientific" id="tab-scientific" data-mode="scientific">Scientific</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-programmer" id="tab-programmer" data-mode="programmer">Programmer <span class="badge">Beta</span></button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-converter" id="tab-converter" data-mode="converter">Unit converter</button>
+      </div>
+
+      <div class="mode-panels">
+        <article class="mode-panel is-active" id="panel-standard" role="tabpanel" aria-labelledby="tab-standard">
+          <div class="mode-text">
+            <h3>Standard</h3>
+            <p>
+              Everyday calculations, from checking a discount to tallying a month&rsquo;s receipts, comfortably in one hand.
+            </p>
+          </div>
+          <figure class="phone-frame single">
+            <img class="mode-img" data-light="screenshots/standard-light.png" data-dark="screenshots/standard-dark.png" src="screenshots/standard-light.png" alt="Exact Standard mode screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="screenshot-placeholder">
+              <span>Standard</span>
+              <small>site/screenshots/standard-light.png</small>
+            </div>
+          </figure>
+        </article>
+
+        <article class="mode-panel" id="panel-scientific" role="tabpanel" aria-labelledby="tab-scientific" hidden>
+          <div class="mode-text">
+            <h3>Scientific</h3>
+            <p>
+              Bigger math, from compound interest to nested trig formulas, with parentheses and trig flyouts ready when you reach for them.
+            </p>
+          </div>
+          <figure class="phone-frame single">
+            <img class="mode-img" data-light="screenshots/scientific-light.png" data-dark="screenshots/scientific-dark.png" src="screenshots/scientific-light.png" alt="Exact Scientific mode screenshot with Trigonometry flyout open" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="screenshot-placeholder">
+              <span>Scientific</span>
+              <small>site/screenshots/scientific-light.png</small>
+            </div>
+          </figure>
+        </article>
+
+        <article class="mode-panel" id="panel-programmer" role="tabpanel" aria-labelledby="tab-programmer" hidden>
+          <div class="mode-text">
+            <h3>Programmer <span class="badge">Beta</span></h3>
+            <p>
+              Low-level math, from quick hex conversions to bitwise debugging and direct bit-flipping.
+            </p>
+          </div>
+          <figure class="phone-frame single">
+            <img class="mode-img" data-light="screenshots/programmer-light.png" data-dark="screenshots/programmer-dark.png" src="screenshots/programmer-light.png" alt="Exact Programmer Beta mode screenshot with bit panel" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="screenshot-placeholder">
+              <span>Programmer (Beta)</span>
+              <small>site/screenshots/programmer-light.png</small>
+            </div>
+          </figure>
+        </article>
+
+        <article class="mode-panel" id="panel-converter" role="tabpanel" aria-labelledby="tab-converter" hidden>
+          <div class="mode-text">
+            <h3>Unit converter</h3>
+            <p>
+              Live offline conversions across 12 categories, from cooking measures and temperatures to acres, road speed, and gigabytes.
+            </p>
+          </div>
+          <figure class="phone-frame single">
+            <img class="mode-img" data-light="screenshots/converter-light.png" data-dark="screenshots/converter-dark.png" src="screenshots/converter-light.png" alt="Exact Unit converter mode screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="screenshot-placeholder">
+              <span>Unit converter</span>
+              <small>site/screenshots/converter-light.png</small>
+            </div>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Feel & Behavior -->
+    <section id="behavior" class="section container">
+      <h2>Built for how a calculator is actually used</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Exact answers, no surprises</h3>
+          <p>
+            Built on Microsoft Calculator&rsquo;s engine, so chaining discounts, multi-step totals, or nested formulas behaves predictably&mdash;without rounding drift or hidden operator limits.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Precise inputs</h3>
+          <p>
+            Type fast without dropped taps&mdash;every press registers cleanly, with distinct haptics between normal taps and clears.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Ready wherever you switch</h3>
+          <p>
+            Matches your phone&rsquo;s regional number format automatically, and keeps shared memory across Standard, Scientific, and Programmer modes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Final CTA -->
+    <section class="closing container">
+      <h2>Just math. No ads.</h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/svijaykoushik/exact/releases/latest/download/exact-release.apk">
+          Download Exact
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Exact &middot; <a href="https://github.com/svijaykoushik/exact" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://github.com/svijaykoushik/exact/releases" target="_blank" rel="noopener">Releases</a></span>
+      <span><a href="https://github.com/svijaykoushik/exact/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> &middot; <a href="https://github.com/svijaykoushik/exact/blob/main/NOTICE" target="_blank" rel="noopener">Microsoft NOTICE</a></span>
+      <span>Offline &middot; No tracking &middot; <a href="https://github.com/svijaykoushik/exact/blob/main/app/src/main/AndroidManifest.xml" target="_blank" rel="noopener">Manifest</a></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

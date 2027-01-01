@@ -1,0 +1,21 @@
+{
+  "name": "Exact — Android Calculator",
+  "short_name": "Exact",
+  "description": "Offline, open-source Android calculator with Standard, Scientific, Programmer, and Unit Converter modes. Zero ads.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f2e9",
+  "theme_color": "#f6f2e9",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

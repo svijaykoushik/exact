@@ -25,6 +25,7 @@
 - [x] 4.3 Add `.github/workflows/pages.yml` using `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` for `site/`, enable GitHub Pages in repository settings, and verify the live `https://svijaykoushik.github.io/exact/` site loads and links resolve
 - [x] 4.4 Add SEO-positioned `<title>`/`<meta name="description">`, canonical URL, `theme-color`, Open Graph, and Twitter Card metadata to `site/index.html`, push to `main`, and verify the live HTML
 - [x] 4.5 Generate a `1200×630` `site/og-image.png` social card (Exact logo, headline, and `Download APK` CTA), update `site/index.html` (`summary_large_image`, `<= 125`-char description, `og-image.png` with `1200×630` dimensions), push to `main`, and verify the live HTML and image dimensions
+- [x] 4.6 Generate `site/apple-touch-icon.png` (`180×180` from `site/favicon.svg`), add `site/site.webmanifest`, add `og:locale` (`en_US`), `twitter:site` (`@VijaykoushikS`), and JSON-LD `SoftwareApplication` structured data to `site/index.html`, push to `main`, and verify live on `https://svijaykoushik.github.io/exact/`
 
 ## 5. Public Launch & v0.1.0 Tag
 

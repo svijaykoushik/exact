@@ -11,12 +11,12 @@
 - [x] 2.1 Generate a dedicated release keystore (`exact-release.jks`) locally with `keytool`, back up the keystore and credentials outside the repository, and verify `keytool -list -v` confirms the key alias and certificate
 - [x] 2.2 Configure `signingConfigs` in `app/build.gradle.kts` so `release` reads keystore path/alias/passwords from environment variables or Gradle properties (moving debug-signed benchmarking to a separate build type or opt-in) and verify `./gradlew :app:assembleRelease` signs with the release key when credentials are provided
 - [x] 2.3 Install and smoke-test the R8-minified, release-signed APK (`v0.1.0`, `versionCode = 1`) on a device (launch, Standard/Scientific/Programmer/Unit Converter modes, key sounds, licenses screen) and add any required keep rules to `app/proguard-rules.pro`
-- [ ] 2.4 Triage deferred checks in `docs/roadmap.md` (`BrandingRenderTest`, launcher icon & cold-start splash check, converter light/landscape/TalkBack) and update `docs/roadmap.md` with what was verified for `v0.1.0`
+- [x] 2.4 Triage deferred checks in `docs/roadmap.md` (`BrandingRenderTest`, launcher icon & cold-start splash check, converter light/landscape/TalkBack) and update `docs/roadmap.md` with what was verified for `v0.1.0`
 
 ## 3. CI & GitHub Releases Pipeline
 
 - [ ] 3.1 Add `.github/workflows/ci.yml` to run `./gradlew check :app:assembleDebug` on pull requests and pushes to `main`, and verify the workflow syntax and a green run on GitHub Actions
-- [ ] 3.2 Add release signing secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`) in repository settings and add `.github/workflows/release.yml` triggered on `v*` tags to run `./gradlew check`, build `:app:assembleRelease`, generate `exact-release.apk` and `exact-release.apk.sha256`, and publish the GitHub Release
+- [x] 3.2 Add release signing secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`) in repository settings and add `.github/workflows/release.yml` triggered on `v*` tags to run `./gradlew check`, build `:app:assembleRelease`, generate `exact-release.apk` and `exact-release.apk.sha256`, and publish the GitHub Release
 
 ## 4. GitHub Pages Static Landing Site
 

@@ -46,6 +46,7 @@ See `proposal.md` for motivation. Key starting constraints observed in the repo:
      4. Direct closing CTA (`Just math. No ads.`) and a minimal footer carrying source, `LICENSE`, `NOTICE`, and privacy links.
    - Visual framing & mode-section typography (preserving existing copy):
      - Frame screenshots in minimal architectural CSS phone bezels (thin `#1f1a16` / `#2a221c` frame, ~`28px` outer radius, ~`21px` inner screen radius, subtle inner hairline, and a tiny punch-hole camera dot) so full-bleed Android captures (including status and nav bars) read cleanly against `#f6f2e9`.
+     - Include `site/favicon.svg` sourced from the Android launcher icon assets (`ic_launcher_foreground.xml`, `ic_launcher.xml`, `colors_brand.xml`), plus SEO-positioned `<title>`/`<meta name="description">`, canonical URL, `theme-color`, Open Graph, and Twitter Card metadata in `site/index.html`.
      - Remove the outer `.mode-panel` card border/background and scale `.phone-frame.single` to `max-width: 235px` (`1fr 0.85fr` grid) so the text column sits on the page background with display-scale `h3` (`clamp(1.85rem, 3vw, 2.5rem)` with a `24px` `#bc5e45` accent rule) and a tighter editorial `<p>` measure (`max-width: 32ch`, `clamp(1.06rem, 1.4vw, 1.25rem)`).
    - *Alternative*: `docs/` folder on `main`. `docs/` already holds project markdown docs (`reconnaissance-report.md`, `roadmap.md`, etc.), so `site/` keeps web assets cleanly separated.
 

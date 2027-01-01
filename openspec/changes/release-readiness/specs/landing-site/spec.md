@@ -29,3 +29,10 @@ The landing page SHALL keep source repository, license, and privacy links quietl
 #### Scenario: Footer links available
 - **WHEN** a visitor scrolls to the footer
 - **THEN** links to the GitHub repository, MIT `LICENSE`, Microsoft `NOTICE`, and offline/zero-data privacy statement are present
+
+### Requirement: SEO and social share metadata
+The landing page SHALL include SEO-positioned title/description metadata, a canonical URL, theme-color, and Open Graph / Twitter Card tags for link previews.
+
+#### Scenario: Search engine and social preview metadata present
+- **WHEN** a search crawler or social platform fetches `https://svijaykoushik.github.io/exact/`
+- **THEN** the HTML `<head>` includes `<title>`, SEO-positioned `<meta name="description">` naming offline/open-source/scientific/programmer/unit-converter positioning, `<link rel="canonical">`, `<meta name="theme-color">`, Open Graph (`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`), and Twitter Card (`twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`) tags

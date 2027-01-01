@@ -6,10 +6,13 @@ on:
     paths-ignore:
       - "openspec/**"
       - "docs/**"
+      - "site/**"
       - "README.md"
       - "**/README.md"
   pull_request:
     branches: [main]
+    paths-ignore:
+      - "site/**"
 
 jobs:
   check-and-build:

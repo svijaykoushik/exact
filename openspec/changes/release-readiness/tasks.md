@@ -21,7 +21,7 @@
 ## 4. GitHub Pages Static Landing Site
 
 - [x] 4.1 Capture real device screenshots (Standard Light/Dark, Scientific with `Trigonometry ▾` flyout, Programmer `Beta` in `WORD`/`BYTE` Dark, Unit Converter Light/Dark) per `research/specs/04-visual-communication.md` after task 2.4 checks pass
-- [ ] 4.2 Build the static HTML/CSS/vanilla-JS product landing page in `site/` (`index.html`, `styles.css`, `script.js`, screenshots) with overlapping hero phones, outcome-focused mode copy, direct `releases/latest/download/exact-release.apk` CTA, and quiet footer links (`LICENSE`, `NOTICE`, GitHub), and verify layout, mode/theme tabs, and links locally in a browser
+- [x] 4.2 Build the static HTML/CSS/vanilla-JS product landing page in `site/` (`index.html`, `styles.css`, `script.js`, screenshots) with overlapping hero phones, minimal architectural CSS device bezels, borderless mode-panel layout with display-scale typography (`max-width: 32ch` measure, `235px` phone scale, unchanged copy), outcome-focused mode copy, direct `releases/latest/download/exact-release.apk` CTA, and quiet footer links (`LICENSE`, `NOTICE`, GitHub), and verify layout, mode/theme tabs, and links locally in a browser
 - [ ] 4.3 Add `.github/workflows/pages.yml` using `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` for `site/`, enable GitHub Pages in repository settings, and verify the live `https://svijaykoushik.github.io/exact/` site loads and links resolve
 
 ## 5. Public Launch & v0.1.0 Tag

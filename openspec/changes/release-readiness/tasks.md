@@ -24,6 +24,7 @@
 - [x] 4.2 Build the static HTML/CSS/vanilla-JS product landing page in `site/` (`index.html`, `styles.css`, `script.js`, screenshots) with overlapping hero phones, minimal architectural CSS device bezels, borderless mode-panel layout with display-scale typography (`max-width: 32ch` measure, `235px` phone scale, unchanged copy), outcome-focused mode copy, direct `releases/latest/download/exact-release.apk` CTA, and quiet footer links (`LICENSE`, `NOTICE`, GitHub), and verify layout, mode/theme tabs, and links locally in a browser
 - [x] 4.3 Add `.github/workflows/pages.yml` using `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` for `site/`, enable GitHub Pages in repository settings, and verify the live `https://svijaykoushik.github.io/exact/` site loads and links resolve
 - [x] 4.4 Add SEO-positioned `<title>`/`<meta name="description">`, canonical URL, `theme-color`, Open Graph, and Twitter Card metadata to `site/index.html`, push to `main`, and verify the live HTML
+- [x] 4.5 Generate a `1200×630` `site/og-image.png` social card (Exact logo, headline, and `Download APK` CTA), update `site/index.html` (`summary_large_image`, `<= 125`-char description, `og-image.png` with `1200×630` dimensions), push to `main`, and verify the live HTML and image dimensions
 
 ## 5. Public Launch & v0.1.0 Tag
 

@@ -15,16 +15,16 @@
 
 ## 3. CI & GitHub Releases Pipeline
 
-- [ ] 3.1 Add `.github/workflows/ci.yml` to run `./gradlew check :app:assembleDebug` on pull requests and pushes to `main`, and verify the workflow syntax and a green run on GitHub Actions
+- [x] 3.1 Add `.github/workflows/ci.yml` to run `./gradlew check :app:assembleDebug` on pull requests and pushes to `main`, and verify the workflow syntax and a green run on GitHub Actions
 - [x] 3.2 Add release signing secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`) in repository settings and add `.github/workflows/release.yml` triggered on `v*` tags to run `./gradlew check`, build `:app:assembleRelease`, generate `exact-release.apk` and `exact-release.apk.sha256`, and publish the GitHub Release
 
 ## 4. GitHub Pages Static Landing Site
 
 - [x] 4.1 Capture real device screenshots (Standard Light/Dark, Scientific with `Trigonometry ▾` flyout, Programmer `Beta` in `WORD`/`BYTE` Dark, Unit Converter Light/Dark) per `research/specs/04-visual-communication.md` after task 2.4 checks pass
 - [x] 4.2 Build the static HTML/CSS/vanilla-JS product landing page in `site/` (`index.html`, `styles.css`, `script.js`, screenshots) with overlapping hero phones, minimal architectural CSS device bezels, borderless mode-panel layout with display-scale typography (`max-width: 32ch` measure, `235px` phone scale, unchanged copy), outcome-focused mode copy, direct `releases/latest/download/exact-release.apk` CTA, and quiet footer links (`LICENSE`, `NOTICE`, GitHub), and verify layout, mode/theme tabs, and links locally in a browser
-- [ ] 4.3 Add `.github/workflows/pages.yml` using `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` for `site/`, enable GitHub Pages in repository settings, and verify the live `https://svijaykoushik.github.io/exact/` site loads and links resolve
+- [x] 4.3 Add `.github/workflows/pages.yml` using `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` for `site/`, enable GitHub Pages in repository settings, and verify the live `https://svijaykoushik.github.io/exact/` site loads and links resolve
 
 ## 5. Public Launch & v0.1.0 Tag
 
-- [ ] 5.1 Switch `svijaykoushik/exact` repository visibility to public on GitHub and verify the repo, README, and GitHub Pages site are publicly accessible without authentication
+- [x] 5.1 Switch `svijaykoushik/exact` repository visibility to public on GitHub and verify the repo, README, and GitHub Pages site are publicly accessible without authentication
 - [ ] 5.2 Push tag `v0.1.0` and verify the release workflow publishes the signed `exact-release.apk` and `.sha256` assets on GitHub Releases and the landing page download link succeeds

@@ -1,0 +1,6 @@
+Initial release of Exact:
+- Four offline modes: Standard, Scientific, Programmer (Beta), and a 12-category Unit Converter.
+- Familiar, predictable calculation behavior derived from Microsoft Calculator (MIT).
+- Thumb-friendly keypad that catches taps between buttons, with distinct haptics for typing vs. clearing.
+- Regional number formatting, in-session history and memory, and Light/Dark themes.
+- 100% offline, zero ads, and MIT-licensed.

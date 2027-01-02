@@ -1,0 +1,22 @@
+<p><b>Exact</b> is a calm, offline Android calculator built for everyday math, scientific formulas, unit conversions, and programmer bit-work—with zero ads and zero tracking. Derived from Microsoft Calculator's MIT-licensed engine, it brings familiar, predictable Windows Calculator behavior to your phone without clutter.</p>
+
+<p><b>Four Different Modes</b></p>
+<ul>
+<li><b>Standard:</b> Handle quick daily math, percentages, splitting totals, and tallying month-end receipts.</li>
+<li><b>Scientific:</b> Tackle homework, engineering, and science formulas with advanced trigonometric and math functions.</li>
+<li><b>Programmer (Beta):</b> Debug bitmasks, convert between HEX, DEC, OCT, and BIN at a glance, work with 8-, 16-, 32-, or 64-bit integers, run bitwise shifts and rotations, or tap individual bits to toggle them.</li>
+<li><b>Unit Converter:</b> Convert everyday kitchen measurements to technical measurements offline across 12 categories with one-tap swap and regional unit defaults.</li>
+</ul>
+
+<p><b>Built for One-Handed Use</b></p>
+<ul>
+<li><b>Never drop a tap:</b> Typing fast with one thumb? Even taps that land in the gaps between buttons go to the nearest key.</li>
+<li><b>Feel without looking down:</b> Gentle taps for numbers and operators, and a longer pulse when clearing your work so you know before you look.</li>
+<li><b>Easy on the eyes:</b> Clean Light and Dark themes designed for comfortable reading, day or night.</li>
+<li><b>Formatted like home:</b> Numbers follow your phone's region automatically—such as 1,00,000.50, 100.000,50, or 100,000.50.</li>
+<li><b>Session history &amp; memory:</b> Look back at recent calculations in Standard and Scientific modes, or save numbers to memory to reuse across modes.</li>
+</ul>
+
+<p><b>Private &amp; Open Source</b></p>
+<p>Exact works 100% offline with no internet access, no cloud sync, no ads, and no analytics. It is open-source software released under the MIT License.</p>
+<p>Included offline unit conversions: Volume, Length, Weight and mass, Temperature, Energy, Area, Speed, Time, Power, Data, Pressure, and Angle.</p>

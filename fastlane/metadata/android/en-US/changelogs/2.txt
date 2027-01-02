@@ -1,0 +1,3 @@
+Exact v0.1.1 — F-Droid & IzzyOnDroid release readiness:
+- Configured release builds for reproducible APK verification.
+- Added English Fastlane store listing, app icon, and screenshots.

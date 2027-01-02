@@ -22,3 +22,7 @@ The launcher icon and the splash screen artwork (`ic_launcher_foreground`, `ic_l
 vector drawings made for this project: a calculator silhouette with a half-disc display. Only the three-colour palette was
 sampled from a reference image of the Even app icon supplied by the project owner; no Even or Microsoft logo or icon is
 reproduced. No third-party asset is used for them.
+
+## Brand marks
+
+`ic_github.xml` is the GitHub Invertocat mark (a GitHub trademark, 24dp filled vector drawable), used solely in the navigation drawer to link to the project's GitHub repository.
